@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexus</title><meta name="version" content="0.9"><meta name="nexus-build" content="0.9"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
+<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexus</title><meta name="version" content="0.10"><meta name="nexus-build" content="0.10"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
 Doc Garamond, in regular, semibold and italic, made from Cormorant, version 4.001; and Doc Capitals, made from Cinzel,
 version 2.000. In the styles below they are called "Nx Serif" and "Nx Caps". Both are under the SIL Open Font License,
 version 1.1, which follows in full for each, with each one's copyright notice, so that the letters never travel without
@@ -926,6 +926,14 @@ html.sg-signed .nd .nd-straight{display:none}
 /* a refusal is said in garnet ink, never in the violet of what can be pressed */
 .sg-msg.bad{color:#9a1d36}
 html[data-mode="night"] .sg-msg.bad{color:#f2b3b9}
+/* Caps Lock is on (from 0.10): a calm note sunk into the card, as the fields are. By day: the palette's ink on a pale wash of its gold,
+   the arrow in its gold. By night: the palette's gold on a dark well tinted with it, inside a fine gold rim. */
+.sg-caps{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:8px 11px;border-radius:12px;font:500 12.5px/1.45 var(--sans);color:var(--ink1);
+  background:color-mix(in srgb,var(--goldEdge) 20%,var(--lo));box-shadow:var(--well)}
+.sg-caps svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px;stroke:var(--gold)}
+.sg-caps[hidden]{display:none}
+html[data-mode="night"] .sg-caps{color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--lo));
+  box-shadow:var(--well),inset 0 0 0 1px color-mix(in srgb,var(--gold) 34%,transparent)}
 .sg-keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0}
 .sg-card .key.nd-big{height:44px;padding:0 24px}
 .sg-link{margin:12px 0 0;font:500 15px/1.3 var(--serif);color:var(--ink2)}
@@ -1317,7 +1325,7 @@ html[data-motion="minimal"] .gx-tab{transition:none}
       </div>
     </div>
     <div id="room" hidden></div>
-    <footer class="foot" id="foot"><span class="fw"><span id="footName">NEXUS</span> · <span id="footVer">0.9</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
+    <footer class="foot" id="foot"><span class="fw"><span id="footName">NEXUS</span> · <span id="footVer">0.10</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
   </main>
 </div>
 <div class="slab menu" id="menu" role="dialog" aria-label="Display">
@@ -1407,7 +1415,7 @@ html[data-motion="minimal"] .gx-tab{transition:none}
       <p class="nd-tour">New here? <button type="button" class="key small" data-nd-tour>Take the tour</button><button type="button" class="key small" data-nd-guide>Read the Guide</button></p>
       <label class="nd-straight"><span class="eswitch"><input type="checkbox" data-nd-straight><span class="etrack"></span></span><span>Open straight to the app from now on</span></label>
     </div>
-    <footer class="foot nd-foot" id="ndFoot"><span class="fw"><span id="ndWord">NEXUS</span> · <span id="ndVer">0.9</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
+    <footer class="foot nd-foot" id="ndFoot"><span class="fw"><span id="ndWord">NEXUS</span> · <span id="ndVer">0.10</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
   </section>
 </div>
 <script>/* before the page is first drawn: the door stays shut for anyone who chose to open straight to the app, and shows the door chosen */
@@ -4496,6 +4504,30 @@ function calibrate(){if(ITER)return Promise.resolve(ITER);var salt=rnd(16),t0=Da
   return kdf("calibration",salt,600000).then(function(){var ms=Math.max(Date.now()-t0,40),it=Math.round(600000*750/ms/10000)*10000;ITER=Math.max(600000,Math.min(2000000,it));return ITER;});}
 function normPhrase(s){return String(s||"").normalize("NFC").toLowerCase().replace(/[^a-z\s]/g," ").trim().split(/\s+/).filter(Boolean).join(" ");}
 function makePhrase(){var w=[],seen={};while(w.length<N_WORDS){var u=new Uint16Array(8);W.crypto.getRandomValues(u);for(var i=0;i<u.length&&w.length<N_WORDS;i++){var x=WORDS[u[i]&511];if(!seen[x]){seen[x]=1;w.push(x);}}}return w;}
+/* the ten words, each checked against the 512 (from 0.10, as Clavis 199 and Ingenium 8.50 check them): a word that is not one of them is
+   named by its number, with the nearest word when it is at most two letters away, and a phrase of more or fewer than ten words is told
+   by its count. Capital letters, commas and numbers between the words do not matter (normPhrase); armour, harbour, arbour and yoghurt
+   are read as the list's own spellings. Before, any slip was met with "Ten words, please" or "Those words do not open", which did not
+   say which word. */
+var WSET=null,UKUS={armour:"armor",harbour:"harbor",arbour:"arbor",yoghurt:"yogurt"};
+function wordSet(){if(!WSET){WSET={};WORDS.forEach(function(w){WSET[w]=1;});}return WSET;}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;
+  for(i=1;i<=a.length;i++){var q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));p=q;}return p[b.length];}
+function checkWords(raw){var ws=normPhrase(raw).split(" ").filter(Boolean),out=[],bad=[],S_=wordSet();
+  ws.forEach(function(w,i){if(S_[w]){out.push(w);return;}var v=UKUS[w];if(v&&S_[v]){out.push(v);return;}
+    var best=null,bd=9;WORDS.forEach(function(x){var d=lev(w,x);if(d<bd){bd=d;best=x;}});bad.push({n:i+1,w:w,near:bd<=2?best:null});out.push(w);});
+  return {words:out,bad:bad};}
+function countSay(n){return n===0?"Type the words: the phrase has ten.":n===1?"That is one word: the phrase has ten.":"That is "+n+" words: the phrase has ten.";}
+function badSay(bad){return bad.map(function(b){return "Word "+b.n+", “"+b.w+"”, is not one of the words Nexus gives"+(b.near?" (did you mean “"+b.near+"”?)":"")+".";}).join(" ");}
+/* Caps Lock (from 0.10): a note under the passkey fields while it is on, read from each key pressed in them (and from a press on a field);
+   its own Day look and its own Night look are in the styles (.sg-caps) */
+function capsWatch(c){var ins=c.querySelectorAll('input[type="password"]');if(!ins.length)return;var note=c.querySelector(".sg-caps");
+  if(!note){note=D.createElement("p");note.className="sg-caps";note.hidden=true;note.setAttribute("role","status");
+    note.innerHTML=svg("M12 4l7 7h-4v4H9v-4H5zM9 19h6").replace("<svg",'<svg fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"')
+      +'<span>Caps Lock is on. A passkey is told apart by its capital letters.</span>';
+    var last=ins[ins.length-1],box=(last.closest&&(last.closest(".sg-two")||last.closest(".sg-f")))||last;box.parentNode.insertBefore(note,box.nextSibling);}
+  function f(e){try{if(e&&typeof e.getModifierState==="function")note.hidden=!e.getModifierState("CapsLock");}catch(_){}}
+  [].forEach.call(ins,function(i){i.addEventListener("keydown",f);i.addEventListener("keyup",f);i.addEventListener("pointerdown",f);});}
 /* every seal names the person it belongs to, so one person's record can never be passed off as another's */
 function ad(what,id){return "nexus-lock "+what+" @"+id;}
 function recKey(id){return P+"-lock@"+id;}
@@ -4610,7 +4642,7 @@ function placeCard(){if(!CARD||!CARD.__on||!ND)return;var n=NDNUM[ND.design]||3,
   $("introDoor").classList.add("sg-on");}
 function card(mode,p,x){var c=cardEl();c.__on=true;c.__mode=mode;c.__p=p||null;c.__x=x||{};c.__busy=false;c.innerHTML=VIEW[mode](p,c.__x);
   c.__go=GO[mode]?function(){GO[mode](p,c.__x);}:null;c.setAttribute("aria-label",(c.querySelector("h3,.sg-head b")||{}).textContent||"Sign-in");
-  placeCard();ndFit();var f=c.querySelector("input");if(f)setTimeout(function(){if(c.contains(D.activeElement)||!c.contains(f))return;try{f.focus({preventScroll:true});}catch(e){}},80);
+  try{capsWatch(c);}catch(e){}placeCard();ndFit();var f=c.querySelector("input");if(f)setTimeout(function(){if(c.contains(D.activeElement)||!c.contains(f))return;try{f.focus({preventScroll:true});}catch(e){}},80);
   try{c.scrollIntoView({block:"nearest"});}catch(e){}}
 function closeCard(){OWNTMP=null;if(!CARD)return;CARD.__on=false;if(CARD.parentNode)CARD.parentNode.removeChild(CARD);var d=$("introDoor");if(d)d.classList.remove("sg-on");if(ndShown())ndFit();}
 function msg(t,bad){if(!CARD)return;var m=CARD.querySelector(".sg-msg");if(m){m.textContent=t||"";m.classList.toggle("bad",!!bad);}
@@ -4673,8 +4705,11 @@ var GO={
     var r=readRec(p.id);if(!r){msg("No passkey is kept here for "+p.name+".",true);return;}busy("Opening "+p.name+"'s space.");
     openWith(p.id,r,pw,"dek").then(function(o){lsDel(triesKey(p.id));IN={id:p.id,raw:o.raw,key:o.key};goInto(p.id);},function(){f.n++;if(f.n>=5){f.n=0;f.until=Date.now()+30000;triesSet(p.id,f);card("wait",p);return;}
       triesSet(p.id,f);card("pass",p);msg("That passkey does not open "+p.name+"'s space.",true);});},
-  recover:function(p,x){var ph=normPhrase(val("ph"));if(ph.split(" ").length!==N_WORDS){msg("Ten words, please, with a space between each.",true);return;}var r=readRec(p.id);busy("Opening with your ten words.");
-    openWith(p.id,r,ph,"rec").then(function(o){card("newpass",p,{raw:o.raw,key:o.key});},function(){card("recover",p);msg("Those words do not open "+p.name+"'s space.",true);});},
+  recover:function(p,x){var typed=val("ph"),cw=checkWords(typed),n=cw.words.length,ph=cw.words.join(" ");
+    if(n!==N_WORDS){msg(countSay(n)+(cw.bad.length?" "+badSay(cw.bad):""),true);return;}var r=readRec(p.id);busy("Opening with your ten words.");
+    /* refused, the card is drawn again with the words as they were typed, so that one word can be put right */
+    openWith(p.id,r,ph,"rec").then(function(o){card("newpass",p,{raw:o.raw,key:o.key});},function(){card("recover",p);var i=CARD&&CARD.querySelector('[name="ph"]');if(i)i.value=typed;
+      msg(cw.bad.length?badSay(cw.bad)+" Nothing was changed.":"Those words do not open "+p.name+"'s space.",true);});},
   newpass:function(p,x){var pw=passOk();if(!pw)return;busy("Sealing with your new passkey.");rewrap(p.id,readRec(p.id),x.raw,pw).then(function(){IN={id:p.id,raw:x.raw,key:x.key};goInto(p.id);},failed);},
   ownerAsk:function(p,x){var pw=val("p"),r=readRec("owner");if(!pw){msg("Your passkey, please.",true);return;}busy("Opening the household.");
     openWith("owner",r,pw,"dek").then(function(o){OWNTMP=o;card("add",null,{});},function(){card("ownerAsk",null);msg("That passkey does not open the owner's space.",true);});},
@@ -5198,7 +5233,8 @@ function gdOpenKey(g){var k=g[5];if(!k)return "";
   if(!gtReach(k))return "";return '<button type="button" class="key small" data-go="'+k+'">'+ico(rPath(k))+'Open '+esc(roomName(k))+'</button>';}
 /* a room this person's level does not reach */
 function gdFar(g){var k=g[5],p=IN&&me();return !!(p&&k&&k!=="door"&&k!=="display"&&!gtReach(k));}
-var GDN=[["0.9","The Guide as a page of its own, and the tour","6 December 2026: the Guide as a page of its own, the tour's chapters in an open golden book and a part for every room under divider tabs; and the guided tour, which walks through Nexus itself."],
+var GDN=[["0.10","The ten words checked one by one, and Caps Lock","14 December 2026: when the ten words open nothing, each is checked, and a word that is not one of Nexus's words is named by its number, with the nearest word; a phrase of more or fewer than ten words is told by its count; and a note says when Caps Lock is on."],
+  ["0.9","The Guide as a page of its own, and the tour","6 December 2026: the Guide as a page of its own, the tour's chapters in an open golden book and a part for every room under divider tabs; and the guided tour, which walks through Nexus itself."],
   ["0.8","Its own sign-in, with its people and their levels","5 December 2026: its own sign-in, with its people and their levels of access."],
   ["0.7","The sphere and vault doors stand whole in the window","5 December 2026: the sphere and vault doors stand whole in the window, and the notices name the work of others each app carries."],
   ["0.6","Alerts' switches turn by their names","5 December 2026: the names of the switches under Alerts turn them, and the device a restore comes from is a key."],
