@@ -1,7 +1,7 @@
-# NEXUS  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+# LARES  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
 # NO LICENCE IS GRANTED. See LICENCE.txt.
 #
-# Nexus for Mac and Windows: the Nexus page (nexus.html) in its own window.
+# Lares for Mac and Windows: the Lares page (lares.html) in its own window.
 #
 # The page is served on this computer's own loopback address (127.0.0.1), at
 # one fixed port, so the window keeps its settings between visits: a web view
@@ -11,8 +11,8 @@
 # Nothing is offered off this computer: the server listens on loopback only,
 # answers only requests that name its own address, and serves only the page.
 #
-#   Nexus                       opens the window
-#   Nexus --selftest out.json   checks the page and its server, writes what it
+#   Lares                       opens the window
+#   Lares --selftest out.json   checks the page and its server, writes what it
 #                               found to out.json, and closes (the cloud build
 #                               runs this on each build before publishing it)
 import functools
@@ -26,10 +26,12 @@ import time
 import traceback
 import urllib.request
 
-APP_NAME = "Nexus"
-PAGE = "nexus.html"
-PORT0 = 17986          # Nexus's own port (Phaistos uses 17973), and the nine after it if it is taken
-VERSION = "0.10"
+APP_NAME = "Lares"
+PAGE = "lares.html"
+PORT0 = 17986          # Lares' own port (Phaistos uses 17973), and the nine after it if it is taken
+VERSION = "0.11"
+# 0.11: the folder of the settings keeps the name the app had until 0.10, so that what Nexus kept there is what Lares finds
+DATA_NAME = "Nexus"
 PAPER = "#EEF2FB"      # the window's colour while the page opens: the page's own day paper
 
 
@@ -41,11 +43,11 @@ def here():
 def store_dir():
     """The app's own folder for its settings and its log."""
     if sys.platform == "darwin":
-        base = os.path.join(os.path.expanduser("~"), "Library", "Application Support", APP_NAME)
+        base = os.path.join(os.path.expanduser("~"), "Library", "Application Support", DATA_NAME)
     elif os.name == "nt":
-        base = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), APP_NAME)
+        base = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), DATA_NAME)
     else:
-        base = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share"), APP_NAME)
+        base = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share"), DATA_NAME)
     try:
         os.makedirs(base, exist_ok=True)
     except Exception:
@@ -56,7 +58,7 @@ def store_dir():
 def log(*parts):
     line = time.strftime("%Y-%m-%d %H:%M:%S ") + " ".join(str(p) for p in parts)
     try:
-        with open(os.path.join(store_dir(), "nexus.log"), "a", encoding="utf-8") as fh:
+        with open(os.path.join(store_dir(), "lares.log"), "a", encoding="utf-8") as fh:
             fh.write(line + "\n")
     except Exception:
         pass
@@ -106,7 +108,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         host = (self.headers.get("Host") or "").strip().lower()
         if host in ("127.0.0.1:%d" % port, "localhost:%d" % port):
             return True
-        self._plain(421, "This address answers only the Nexus window.")
+        self._plain(421, "This address answers only the Lares window.")
         return False
 
     def _route(self):
@@ -116,8 +118,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if path in ("", "/"):
             self._plain(302, "", {"Location": "/" + PAGE})
             return False
-        if path == "/__nexus":
-            self._plain(200, "nexus " + VERSION)
+        if path == "/__lares":
+            self._plain(200, "lares " + VERSION)
             return False
         if path not in self.ALLOWED:
             self._plain(404, "Not here.")
@@ -179,14 +181,16 @@ def selftest(out):
         code, body = fetch(base + "/" + PAGE)
         res["page_status"] = code
         text = body.decode("utf-8", "replace")
-        res["title_ok"] = "<title>Nexus</title>" in text
+        res["title_ok"] = "<title>Lares</title>" in text
         res["sound_ok"] = "NXSound" in text
         res["drawing_ok"] = "NX3" in text
         res["signin_ok"] = 'P="nexus-signin"' in text
         res["guide_ok"] = 'id="guide-css"' in text and "SG.tour=" in text
         res["words_ok"] = "function checkWords(" in text and ".sg-caps{" in text
+        # 0.11: one name, Lares, and no name to choose in Display or Settings
+        res["one_name"] = 'id="mName"' not in text and 'rvStSeg("name"' not in text and "<title>Lares</title>" in text
         res["foreign_host_refused"] = fetch(base + "/" + PAGE, host="example.org")[0] == 421
-        res["other_files_refused"] = fetch(base + "/nexus_app.py")[0] == 404
+        res["other_files_refused"] = fetch(base + "/lares_app.py")[0] == 404
         try:
             import webview  # noqa: F401  (the window's library must be inside the app)
             res["webview"] = getattr(webview, "__version__", "present")
@@ -198,7 +202,7 @@ def selftest(out):
                 res["window_kind"] = "winforms (WebView2)"
         except Exception as e:
             res["webview_error"] = "%s: %s" % (type(e).__name__, e)
-        res["ok"] = (code == 200 and res["title_ok"] and res["sound_ok"] and res["drawing_ok"] and res["signin_ok"] and res["guide_ok"] and res["words_ok"]
+        res["ok"] = (code == 200 and res["title_ok"] and res["sound_ok"] and res["drawing_ok"] and res["signin_ok"] and res["guide_ok"] and res["words_ok"] and res["one_name"]
                      and res["foreign_host_refused"] and res["other_files_refused"] and "webview_error" not in res)
         httpd.shutdown()
     except Exception as e:
@@ -215,7 +219,7 @@ def main():
         i = args.index("--selftest")
         out = args[i + 1] if i + 1 < len(args) else os.path.join(store_dir(), "selftest.json")
         sys.exit(selftest(out))
-    log("Nexus %s opening (%s)" % (VERSION, sys.platform))
+    log("Lares %s opening (%s)" % (VERSION, sys.platform))
     import webview
     try:
         httpd, port = serve()

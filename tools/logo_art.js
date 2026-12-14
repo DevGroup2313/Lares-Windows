@@ -1,4 +1,4 @@
-/* NEXUS · THE LOGO'S PICTURES. Paints Nexus's logo, the knot with its lapis heart, as the app itself paints it (src/nx3d.js: the same
+/* LARES · THE LOGO'S PICTURES. Paints Lares' logo, the knot with its lapis heart, as the app itself paints it (src/nx3d.js: the same
    renderer, the same polished gold, lit as Phaistos's gold is lit), laid flat and on nothing, by day and by night:
      art/logo/1024/knot-day.png, art/logo/1024/knot-night.png      the logo, for the app icons, the posters and the home screen
      art/logo/128/knot-day.png,  art/logo/128/knot-night.png       the logo, small, for the browser tab and the top bar

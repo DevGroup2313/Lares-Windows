@@ -17,7 +17,7 @@
 (function () {
   "use strict";
   var W = window, D = document, N = 0;
-  /* ---- Ingenium's styles: R104's layers, its seal's colours and clocks, R175's key; only the names of night and of the motion follow Nexus ---- */
+  /* ---- Ingenium's styles: R104's layers, its seal's colours and clocks, R175's key; only the names of night and of the motion follow Lares ---- */
   var CSS = [
     'html body .isl{position:relative;display:block;width:var(--S);height:var(--S);flex:0 0 auto;perspective:calc(var(--S) * 4);--rx:0deg;--ry:0deg;--cdl:0px;--cds:1;border-radius:50%;overflow:visible;filter:none !important;animation:none !important;transform:none !important;transition:none !important;-webkit-tap-highlight-color:transparent}',
     'html body .isl .isl-tilt{position:absolute;left:0;top:0;width:100%;height:100%;display:block;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--cdl)) scale(var(--cds));transition:transform .35s cubic-bezier(.2,.8,.2,1)}',

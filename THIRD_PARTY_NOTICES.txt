@@ -1,10 +1,10 @@
-NEXUS
+LARES
 THIRD-PARTY NOTICES
 Copyright (c) 2026 Yannie D. Forest. All rights reserved.
 ============================================================================
 
-Nexus's own work, and who may use it, is set out in LICENCE.txt. This file
-names the work of others that Nexus for Windows carries, with the licence of
+Lares' own work, and who may use it, is set out in LICENCE.txt. This file
+names the work of others that Lares for Windows carries, with the licence of
 each; the full text of every licence named is given in part 4, as texts A,
 B, C and so on.
 
@@ -16,7 +16,7 @@ carry later versions of the same works, under the same licences.
 1. THE LETTERS
 ----------------------------------------------------------------------------
 
-The page that is Nexus (nexus.html) carries, inside it, the letters its
+The page that is Lares (lares.html) carries, inside it, the letters its
 words are set in: two typefaces of others, under new names.
 
   Doc Garamond, in regular, semibold and italic: made from Cormorant,
@@ -38,13 +38,13 @@ The page carries both licence texts as well, in a note beside the letters,
 so that the letters never travel without their licence.
 
 ----------------------------------------------------------------------------
-2. WHAT NEXUS FOR WINDOWS CARRIES
+2. WHAT LARES FOR WINDOWS CARRIES
 ----------------------------------------------------------------------------
 
-Nexus for Windows shows the page in Microsoft Edge WebView2, a part of
+Lares for Windows shows the page in Microsoft Edge WebView2, a part of
 Windows which the app uses and does not carry. PyInstaller 6.22.3 makes the
 app: it gathers Python and the works below into its one program file,
-Nexus.exe. Nexus-Setup.exe, which installs it, is made with Inno Setup (see
+Lares.exe. Lares-Setup.exe, which installs it, is made with Inno Setup (see
 below).
 
 Python 3.12.10, the Python Software Foundation's build for Windows.
@@ -97,7 +97,7 @@ proxy_tools 0.1.0, by Jonathan Tushman. Its package metadata names the
 typing_extensions 4.16.0: the Python Software Foundation License. Its
   licence file is word for word Python's own (text C).
 
-Also carried, and never used by Nexus. They come in with pywebview's
+Also carried, and never used by Lares. They come in with pywebview's
 own hook for PyInstaller (webview/__pyinstaller), which imports
 PyInstaller and comes in when the build gathers the whole of pywebview:
 
@@ -126,12 +126,12 @@ version 2 or later, with PyInstaller's Bootloader Exception, which lets
 them be carried in a program under any licence; the run-time hooks are
 under the Apache License 2.0 (text R sets out both).
 
-Nexus-Setup.exe, and the program it leaves to remove Nexus again, are
+Lares-Setup.exe, and the program it leaves to remove Lares again, are
 made with Inno Setup 6, by Jordan Russell and Martijn Laan, and carry
 its own code (text X).
 
 ----------------------------------------------------------------------------
-3. TOOLS THAT MAKE NEXUS, NOT CARRIED IN IT
+3. TOOLS THAT MAKE LARES, NOT CARRIED IN IT
 ----------------------------------------------------------------------------
 
 The app is built on GitHub's machines, with Python's own installer of

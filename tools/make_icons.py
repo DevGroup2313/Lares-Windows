@@ -1,4 +1,4 @@
-# NEXUS  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+# LARES  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
 # NO LICENCE IS GRANTED. See LICENCE.txt.
 #
 # Every icon file of the app, from its 3D knot alone (art/logo/1024/knot-day.png): nothing round it, as Ingenium's icons are
@@ -10,9 +10,9 @@
 #   python3 tools/make_icons.py        (from the repository's top folder)
 #
 # Writes only the files this repository already has:
-#   nexus.png                      512, see-through round the knot (the Mac and Windows apps' own picture)
-#   nexus.icns                     the Mac's icon: eleven sizes, 16 to 1024, see-through round the knot
-#   nexus.ico                      the Windows icon: seven sizes, 16 to 256, see-through round the knot
+#   lares.png                      512, see-through round the knot (the Mac and Windows apps' own picture)
+#   lares.icns                     the Mac's icon: eleven sizes, 16 to 1024, see-through round the knot
+#   lares.ico                      the Windows icon: seven sizes, 16 to 256, see-through round the knot
 #   .../mipmap-*/ic_launcher.png   Fire and Android: five sizes, 48 to 192, see-through round the knot
 #   .../AppIcon.appiconset/icon-1024.png
 #                                  iPhone and iPad: iOS shows no see-through icon and rounds every icon's corners itself, so
@@ -55,10 +55,10 @@ def there(rel):
     return os.path.isfile(os.path.join(TOP, rel))
 
 
-if there("nexus.png"):
-    square(512, FILL).save(os.path.join(TOP, "nexus.png"), optimize=True)
-    made.append("nexus.png")
-if there("nexus.icns"):
+if there("lares.png"):
+    square(512, FILL).save(os.path.join(TOP, "lares.png"), optimize=True)
+    made.append("lares.png")
+if there("lares.icns"):
     # the sizes iconutil makes, as PNG entries (the same eleven as Ingenium's icon)
     types = [("icp4", 16), ("icp5", 32), ("icp6", 64), ("ic07", 128), ("ic08", 256), ("ic09", 512), ("ic10", 1024),
              ("ic11", 32), ("ic12", 64), ("ic13", 256), ("ic14", 512)]
@@ -68,19 +68,19 @@ if there("nexus.icns"):
         square(px, FILL).save(b, "PNG", optimize=True)
         d = b.getvalue()
         chunks += t.encode() + struct.pack(">I", len(d) + 8) + d
-    open(os.path.join(TOP, "nexus.icns"), "wb").write(b"icns" + struct.pack(">I", len(chunks) + 8) + chunks)
-    made.append("nexus.icns")
-if there("nexus.ico"):
-    square(256, FILL).save(os.path.join(TOP, "nexus.ico"),
+    open(os.path.join(TOP, "lares.icns"), "wb").write(b"icns" + struct.pack(">I", len(chunks) + 8) + chunks)
+    made.append("lares.icns")
+if there("lares.ico"):
+    square(256, FILL).save(os.path.join(TOP, "lares.ico"),
                            sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
-    made.append("nexus.ico")
-RES = os.path.join("nexus_android_project", "app", "src", "main", "res")
+    made.append("lares.ico")
+RES = os.path.join("lares_android_project", "app", "src", "main", "res")
 for d, px in [("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)]:
     rel = os.path.join(RES, "mipmap-" + d, "ic_launcher.png")
     if there(rel):
         square(px, FILL).save(os.path.join(TOP, rel), optimize=True)
         made.append(rel)
-IOS = os.path.join("nexus_ios_project", "Nexus", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png")
+IOS = os.path.join("lares_ios_project", "Lares", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png")
 if there(IOS):
     square(1024, FILL_IOS, (255, 255, 255)).convert("RGB").save(os.path.join(TOP, IOS), optimize=True)
     made.append(IOS)

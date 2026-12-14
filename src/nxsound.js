@@ -1,13 +1,13 @@
-/* ============ NEXUS'S SOUNDS: INGENIUM'S OWN, CARRIED OVER WHOLE (4 December 2026) ============
+/* ============ LARES' SOUNDS: INGENIUM'S OWN, CARRIED OVER WHOLE (4 December 2026) ============
    Her words (4 December 2026): "I want you to add the same sound and 3D animation from Ingenium for Nexus. I want full and exact parity."
    Earlier the same day: "There is no analogue sounds or feel inside of the app, it just feels silent and hollow".
    This is Ingenium's sound module (its R176: Ingenium 6.7 of 25 October 2026, with its voices of 6.8.4 and its touch of 6.8.5), carried over
    whole: the same two parts (a tone that rises in a few thousandths of a second and dies away, and a grain of filtered noise), the same
    voices with the same names, the same levels (0.55 by default), the same pace and the same gaps, straight to the speakers with nothing in
    the way, the same rules for when a sound may play, the same controls (On and Off, a volume named in words, More sound choices, Test the
-   sounds) and the same panel of choices. Only what must differ does: the names of the places (Nexus's rooms for Ingenium's pages), its own
-   storage key (it never reads or writes another app's), the keys it listens to (Nexus's own), and the welcome door's sound, kept for the
-   door Nexus does not have yet (its choice is shown, and tested, once the page has a door, #introDoor).
+   sounds) and the same panel of choices. Only what must differ does: the names of the places (Lares' rooms for Ingenium's pages), its own
+   storage key (it never reads or writes another app's), the keys it listens to (Lares' own), and the welcome door's sound, kept for the
+   door Lares does not have yet (its choice is shown, and tested, once the page has a door, #introDoor).
    WHERE THEY SOUND, as in Ingenium: choosing a room from the side, or pressing the logo (paper: Page set); a notice that something was
    saved, kept or copied (confirm: Logo mark); any other notice (notify: Study chime); a raised key going down (keys: Key press), and the
    pointer coming onto one (hover: Key touch); the Display panel rising (cards: Card lift). On the sphere, as on Ingenium's 3D heads (its
@@ -36,7 +36,7 @@ var NAMES={firstLight:"First light",studyLamp:"Study lamp",evensong:"Evensong",
 var ROLES=[
   ["notify","Notices and reminders","When a reminder or a notice appears.",["studyChime","handBell","inkDrop"],"for notices and reminders"],
   ["confirm","Keeping something","When something is saved, kept or copied.",["sealMark","pressClick","feltSeal"],"for keeping something"],
-  ["room","Entering Nexus","When you go through the welcome door.",["firstLight","studyLamp","evensong"],"for entering Nexus"],
+  ["room","Entering Lares","When you go through the welcome door.",["firstLight","studyLamp","evensong"],"for entering Lares"],
   ["paper","Moving between rooms","When you choose a room from the side, or press the logo.",["pageSet","bookShut","lecternLift","stacksPass"],"for moving between rooms"],
   ["keys","Pressing a key","When a raised key goes down under your finger or pointer.",["keyPress","softKey","keysOff"],"for pressing a key"],
   ["cards","A card opening","When a panel or a card rises onto the screen.",["cardLift","cardChime","cardsOff"],"for a card opening"],
@@ -236,8 +236,8 @@ function trimWord(v){var p=pct(v);return p<=0?"Silent":p<80?"Softer":p<=120?"Sam
 function trimText(v){var p=pct(v);return (p<=0?"Silent":p<80?"Softer than the others":p<=120?"The same as the others":"Louder than the others")+", "+p+" percent";}
 function idle(only){if(!cfg.on)return "Sounds are off.";
   if(!(cfg.vol>0))return "The volume is at Silent. Turn it up to hear the sounds.";
-  if(hostQuiet)return "The Claude app has muted this preview, so its sounds cannot be heard here. They play in the installed Nexus app.";
-  if(held)return Object.keys(URLS).length?"Your browser held the live sound back, so Nexus plays the same sounds another way.":"Your browser is holding the sound back. Press any key again.";
+  if(hostQuiet)return "The Claude app has muted this preview, so its sounds cannot be heard here. They play in the installed Lares app.";
+  if(held)return Object.keys(URLS).length?"Your browser held the live sound back, so Lares plays the same sounds another way.":"Your browser is holding the sound back. Press any key again.";
   return only?"":"Sounds made on this device, as each thing happens.";}
 var sayT=0,saying="";
 function note(n){var t=saying||idle(n.getAttribute("data-snd-note")==="only");if(n.textContent!==t)n.textContent=t;}
@@ -362,18 +362,18 @@ function current(){var b=D.querySelector('nav button[aria-current="page"]');retu
    until it runs, and each time with one silent sample started inside the touch, which Safari and some tablets' browsers need besides the
    waking itself (older Safari only, before). A sound held back by the device (an iPhone or iPad set to silent) cannot be woken by a page. */
 /* Her words (4 December 2026): "Nexus is still really quiet". On an iPhone or iPad the side switch set to silent holds back every sound a
-   page makes, because a page's sounds are treated as a game's, not as music's. Measured the same day, Nexus's sounds left the page as loud
+   page makes, because a page's sounds are treated as a game's, not as music's. Measured the same day, Lares' sounds left the page as loud
    as Ingenium's (a key's press peaking at 0.15 of the speakers' range in both, a room's at 0.15), inside Claude's viewer as well; so on
-   an iPhone or iPad Nexus now asks to be heard as music is, and its sounds play through the silent switch, as the Nexus app's own do. The
-   system decides one thing more: music playing in another app may pause while Nexus sounds. Only on an iPhone or iPad, only where the
-   system offers the choice, never inside the Nexus app (which asks the system itself, letting other music play on), and given back
+   an iPhone or iPad Lares now asks to be heard as music is, and its sounds play through the silent switch, as the Lares app's own do. The
+   system decides one thing more: music playing in another app may pause while Lares sounds. Only on an iPhone or iPad, only where the
+   system offers the choice, never inside the Lares app (which asks the system itself, letting other music play on), and given back
    when the sound is turned off. */
 var IOS=false;try{IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);}catch(e){}
 function throughSilent(on){if(!IOS||W.__nexusApp)return;try{var s=navigator.audioSession;if(!s)return;var want=on?"playback":"auto";if(s.type!==want)s.type=want;}catch(e){}}
 /* ---------- when the app showing the page keeps it quiet ----------
    The Claude app's viewer can keep an artifact quiet. Its own code (read 4 December 2026) puts a volume of its own between the page's
    sound and the speakers, and while it keeps the page quiet it sets that volume to nothing; the page's live sound still reads as
-   running. So the preview said "Playing" while nothing could be heard. Nexus cannot undo that, and does not try. It only sees it, so it
+   running. So the preview said "Playing" while nothing could be heard. Lares cannot undo that, and does not try. It only sees it, so it
    never says "Playing" when the sound cannot be heard: in that state the viewer also takes over the "muted" property of each sound the
    page plays, which it does nowhere else. A silent sound started inside each press shows it. */
 var hostQuiet=false,quietEl=null,QWAV="data:audio/wav;base64,UklGRmQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
@@ -402,7 +402,7 @@ D.addEventListener("click",function(e){if(!e.isTrusted)return;var t=e.target;if(
 
 /* a raised key going down sounds as it moves (pointer, or Enter and Space on it); never for typing, never inside the sound choices (Listen
    must be heard alone), never the sound's own On and Off and Test keys. It never holds back the other sounds: a key's press is not counted
-   as the last sound. Nexus's raised keys are its buttons, its swatches and its links. */
+   as the last sound. Lares' raised keys are its buttons, its swatches and its links. */
 /* An app's seal (data-nx-seal: Ingenium's, beside the family) neither ticks under the pointer nor taps as it goes down: it sounds as
    Ingenium's seal on Home sounds (Ingenium's R176), with the Page set alone, as the press is let go (data-nx-sound="paper"). */
 var KEYSEL='button,[role="button"],.sw,a[href],summary,.count,.copy,.bar,.word,.fm,.hc',keyAt=0;
@@ -415,7 +415,7 @@ D.addEventListener("pointerdown",function(e){if(!e.isTrusted||(e.button!=null&&e
 D.addEventListener("keydown",function(e){if(!e.isTrusted||e.repeat||(e.key!=="Enter"&&e.key!==" "))return;var t=e.target;
   try{if(t&&t.matches&&t.tagName==="BUTTON"&&t.matches(KEYSEL))keyDown(t,null);}catch(x){}},true);
 /* a raised key ticks faintly as the pointer comes onto it (a mouse or a pen; a touch is a press). The same key does not tick twice in a row;
-   never inside the sound choices. Nexus draws some of its keys afresh where they stand (the rooms along the side, when a room is chosen): a
+   never inside the sound choices. Lares draws some of its keys afresh where they stand (the rooms along the side, when a room is chosen): a
    key drawn afresh under a pointer that has not moved was not touched, so it does not tick (Ingenium's keys stay where they are drawn) */
 var HOVERSEL='button,[role="button"],.sw,a[href],summary,.count,.copy,.bar,.word,.fm',hoverAt=0,lastHover=null,lastXY="";
 function hoverOn(k){if(!k||k.disabled||k.getAttribute("aria-disabled")==="true"||!allowed())return false;
@@ -430,7 +430,7 @@ D.addEventListener("pointerover",function(e){if(!e.isTrusted||e.pointerType==="t
    quick tap left no trace. Now every key is marked as down the moment a finger or a pointer comes onto it (data-nx-down: "touch" or
    "pointer"), stays down at least 150 ms however quick the tap, and is let up when the finger or button lifts, leaves the key or starts
    to scroll. The page's styles draw a key that is down as a pressed key, deeper under a finger (which has no lift before it). Under a
-   finger the device answers too, where it can: the Nexus app's own tap (an iPhone's or an Android tablet's), or a short pulse on a
+   finger the device answers too, where it can: the Lares app's own tap (an iPhone's or an Android tablet's), or a short pulse on a
    phone that offers one to pages. */
 var MINDOWN=150,downK=null,downAt=0,upT=0;
 function letUp(k){try{if(k)k.removeAttribute("data-nx-down");}catch(e){}}
@@ -462,7 +462,7 @@ function watchDoor(){var d=$("introDoor");if(!d||d.__nxs)return;d.__nxs=1;var wa
   try{new MutationObserver(function(){var now=!d.hidden;if(was&&!now&&Date.now()-doorAt>1200&&recent(1500))play("room",{});was=now;})
     .observe(d,{attributes:true,attributeFilter:["hidden"]});}catch(e){}}
 
-/* the styles of the Sound section and the panel of choices, in Nexus's own colours and keys, by day and by night */
+/* the styles of the Sound section and the panel of choices, in Lares' own colours and keys, by day and by night */
 function styles(){if($("nxs-css"))return;var s=mk("style");s.id="nxs-css";s.textContent=[
   ".snd .snd-vol{display:flex;align-items:center;gap:10px;margin:10px 0 0}",
   ".snd .snd-lab{flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--ink2)}",

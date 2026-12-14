@@ -1,4 +1,4 @@
-# NEXUS  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+# LARES  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
 # NO LICENCE IS GRANTED. See LICENCE.txt.
 #
 # Prints one field of app.json, cleaned the way the app cleans it, for the
@@ -16,10 +16,10 @@ except Exception:
     c = {}
 field = sys.argv[1] if len(sys.argv) > 1 else "file_name"
 if field == "name":
-    print(re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9 ._-]", "", str(c.get("name") or ""))).strip() or "Nexus")
+    print(re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9 ._-]", "", str(c.get("name") or ""))).strip() or "Lares")
 elif field == "app_id":
     print(str(c.get("app_id") or "com.yannieforest.nexus"))
 elif field == "version":
     print(re.sub(r"[^0-9.]", "", str(c.get("version") or "")) or "0.1")
 else:
-    print(re.sub(r"[^A-Za-z0-9._-]", "", str(c.get("file_name") or "")) or "Nexus")
+    print(re.sub(r"[^A-Za-z0-9._-]", "", str(c.get("file_name") or "")) or "Lares")

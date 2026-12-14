@@ -1,4 +1,4 @@
-/* NEXUS, the drawings in true 3D: the knot (its logo) and the armillary sphere (its head), drawn live with WebGL.
+/* LARES, the drawings in true 3D: the knot (its logo) and the armillary sphere (its head), drawn live with WebGL.
    The light is the light Phaistos's gold is rendered in (phaistos/gold_render.py): a large soft window at the upper left, a rim light
    at the right, a light from above, a dark floor (the dark in a reflection is what makes gold read as gold), gold's own reflectance
    that pales at a glancing angle, gold seen in gold deepening, and a strip light that passes across it to make it glisten.
@@ -429,7 +429,7 @@ var Vis = (function () {
   return {
     watch: function (cv, f) { var r = seen.get(cv); if (!r) { r = { v: true, f: [] }; seen.set(cv, r); if (io) io.observe(cv); } r.f.push(f); },
     on: function (cv) { var r = seen.get(cv); if (r && !r.v) return false;
-      /* Nexus's door fills the page (Nexus 0.3): while it stands, a drawing outside it is not seen, so it is not drawn; as the door fades away, the
+      /* Lares' door fills the page (Lares 0.3): while it stands, a drawing outside it is not seen, so it is not drawn; as the door fades away, the
          page behind it is drawn again */
       var dr = D.getElementById("introDoor"); if (dr && !dr.hidden && !dr.classList.contains("leaving") && !(cv.closest && cv.closest("#introDoor"))) return false;
       var b = cv.getBoundingClientRect(); return b.width >= 4 && b.height >= 4; }
@@ -549,7 +549,7 @@ var Pace = (function () {
 })();
 var motion = function () { var m = D.documentElement.getAttribute("data-motion") || "full"; try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) m = "minimal"; } catch (e) {} return m; };
 
-/* ---------------- sound: Ingenium's own, through Nexus's sound module ----------------
+/* ---------------- sound: Ingenium's own, through Lares' sound module ----------------
    Her words (4 December 2026): "I want you to add the same sound and 3D animation from Ingenium for Nexus. I want full and exact parity."
    The engine makes no sound of its own: it tells the page's sound module (window.NXSound, nxsound.js: Ingenium's sound module, its R176,
    carried over whole) what happened, as Ingenium's logo and its 3D heads tell Ingenium's: the logo, or the knot at the sphere's heart, or its

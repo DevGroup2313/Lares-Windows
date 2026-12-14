@@ -1,17 +1,17 @@
-# NEXUS  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+# LARES  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
 # NO LICENCE IS GRANTED. No copying, adaptation, redistribution, reverse
 # engineering or commercial use without the author's written permission.
 # See LICENCE.txt.
 # -*- mode: python ; coding: utf-8 -*-
 #
-# Nexus for Windows: the recipe PyInstaller follows to make Nexus.exe.
+# Lares for Windows: the recipe PyInstaller follows to make Lares.exe.
 # The cloud build (.github/workflows/build-windows.yml) runs it twice:
-#   as one portable program (Nexus.exe, nothing beside it), and
-#   with NEXUS_ONEDIR=1, as a folder (Nexus.exe beside an _internal folder),
-#   which Nexus-Setup.exe installs: nothing is unpacked at each start.
+#   as one portable program (Lares.exe, nothing beside it), and
+#   with LARES_ONEDIR=1, as a folder (Lares.exe beside an _internal folder),
+#   which Lares-Setup.exe installs: nothing is unpacked at each start.
 #
-# The app is nexus_app.py (a small server on this PC's own loopback address,
-# and a window) with the page nexus.html inside it. The window is pywebview's,
+# The app is lares_app.py (a small server on this PC's own loopback address,
+# and a window) with the page lares.html inside it. The window is pywebview's,
 # which draws with Microsoft Edge WebView2, part of Windows 10 and 11.
 
 import json
@@ -25,9 +25,9 @@ try:
         _cfg = json.load(_fh)
 except Exception:
     _cfg = {}
-APP_FILE = re.sub(r'[^A-Za-z0-9._-]', '', str(_cfg.get('file_name') or '')) or 'Nexus'
+APP_FILE = re.sub(r'[^A-Za-z0-9._-]', '', str(_cfg.get('file_name') or '')) or 'Lares'
 APP_NAME = str(_cfg.get('name') or '').strip() or APP_FILE
-APP_VERSION = str(os.environ.get('NEXUS_BUILD') or _cfg.get('version') or '0.1').strip()
+APP_VERSION = str(os.environ.get('LARES_BUILD') or _cfg.get('version') or '0.1').strip()
 # Windows' own file version: four numbers, none above 65535
 _vn = ([min(65535, int(x)) for x in re.findall(r'\d+', str(_cfg.get('version') or '0.1'))][:2] + [0, 0, 0, 0])[:4]
 _run = os.environ.get('GITHUB_RUN_NUMBER', '')
@@ -46,9 +46,9 @@ try:
               _vi.VarFileInfo([_vi.VarStruct('Translation', [1033, 1200])])])
 except Exception:
     VERSION_INFO = None
-ONEDIR = os.environ.get('NEXUS_ONEDIR') == '1'
+ONEDIR = os.environ.get('LARES_ONEDIR') == '1'
 
-_own = [('nexus.html', '.'), ('nexus.ico', '.'), ('nexus.png', '.')]
+_own = [('lares.html', '.'), ('lares.ico', '.'), ('lares.png', '.')]
 for _f in ('app.json', 'LICENCE.txt', 'THIRD_PARTY_NOTICES.txt'):
     if os.path.isfile(os.path.join(SPECPATH, _f)):
         _own.append((_f, '.'))
@@ -65,10 +65,10 @@ for _pkg in ('webview', 'proxy_tools', 'clr', 'pythonnet', 'clr_loader'):
         extra_binaries += _b
         extra_hidden += _h
     except Exception as _e:
-        print('nexus: nothing collected for %s (%s)' % (_pkg, _e))
+        print('lares: nothing collected for %s (%s)' % (_pkg, _e))
 
 a = Analysis(
-    ['nexus_app.py'],
+    ['lares_app.py'],
     pathex=[],
     binaries=extra_binaries,
     datas=extra_datas + _own,
@@ -111,7 +111,7 @@ if ONEDIR:
         upx=False,
         console=False,
         disable_windowed_traceback=False,
-        icon='nexus.ico',
+        icon='lares.ico',
         version=VERSION_INFO,
     )
     coll = COLLECT(
@@ -137,6 +137,6 @@ else:
         runtime_tmpdir=None,
         console=False,
         disable_windowed_traceback=False,
-        icon='nexus.ico',
+        icon='lares.ico',
         version=VERSION_INFO,
     )

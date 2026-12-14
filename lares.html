@@ -1,8 +1,8 @@
-<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexus</title><meta name="version" content="0.10"><meta name="nexus-build" content="0.10"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
+<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lares</title><meta name="version" content="0.11"><meta name="lares-build" content="0.11"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
 Doc Garamond, in regular, semibold and italic, made from Cormorant, version 4.001; and Doc Capitals, made from Cinzel,
 version 2.000. In the styles below they are called "Nx Serif" and "Nx Caps". Both are under the SIL Open Font License,
 version 1.1, which follows in full for each, with each one's copyright notice, so that the letters never travel without
-their licence. Doc Capitals does not bear the Reserved Font Name that its licence names. Nexus's own work, and who may
+their licence. Doc Capitals does not bear the Reserved Font Name that its licence names. Lares' own work, and who may
 use it, is set out in LICENCE.txt; THIRD_PARTY_NOTICES.txt names the work of others that each app carries.
 
 ============================================================================
@@ -282,17 +282,17 @@ html[data-motion="minimal"] .sw:hover{transform:none}
 /* ---- the app ---- */
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
 #main{grid-column:2;grid-row:2}
-/* ---- the top bar: the family's own, repurposed for Nexus (Nexus 0.2, 4 December 2026) ----
+/* ---- the top bar: the family's own, repurposed for Lares (Lares 0.2, 4 December 2026) ----
    Her words (4 December 2026): "I want you to give Nexus the same top bar as my other apps but repurposed to fit the Nexus app".
-   Ingenium's top bar as it stands in Ingenium 8.32 (its .topbar, its keys .cl-key, its R301 and R144), in Nexus's own colours: the bar
+   Ingenium's top bar as it stands in Ingenium 8.32 (its .topbar, its keys .cl-key, its R301 and R144), in Lares' own colours: the bar
    plain and light, a hairline and a soft shadow under it, never frosted; the logo and the name at the left; at the right the cluster,
    each key its own small raised key (21 pixels tall, its words in 11 pixel letters) with a fine rim in the accent, lifting 2 pixels
    under the pointer into the accent and sinking when pressed, led by the round fold key. The readings first (where the home stands, the
    tunnel, the last copy, the time on the Mac mini), a little apart from the actions (Display, About, Help).
-   Repurposed: Ingenium's status, engine, model and clock become Nexus's home, tunnel, last copy and clock, and each of the first three
-   opens its own room (Devices, Away, Backups), as Ingenium's model key opens its Models page; Display and About are Nexus's own; Help
-   opens the Guide (and F1 does too); Ingenium's Studio has no part in Nexus. The fold key folds the readings, Display and About away,
-   and Help stays, as in Ingenium. The home's mark is Nexus's lapis jewel, never green. */
+   Repurposed: Ingenium's status, engine, model and clock become Lares' home, tunnel, last copy and clock, and each of the first three
+   opens its own room (Devices, Away, Backups), as Ingenium's model key opens its Models page; Display and About are Lares' own; Help
+   opens the Guide (and F1 does too); Ingenium's Studio has no part in Lares. The fold key folds the readings, Display and About away,
+   and Help stays, as in Ingenium. The home's mark is Lares' lapis jewel, never green. */
 .top{grid-column:1 / -1;grid-row:1;position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:46px;padding:0 12px;
   background:var(--hi);border-bottom:1px solid rgba(var(--amb),.1);box-shadow:0 1px 0 rgba(var(--amb),.06),0 6px 18px rgba(var(--amb),.05);transition:background .5s ease}
 html[data-mode="night"] .top{border-bottom-color:rgba(0,0,0,.4);box-shadow:0 1px 0 rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.28)}
@@ -345,7 +345,7 @@ body.top-collapsed .tools .cl-key{display:none}
 body.top-collapsed .tools #helpKey{display:inline-flex}
 .breath{animation:breath 3.6s ease-in-out infinite}
 @keyframes breath{0%,100%{box-shadow:0 0 0 1.5px var(--goldEdge),0 0 0 0 rgba(var(--accR),0)}50%{box-shadow:0 0 0 1.5px var(--goldEdge),0 0 0 5px rgba(var(--accR),.16)}}
-/* ---- the side bar folds away from view, as Ingenium's does (Nexus 0.2, 4 December 2026) ----
+/* ---- the side bar folds away from view, as Ingenium's does (Lares 0.2, 4 December 2026) ----
    Her words (4 December 2026): "I want to make the side navigation bar foldable from view the same way as Ingenium."
    As Ingenium's (its navChevron and navHandle, and its applyCollapse: "navChevron folds the left bar into its key"): a small key with a
    chevron (‹) stands at the head of the side, at its right; pressed, the whole side bar goes and the page takes the room it leaves; in
@@ -381,7 +381,7 @@ nav .room{margin-left:auto;font:italic 500 13px/1 var(--serif);color:var(--ink3)
 /* ---- the side's groups fold away, as Ingenium's do ----
    Her words (4 December 2026): "I want you to clean up the home page for Nexus and make some of its pages on the side navigation bar
    foldable from view like those from Ingenium." As Ingenium's R431: a group's name is a key with a chevron, turned when the group is
-   folded; its rooms are put away, and a small dot stands for each one folded away. Nexus's dots are its own jewels, in the palette's enamel
+   folded; its rooms are put away, and a small dot stands for each one folded away. Lares' dots are its own jewels, in the palette's enamel
    (Ingenium's are amethyst, to fit its own palette: her words of 2 December). Keep, Join, Watch and Help each fold on their own, each is
    kept as it was left, and going to a room of a folded group opens the group. Home has no group and never folds. On a narrow screen,
    where the rooms run in one line without their groups' names, nothing is folded away. */
@@ -595,11 +595,11 @@ html[data-mode="night"] .count[data-nx-down],html[data-mode="night"] .copy[data-
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-app] .pv{display:none!important}
 /* Display's choices: a row of keys that does not fit goes on to a second row, each key whole (until 0.4 the Stone's keys broke their
-   words in two: "Faceted" over "ball"); and a line under a choice, where it needs one (Nexus 0.4) */
+   words in two: "Faceted" over "ball"); and a line under a choice, where it needs one (Lares 0.4) */
 .menu .seg{flex-wrap:wrap;max-width:100%;border-radius:18px}
 .menu .seg button{white-space:nowrap}
 .menu .mhint{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--ink3)}
-/* ======== the rooms (Nexus 0.5, 5 December 2026) ========
+/* ======== the rooms (Lares 0.5, 5 December 2026) ========
    Her words (5 December 2026): "Then I want you to properly audit the Nexus app and really expand and deepen all of its pages and features."
    Each room is a page as Home is: a head (the slab, its eyebrow, the mark Example home, its name, its readings as raised pills, its keys and
    its stage) and its panels. Every line of a panel is a key: it lifts under the pointer and sinks when pressed. Nothing new is drawn: the
@@ -694,13 +694,13 @@ html[data-mode="day"] .hero .hint{color:color-mix(in srgb,var(--ink3) 50%,var(--
 html[data-mode="day"] .nd .foot .fw,html[data-mode="day"] .nd .foot small{color:color-mix(in srgb,var(--ink3) 50%,var(--ink2))}
 @media (max-width:1000px){.panels.two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.rhead{padding:22px 18px 20px}.rhead h1{font-size:36px}.frow{grid-template-columns:minmax(0,1fr);gap:6px}.ga{padding:10px 8px 2px 10px}}
-/* ======== Nexus's door (Nexus 0.3, 5 December 2026) ========
+/* ======== Lares' door (Lares 0.3, 5 December 2026) ========
    Her words (5 December 2026): "I chose the constellation design, please build it into the app and continue working on my requests", and then:
    "I want you to also build the other options into the app as alternate options for the introduction door, please make the fix".
    The three ideas of the door she chose from (her file Nexus_Door_Designs, made in another session), built as they were drawn: the
-   constellation, the door Nexus opens on; the sphere and the vault, each chosen under Display (Door). Until 0.4 a key at the door's
+   constellation, the door Lares opens on; the sphere and the vault, each chosen under Display (Door). Until 0.4 a key at the door's
    upper left chose too; her words (5 December 2026): "I also want you to remove the different design for the introduction door setting from the introduction door header and fold it into the Display panel inside of the app instead". The door fills the page
-   and nothing of the app is seen behind it. Its people are the household's own: at this stage the one who opens Nexus, and "Someone else",
+   and nothing of the app is seen behind it. Its people are the household's own: at this stage the one who opens Lares, and "Someone else",
    whose profile comes with the sign-in (the design's people were invented for its preview and are not in the app). Every rule below is the
    design's own, kept within the door; what is new is marked: the door laid over the app, the light at its corner, its foot, and the colours of
    the other palettes (the design drew Lapis and gold only, and Lapis and gold keeps its values exactly). */
@@ -887,7 +887,7 @@ html[data-motion="minimal"] .nd .lines .ln.on,html[data-motion="minimal"] .nd .d
   .nd .nd-whoseg button{padding:0 10px;font-size:14px}
   .nd .star b{font-size:13px}
   .nd .star .st span{display:none}}
-</style><style>/* ---- Nexus's sign-in, profiles and levels of access (from Nexus 0.8). The card on the door, the person key in the top bar and its panel,
+</style><style>/* ---- Lares' sign-in, profiles and levels of access (from Lares 0.8). The card on the door, the person key in the top bar and its panel,
    and the household in People. Made from the page's own parts: the door's plates and medallions, the family's keys, the wells of its
    switches, the slab of its panels. ---- */
 /* the card on the door: in the place of the door's keys (under the figure; in the constellation, in the left column), raised as the door's
@@ -1005,7 +1005,7 @@ html.sg-signed:not(.sg-who-in) .nd .nd-tour{display:none}
 .sg-msg:empty{min-height:0;margin:0}
 .nd.sg-on .nd-col .nd-lede,.nd.sg-on .nd-col .v-read{display:none}
 </style><style id="guide-css">
-/* ---- Nexus's own Guide, and its guided tour (from 0.9). Made from the page's own parts: the room's plate and its desk, the raised keys,
+/* ---- Lares' own Guide, and its guided tour (from 0.9). Made from the page's own parts: the room's plate and its desk, the raised keys,
    the jewels and orbs, the gold eyebrows and the vault door's gold. At its head, an open golden book (her words, 6 December 2026: "I would
    much rather the open golden book design over this ugly mess"); below, no long wide card (her words: "change those long and wide cards on
    the "Chapter by chapter" section and the rest of the page"): the chapters are a contents, and the parts lie under divider tabs, as she
@@ -1238,19 +1238,18 @@ html[data-motion="minimal"] .gx-tab{transition:none}
 </style>
 </head><body>
 <div class="pv" role="region" aria-label="The preview's choices">
-  <h2><b>Nexus</b> · Stage 0 · the look, made again</h2>
+  <h2><b>Lares</b> · Stage 0 · the look, made again</h2>
   <div class="grp"><span>Palette</span><div class="sws" id="pvPal"></div></div>
   <div class="grp"><span>Light</span><div class="seg" id="pvMode"></div></div>
   <div class="grp"><span>Logo</span><div class="seg" id="pvLogo"></div></div>
   <div class="grp"><span>Stone</span><div class="seg" id="pvStone"></div></div>
   <div class="grp"><span>Gold</span><div class="seg" id="pvGold"></div></div>
-  <div class="grp"><span>Name</span><div class="seg" id="pvName"></div></div>
   <div class="grp"><span>Motion</span><div class="seg" id="pvMotion"></div></div>
   <div class="grp"><span>Sound</span><div class="seg" id="pvSound"></div></div>
 </div>
 <div class="app">
   <header class="top">
-    <div class="brand" id="brand" role="button" tabindex="0" title="Nexus" aria-label="Nexus: press the knot"><canvas id="logoBar" aria-label="Nexus's seal: the knot"></canvas><b id="word">NEXUS</b></div>
+    <div class="brand" id="brand" role="button" tabindex="0" title="Lares" aria-label="Lares: press the knot"><canvas id="logoBar" aria-label="Lares' seal: the knot"></canvas><b id="word">LARES</b></div>
     <div class="tools" id="topTools">
       <button type="button" class="cl-chev" id="topChevron" title="Hide or show the controls" aria-label="Hide or show the controls" aria-expanded="true">›</button>
       <button type="button" class="cl-key" id="homeKey" title="Every device is at home or reached through your tunnel. Press to see the devices." aria-label="At home: every device is at home or reached through your tunnel" data-say="Every device is at home or reached through your tunnel."><i class="jewel lapis breath" aria-hidden="true"></i><span class="kl">At home</span></button>
@@ -1258,7 +1257,7 @@ html[data-motion="minimal"] .gx-tab{transition:none}
       <button type="button" class="cl-key" id="lastKey" title="The last copy, of every device that was awake. Press to see the backups." data-say="The last copy was 12 minutes ago, of every device that was awake."><span class="kl">Last copy: 12 min ago</span></button>
       <button type="button" class="cl-key" id="clockKey" title="The time on the Mac mini" data-say="The time on the Mac mini."><span class="kclock" id="clock">12:44 PM</span></button>
       <button type="button" class="cl-key" id="dispKey" title="Display: the palette, light, door, logo, stone, gold, name, motion and sound" aria-label="Display" aria-haspopup="true"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg><span class="kl">Display</span></button>
-      <button type="button" class="cl-key" id="aboutKey" title="About Nexus, its version and build" aria-label="About" aria-haspopup="dialog"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg><span class="kl">About</span></button>
+      <button type="button" class="cl-key" id="aboutKey" title="About Lares, its version and build" aria-label="About" aria-haspopup="dialog"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg><span class="kl">About</span></button>
       <button type="button" class="cl-key" id="helpKey" title="Help (F1): the Guide, how each part works, in plain words" aria-label="Help" aria-keyshortcuts="F1"><span class="kl">Help</span><span class="q" aria-hidden="true">?</span></button>
     </div>
   </header>
@@ -1284,7 +1283,7 @@ html[data-motion="minimal"] .gx-tab{transition:none}
             <button class="key" data-go="devices" data-jump="join"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add a device</button>
             <button class="key" id="restore" data-go="backups" data-jump="season"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>Try a restore</button>
           </div>
-          <p class="hint">Point at the sphere and it lifts and turns to you. Press it anywhere to open the next device, or press a jewel to open its own. Turn the rings with your hand, and press the knot at its heart for Nexus's own flourish.</p>
+          <p class="hint">Point at the sphere and it lifts and turns to you. Press it anywhere to open the next device, or press a jewel to open its own. Turn the rings with your hand, and press the knot at its heart for Lares' own flourish.</p>
         </div>
         <div class="obj" id="obj"><canvas id="sphere" tabindex="0" aria-label="The armillary sphere of your home: the knot at its heart, a jewel for each device. Press the sphere to open the next device, or a jewel to open its own. The arrow keys turn it from one device to the next."></canvas>
           <div class="label" id="lab"><b></b><small></small></div></div>
@@ -1305,7 +1304,7 @@ html[data-motion="minimal"] .gx-tab{transition:none}
           <div class="homes" id="homes" role="button" tabindex="0" aria-label="Send a sealed copy to the family home">
             <span class="orb lapis h1"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H15v-6H9v6H3z"/></svg></span>
             <span class="orb pearl h2"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H15v-6H9v6H3z"/><path d="M12 7.5v.01"/></svg></span>
-            <span class="cap c1">Home: the Mac mini</span><span class="cap c2">The family home's Nexus</span>
+            <span class="cap c1">Home: the Mac mini</span><span class="cap c2">The family home's Lares</span>
             <svg class="wv" id="wv" viewBox="0 0 300 150" preserveAspectRatio="none"></svg>
           </div>
           <div class="word" role="button" tabindex="0" data-go="backups" data-jump="copies">
@@ -1325,19 +1324,18 @@ html[data-motion="minimal"] .gx-tab{transition:none}
       </div>
     </div>
     <div id="room" hidden></div>
-    <footer class="foot" id="foot"><span class="fw"><span id="footName">NEXUS</span> · <span id="footVer">0.10</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
+    <footer class="foot" id="foot"><span class="fw"><span id="footName">LARES</span> · <span id="footVer">0.11</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
   </main>
 </div>
 <div class="slab menu" id="menu" role="dialog" aria-label="Display">
-  <div class="eyebrow ink">Display</div><div class="title" style="font-size:26px">How Nexus looks</div>
+  <div class="eyebrow ink">Display</div><div class="title" style="font-size:26px">How Lares looks</div>
   <h5>Palette</h5><div class="sws" id="mPal"></div>
   <h5>Light</h5><div class="seg" id="mMode"></div>
   <h5>Door</h5><div class="seg" id="mDoor"></div>
-  <p class="mhint">The door Nexus opens on. The knot in the top bar opens it at any time.</p>
+  <p class="mhint">The door Lares opens on. The knot in the top bar opens it at any time.</p>
   <h5>Logo</h5><div class="seg" id="mLogo"></div>
   <h5>Stone</h5><div class="seg" id="mStone"></div>
   <h5>Gold</h5><div class="seg" id="mGold"></div>
-  <h5>Name</h5><div class="seg" id="mName"></div>
   <h5>Motion</h5><div class="seg" id="mMotion"></div>
   <h5>Sound</h5><div id="mSound"></div>
   <p style="margin:14px 0 0;font-size:12.5px;color:var(--ink3)">Every choice here stays a choice inside the app.</p>
@@ -1345,9 +1343,9 @@ html[data-motion="minimal"] .gx-tab{transition:none}
 <div class="nx-about" id="about" role="dialog" aria-modal="true" aria-labelledby="abTitle" hidden>
   <section class="slab ab-card">
     <div class="eyebrow ink">About</div>
-    <h2 class="title" id="abTitle">About Nexus</h2>
-    <p id="abWhat">Nexus keeps a home's devices, backups, network and services safe in one place, on the home's own devices, and gives a family's businesses a side of their own, kept apart and joined only when its owner chooses. It is one of the apps of the Offline Project, with Ingenium, Phaistos and Clavis.</p>
-    <p>This build shows Nexus's look, its live 3D logo and sphere, its sounds and its keys, with an example home: the devices and numbers on its pages are invented. Its services (backups, devices, the family home) are being built. It runs on this device alone, keeps its settings here, and sends nothing anywhere.</p>
+    <h2 class="title" id="abTitle">About Lares</h2>
+    <p id="abWhat">Lares keeps a home's devices, backups, network and services safe in one place, on the home's own devices, and gives a family's businesses a side of their own, kept apart and joined only when its owner chooses. It is one of the apps of the Offline Project, with Ingenium, Phaistos and Clavis.</p>
+    <p>This build shows Lares' look, its live 3D logo and sphere, its sounds and its keys, with an example home: the devices and numbers on its pages are invented. Its services (backups, devices, the family home) are being built. It runs on this device alone, keeps its settings here, and sends nothing anywhere.</p>
     <div class="ab-ver"><b>Version <span id="abVer">0.6</span></b><span id="abWhere">The page, in a web browser</span></div>
     <div class="ab-foot"><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></div>
     <div class="row"><button type="button" class="key primary" id="abClose">Close</button></div>
@@ -1360,14 +1358,14 @@ html[data-motion="minimal"] .gx-tab{transition:none}
     <circle r="70" stroke-width=".4"/><circle r="46" stroke-width=".45" stroke-dasharray="1.2 2.4"/>
     <ellipse rx="80" ry="27" stroke-width=".5" transform="rotate(-22)"/><ellipse rx="27" ry="80" stroke-width=".5" transform="rotate(-22)"/></g></symbol>
 </defs></svg>
-<div class="nd" id="introDoor" role="dialog" aria-modal="true" aria-label="Welcome to Nexus" data-design="3">
+<div class="nd" id="introDoor" role="dialog" aria-modal="true" aria-label="Welcome to Lares" data-design="3">
   <div class="seg nd-corner nd-theme" id="ndTheme" role="group" aria-label="Theme: light, follow the system, dark">
     <button type="button" data-m="day" aria-label="Light theme" title="Light">&#9728;&#xFE0E;</button><button type="button" data-m="auto" aria-label="Follow the system theme" title="Follow the system">&#9680;&#xFE0E;</button><button type="button" data-m="night" aria-label="Dark theme" title="Dark">&#9790;&#xFE0E;</button>
   </div>
 
-  <section id="ndD1" class="nd-col" aria-label="Welcome to Nexus: the sphere" hidden>
+  <section id="ndD1" class="nd-col" aria-label="Welcome to Lares: the sphere" hidden>
     <button type="button" class="nd-date" data-nd-date></button>
-    <h1><button type="button" class="nd-name" data-nd-flourish>Nexus</button></h1>
+    <h1><button type="button" class="nd-name" data-nd-flourish>Lares</button></h1>
     <div class="nd-sub" data-nd-motto>THE BOND THAT JOINS</div>
     <p class="nd-lede">Each person of the household has a jewel on the sphere. Choose who you are, or press your jewel to go in.</p>
     <div class="nd-sph" id="ndSphBox"><canvas id="ndSph" tabindex="0" aria-label="The armillary sphere: a jewel for each person of the household, the knot at its heart. Press a jewel to go in as that person; press the sphere, or use the arrow keys, to bring the next person to the front."></canvas><div class="nd-tags" id="ndTags" aria-hidden="true"></div></div>
@@ -1377,9 +1375,9 @@ html[data-motion="minimal"] .gx-tab{transition:none}
     <label class="nd-straight"><span class="eswitch"><input type="checkbox" data-nd-straight><span class="etrack"></span></span><span>Open straight to the app from now on</span></label>
   </section>
 
-  <section id="ndD2" class="nd-col" aria-label="Welcome to Nexus: the vault" hidden>
+  <section id="ndD2" class="nd-col" aria-label="Welcome to Lares: the vault" hidden>
     <button type="button" class="nd-date" data-nd-date></button>
-    <h1><button type="button" class="nd-name" data-nd-flourish>Nexus</button></h1>
+    <h1><button type="button" class="nd-name" data-nd-flourish>Lares</button></h1>
     <div class="nd-sub" data-nd-motto>THE BOND THAT JOINS</div>
     <p class="nd-lede">Your home's vault. Choose who you are, and its bolts draw back for you.</p>
     <div class="nd-vault" id="ndVault">
@@ -1388,7 +1386,7 @@ html[data-motion="minimal"] .gx-tab{transition:none}
       <div id="ndBolts"></div>
       <div class="v-door"><svg class="v-face" aria-hidden="true"><use href="#ndFace"/></svg>
         <div class="v-bezel" id="ndBezel" aria-hidden="true"></div>
-        <div class="v-knot"><canvas id="ndKnot2" class="nd-knot-cv" aria-label="Nexus's logo, the knot. Press it and it plays its flourish."></canvas></div>
+        <div class="v-knot"><canvas id="ndKnot2" class="nd-knot-cv" aria-label="Lares' logo, the knot. Press it and it plays its flourish."></canvas></div>
         <div id="ndVwho"></div></div>
     </div>
     <p class="v-read" id="ndVread"></p>
@@ -1397,17 +1395,17 @@ html[data-motion="minimal"] .gx-tab{transition:none}
     <label class="nd-straight"><span class="eswitch"><input type="checkbox" data-nd-straight><span class="etrack"></span></span><span>Open straight to the app from now on</span></label>
   </section>
 
-  <section id="ndD3" class="nd-sky" aria-label="Welcome to Nexus: the constellation">
+  <section id="ndD3" class="nd-sky" aria-label="Welcome to Lares: the constellation">
     <div class="cart">
       <button type="button" class="nd-date" data-nd-date></button>
-      <h1><button type="button" class="nd-name" data-nd-flourish>Nexus</button></h1>
+      <h1><button type="button" class="nd-name" data-nd-flourish>Lares</button></h1>
       <div class="nd-sub" data-nd-motto>THE BOND THAT JOINS</div>
       <p class="nd-lede">The household drawn as one figure: each person a star, and every star joined to the knot. Press your star to go in.</p>
     </div>
     <div class="fig" id="ndFig">
       <div class="dust" id="ndDust" aria-hidden="true"></div>
       <svg class="lines" id="ndLines" aria-hidden="true"></svg>
-      <div class="s-knot"><canvas id="ndKnot3" class="nd-knot-cv" aria-label="Nexus's logo, the knot. Press it and it plays its flourish."></canvas></div>
+      <div class="s-knot"><canvas id="ndKnot3" class="nd-knot-cv" aria-label="Lares' logo, the knot. Press it and it plays its flourish."></canvas></div>
       <div id="ndStars"></div>
     </div>
     <div class="s-keys">
@@ -1415,14 +1413,14 @@ html[data-motion="minimal"] .gx-tab{transition:none}
       <p class="nd-tour">New here? <button type="button" class="key small" data-nd-tour>Take the tour</button><button type="button" class="key small" data-nd-guide>Read the Guide</button></p>
       <label class="nd-straight"><span class="eswitch"><input type="checkbox" data-nd-straight><span class="etrack"></span></span><span>Open straight to the app from now on</span></label>
     </div>
-    <footer class="foot nd-foot" id="ndFoot"><span class="fw"><span id="ndWord">NEXUS</span> · <span id="ndVer">0.10</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
+    <footer class="foot nd-foot" id="ndFoot"><span class="fw"><span id="ndWord">LARES</span> · <span id="ndVer">0.11</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
   </section>
 </div>
 <script>/* before the page is first drawn: the door stays shut for anyone who chose to open straight to the app, and shows the door chosen */
 try{(function(){var sv=JSON.parse(localStorage.getItem("nexus-preview-2")||"{}"),d=document.getElementById("introDoor");if(sv.doorSkip===true&&!localStorage.getItem("nexus-signin-people")){d.hidden=true;return;}
   if(sv.door==="sphere"||sv.door==="vault"){var n=sv.door==="sphere"?1:2;d.setAttribute("data-design",String(n));document.getElementById("ndD3").hidden=true;document.getElementById("ndD"+n).hidden=false;}})();}catch(e){}</script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>/* NEXUS, the drawings in true 3D: the knot (its logo) and the armillary sphere (its head), drawn live with WebGL.
+<script>/* LARES, the drawings in true 3D: the knot (its logo) and the armillary sphere (its head), drawn live with WebGL.
    The light is the light Phaistos's gold is rendered in (phaistos/gold_render.py): a large soft window at the upper left, a rim light
    at the right, a light from above, a dark floor (the dark in a reflection is what makes gold read as gold), gold's own reflectance
    that pales at a glancing angle, gold seen in gold deepening, and a strip light that passes across it to make it glisten.
@@ -1853,7 +1851,7 @@ var Vis = (function () {
   return {
     watch: function (cv, f) { var r = seen.get(cv); if (!r) { r = { v: true, f: [] }; seen.set(cv, r); if (io) io.observe(cv); } r.f.push(f); },
     on: function (cv) { var r = seen.get(cv); if (r && !r.v) return false;
-      /* Nexus's door fills the page (Nexus 0.3): while it stands, a drawing outside it is not seen, so it is not drawn; as the door fades away, the
+      /* Lares' door fills the page (Lares 0.3): while it stands, a drawing outside it is not seen, so it is not drawn; as the door fades away, the
          page behind it is drawn again */
       var dr = D.getElementById("introDoor"); if (dr && !dr.hidden && !dr.classList.contains("leaving") && !(cv.closest && cv.closest("#introDoor"))) return false;
       var b = cv.getBoundingClientRect(); return b.width >= 4 && b.height >= 4; }
@@ -1973,7 +1971,7 @@ var Pace = (function () {
 })();
 var motion = function () { var m = D.documentElement.getAttribute("data-motion") || "full"; try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) m = "minimal"; } catch (e) {} return m; };
 
-/* ---------------- sound: Ingenium's own, through Nexus's sound module ----------------
+/* ---------------- sound: Ingenium's own, through Lares' sound module ----------------
    Her words (4 December 2026): "I want you to add the same sound and 3D animation from Ingenium for Nexus. I want full and exact parity."
    The engine makes no sound of its own: it tells the page's sound module (window.NXSound, nxsound.js: Ingenium's sound module, its R176,
    carried over whole) what happened, as Ingenium's logo and its 3D heads tell Ingenium's: the logo, or the knot at the sphere's heart, or its
@@ -3103,16 +3101,16 @@ function Sphere(cv, opt) {
 
 W.NX3 = { Logo: Logo, Sphere: Sphere, Still: Still, Snd: Snd, PAL: PAL }; W.NX3.Gpu = Gpu; W.NX3.Pace = Pace; W.NX3.Mesh = Mesh;
 })();
-</script><script>/* ============ NEXUS'S SOUNDS: INGENIUM'S OWN, CARRIED OVER WHOLE (4 December 2026) ============
+</script><script>/* ============ LARES' SOUNDS: INGENIUM'S OWN, CARRIED OVER WHOLE (4 December 2026) ============
    Her words (4 December 2026): "I want you to add the same sound and 3D animation from Ingenium for Nexus. I want full and exact parity."
    Earlier the same day: "There is no analogue sounds or feel inside of the app, it just feels silent and hollow".
    This is Ingenium's sound module (its R176: Ingenium 6.7 of 25 October 2026, with its voices of 6.8.4 and its touch of 6.8.5), carried over
    whole: the same two parts (a tone that rises in a few thousandths of a second and dies away, and a grain of filtered noise), the same
    voices with the same names, the same levels (0.55 by default), the same pace and the same gaps, straight to the speakers with nothing in
    the way, the same rules for when a sound may play, the same controls (On and Off, a volume named in words, More sound choices, Test the
-   sounds) and the same panel of choices. Only what must differ does: the names of the places (Nexus's rooms for Ingenium's pages), its own
-   storage key (it never reads or writes another app's), the keys it listens to (Nexus's own), and the welcome door's sound, kept for the
-   door Nexus does not have yet (its choice is shown, and tested, once the page has a door, #introDoor).
+   sounds) and the same panel of choices. Only what must differ does: the names of the places (Lares' rooms for Ingenium's pages), its own
+   storage key (it never reads or writes another app's), the keys it listens to (Lares' own), and the welcome door's sound, kept for the
+   door Lares does not have yet (its choice is shown, and tested, once the page has a door, #introDoor).
    WHERE THEY SOUND, as in Ingenium: choosing a room from the side, or pressing the logo (paper: Page set); a notice that something was
    saved, kept or copied (confirm: Logo mark); any other notice (notify: Study chime); a raised key going down (keys: Key press), and the
    pointer coming onto one (hover: Key touch); the Display panel rising (cards: Card lift). On the sphere, as on Ingenium's 3D heads (its
@@ -3141,7 +3139,7 @@ var NAMES={firstLight:"First light",studyLamp:"Study lamp",evensong:"Evensong",
 var ROLES=[
   ["notify","Notices and reminders","When a reminder or a notice appears.",["studyChime","handBell","inkDrop"],"for notices and reminders"],
   ["confirm","Keeping something","When something is saved, kept or copied.",["sealMark","pressClick","feltSeal"],"for keeping something"],
-  ["room","Entering Nexus","When you go through the welcome door.",["firstLight","studyLamp","evensong"],"for entering Nexus"],
+  ["room","Entering Lares","When you go through the welcome door.",["firstLight","studyLamp","evensong"],"for entering Lares"],
   ["paper","Moving between rooms","When you choose a room from the side, or press the logo.",["pageSet","bookShut","lecternLift","stacksPass"],"for moving between rooms"],
   ["keys","Pressing a key","When a raised key goes down under your finger or pointer.",["keyPress","softKey","keysOff"],"for pressing a key"],
   ["cards","A card opening","When a panel or a card rises onto the screen.",["cardLift","cardChime","cardsOff"],"for a card opening"],
@@ -3341,8 +3339,8 @@ function trimWord(v){var p=pct(v);return p<=0?"Silent":p<80?"Softer":p<=120?"Sam
 function trimText(v){var p=pct(v);return (p<=0?"Silent":p<80?"Softer than the others":p<=120?"The same as the others":"Louder than the others")+", "+p+" percent";}
 function idle(only){if(!cfg.on)return "Sounds are off.";
   if(!(cfg.vol>0))return "The volume is at Silent. Turn it up to hear the sounds.";
-  if(hostQuiet)return "The Claude app has muted this preview, so its sounds cannot be heard here. They play in the installed Nexus app.";
-  if(held)return Object.keys(URLS).length?"Your browser held the live sound back, so Nexus plays the same sounds another way.":"Your browser is holding the sound back. Press any key again.";
+  if(hostQuiet)return "The Claude app has muted this preview, so its sounds cannot be heard here. They play in the installed Lares app.";
+  if(held)return Object.keys(URLS).length?"Your browser held the live sound back, so Lares plays the same sounds another way.":"Your browser is holding the sound back. Press any key again.";
   return only?"":"Sounds made on this device, as each thing happens.";}
 var sayT=0,saying="";
 function note(n){var t=saying||idle(n.getAttribute("data-snd-note")==="only");if(n.textContent!==t)n.textContent=t;}
@@ -3467,18 +3465,18 @@ function current(){var b=D.querySelector('nav button[aria-current="page"]');retu
    until it runs, and each time with one silent sample started inside the touch, which Safari and some tablets' browsers need besides the
    waking itself (older Safari only, before). A sound held back by the device (an iPhone or iPad set to silent) cannot be woken by a page. */
 /* Her words (4 December 2026): "Nexus is still really quiet". On an iPhone or iPad the side switch set to silent holds back every sound a
-   page makes, because a page's sounds are treated as a game's, not as music's. Measured the same day, Nexus's sounds left the page as loud
+   page makes, because a page's sounds are treated as a game's, not as music's. Measured the same day, Lares' sounds left the page as loud
    as Ingenium's (a key's press peaking at 0.15 of the speakers' range in both, a room's at 0.15), inside Claude's viewer as well; so on
-   an iPhone or iPad Nexus now asks to be heard as music is, and its sounds play through the silent switch, as the Nexus app's own do. The
-   system decides one thing more: music playing in another app may pause while Nexus sounds. Only on an iPhone or iPad, only where the
-   system offers the choice, never inside the Nexus app (which asks the system itself, letting other music play on), and given back
+   an iPhone or iPad Lares now asks to be heard as music is, and its sounds play through the silent switch, as the Lares app's own do. The
+   system decides one thing more: music playing in another app may pause while Lares sounds. Only on an iPhone or iPad, only where the
+   system offers the choice, never inside the Lares app (which asks the system itself, letting other music play on), and given back
    when the sound is turned off. */
 var IOS=false;try{IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);}catch(e){}
 function throughSilent(on){if(!IOS||W.__nexusApp)return;try{var s=navigator.audioSession;if(!s)return;var want=on?"playback":"auto";if(s.type!==want)s.type=want;}catch(e){}}
 /* ---------- when the app showing the page keeps it quiet ----------
    The Claude app's viewer can keep an artifact quiet. Its own code (read 4 December 2026) puts a volume of its own between the page's
    sound and the speakers, and while it keeps the page quiet it sets that volume to nothing; the page's live sound still reads as
-   running. So the preview said "Playing" while nothing could be heard. Nexus cannot undo that, and does not try. It only sees it, so it
+   running. So the preview said "Playing" while nothing could be heard. Lares cannot undo that, and does not try. It only sees it, so it
    never says "Playing" when the sound cannot be heard: in that state the viewer also takes over the "muted" property of each sound the
    page plays, which it does nowhere else. A silent sound started inside each press shows it. */
 var hostQuiet=false,quietEl=null,QWAV="data:audio/wav;base64,UklGRmQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
@@ -3507,7 +3505,7 @@ D.addEventListener("click",function(e){if(!e.isTrusted)return;var t=e.target;if(
 
 /* a raised key going down sounds as it moves (pointer, or Enter and Space on it); never for typing, never inside the sound choices (Listen
    must be heard alone), never the sound's own On and Off and Test keys. It never holds back the other sounds: a key's press is not counted
-   as the last sound. Nexus's raised keys are its buttons, its swatches and its links. */
+   as the last sound. Lares' raised keys are its buttons, its swatches and its links. */
 /* An app's seal (data-nx-seal: Ingenium's, beside the family) neither ticks under the pointer nor taps as it goes down: it sounds as
    Ingenium's seal on Home sounds (Ingenium's R176), with the Page set alone, as the press is let go (data-nx-sound="paper"). */
 var KEYSEL='button,[role="button"],.sw,a[href],summary,.count,.copy,.bar,.word,.fm,.hc,.tlab',keyAt=0;
@@ -3520,7 +3518,7 @@ D.addEventListener("pointerdown",function(e){if(!e.isTrusted||(e.button!=null&&e
 D.addEventListener("keydown",function(e){if(!e.isTrusted||e.repeat||(e.key!=="Enter"&&e.key!==" "))return;var t=e.target;
   try{if(t&&t.matches&&t.tagName==="BUTTON"&&t.matches(KEYSEL))keyDown(t,null);}catch(x){}},true);
 /* a raised key ticks faintly as the pointer comes onto it (a mouse or a pen; a touch is a press). The same key does not tick twice in a row;
-   never inside the sound choices. Nexus draws some of its keys afresh where they stand (the rooms along the side, when a room is chosen): a
+   never inside the sound choices. Lares draws some of its keys afresh where they stand (the rooms along the side, when a room is chosen): a
    key drawn afresh under a pointer that has not moved was not touched, so it does not tick (Ingenium's keys stay where they are drawn) */
 var HOVERSEL='button,[role="button"],.sw,a[href],summary,.count,.copy,.bar,.word,.fm,.tlab',hoverAt=0,lastHover=null,lastXY="";
 function hoverOn(k){if(!k||k.disabled||k.getAttribute("aria-disabled")==="true"||!allowed())return false;
@@ -3535,7 +3533,7 @@ D.addEventListener("pointerover",function(e){if(!e.isTrusted||e.pointerType==="t
    quick tap left no trace. Now every key is marked as down the moment a finger or a pointer comes onto it (data-nx-down: "touch" or
    "pointer"), stays down at least 150 ms however quick the tap, and is let up when the finger or button lifts, leaves the key or starts
    to scroll. The page's styles draw a key that is down as a pressed key, deeper under a finger (which has no lift before it). Under a
-   finger the device answers too, where it can: the Nexus app's own tap (an iPhone's or an Android tablet's), or a short pulse on a
+   finger the device answers too, where it can: the Lares app's own tap (an iPhone's or an Android tablet's), or a short pulse on a
    phone that offers one to pages. */
 var MINDOWN=150,downK=null,downAt=0,upT=0;
 function letUp(k){try{if(k)k.removeAttribute("data-nx-down");}catch(e){}}
@@ -3567,7 +3565,7 @@ function watchDoor(){var d=$("introDoor");if(!d||d.__nxs)return;d.__nxs=1;var wa
   try{new MutationObserver(function(){var now=!d.hidden;if(was&&!now&&Date.now()-doorAt>1200&&recent(1500))play("room",{});was=now;})
     .observe(d,{attributes:true,attributeFilter:["hidden"]});}catch(e){}}
 
-/* the styles of the Sound section and the panel of choices, in Nexus's own colours and keys, by day and by night */
+/* the styles of the Sound section and the panel of choices, in Lares' own colours and keys, by day and by night */
 function styles(){if($("nxs-css"))return;var s=mk("style");s.id="nxs-css";s.textContent=[
   ".snd .snd-vol{display:flex;align-items:center;gap:10px;margin:10px 0 0}",
   ".snd .snd-lab{flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--ink2)}",
@@ -3657,18 +3655,18 @@ var ROOMS=[
   {sec:"Keep",items:[["backups","Backups","Arca","M4 7h16v12H4zM4 7l2-3h12l2 3M9 12h6"],["files","Files and sync","","M4 4h10l6 6v10H4zM14 4v6h6"],
      ["storage","Storage","Horreum","M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"],
      ["photos","Photos","","M4 6h16v13H4zM8 14l3-3 3 3 2-2 4 4M9 9.5h.01"]]},
-  {sec:"Join",items:[["devices","Devices","Lares","M3 5h12v9H3zM7 19h4M9 14v5M17 8h4v11h-4z"],["people","People","","M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M16 11a2.5 2.5 0 1 0 0-5M18 14.5c2 .6 3.4 2.4 3.8 5.5"],
+  {sec:"Join",items:[["devices","Devices","","M3 5h12v9H3zM7 19h4M9 14v5M17 8h4v11h-4z"],["people","People","","M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M16 11a2.5 2.5 0 1 0 0-5M18 14.5c2 .6 3.4 2.4 3.8 5.5"],
      ["away","Away","Iter","M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"],
      ["services","Services","Officia","M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"],
      ["models","Models","Mentes","M9 3h6M10 3v4l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 16l-5-9V3"]]},
   {sec:"Watch",items:[["alerts","Alerts","Vigiliae","M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"],["record","Record","Acta","M6 3h9l4 4v14H6zM9 10h7M9 14h7M9 18h5"],
      ["security","Security","Praesidium","M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"]]},
   {sec:"Help",items:[["guide","Guide","","M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"],["settings","Settings","","M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .2-1.3-1.5.3-2-3-1-1 1.8h-2L9 3.7l-3 1 .3 2L5 8.2 3 8 2 11l2 1-.2 2L2 15l1 3 2-.2 1.3 1.5-.3 2 3 1 1-1.8h2l1 1.8 3-1-.3-2 1.3-1.5 2 .2 1-3-2-1z"]]}];
-var LATER={backups:["Backups","Arca, the chest","Each device's backups, hour by hour, and the three copies: here, on the second drive, and at the family home's Nexus. A whole restore, tried once a season.","Stage 1, the first to be built"],
+var LATER={backups:["Backups","Arca, the chest","Each device's backups, hour by hour, and the three copies: here, on the second drive, and at the family home's Lares. A whole restore, tried once a season.","Stage 1, the first to be built"],
   files:["Files and sync","","The same files on every device, kept at home, with every older version, and deleted files kept for 30 days.","Stage 2"],
   storage:["Storage","Horreum, the storehouse","What is kept, by kind and by device, and how fast it grows.","Stage 1"],
   photos:["Photos","","The photo and video library of every device, at home.","Stage 5"],
-  devices:["Devices","Lares, the household's own","Each device with its own access, which you can withdraw at any moment.","Stage 1"],
+  devices:["Devices","","Each device with its own access, which you can withdraw at any moment.","Stage 1"],
   people:["People","","An account and a private space for each person, and the levels of access you give, from a little to all of it, by you alone.","Stage 4"],
   away:["Away","Iter, the way home","The private tunnel only your own devices can join, run at home through one guarded opening.","Stage 2"],
   services:["Services","Officia, the duties","Each service the Mac mini keeps for your apps, and its health.","Stage 1"],
@@ -3698,12 +3696,13 @@ var PALS={
   onyx:{name:"Onyx and champagne",m:["#fff4dc","#d9c39a","#8a7346"],j:["#6a6a74","#16161a","#000000"],
     d:{acc:"#2a2620",accR:"42,38,32",pa:"#3a3530",pb:"#1c1916",pedge:"#0a0908",ink1:"#1c1a17",ink2:"#48443d",ink3:"#706a62",amb:"30,26,20",d0:"#fdfcfa",d1:"#f1eee8",d2:"#e3ded4",bg:"#f6f4f0",hi:"#ffffff",lo:"#faf9f6",keyA:"#ffffff",keyB:"#f5f3ee",gold:"#8a6a2e",goldEdge:"#d9c39a",en:"#1a1a1e",enD:"#000000",orbInk:"#48443d"},
     n:{acc:"#e2c98f",accR:"226,201,143",pa:"#3a3530",pb:"#1c1916",pedge:"#000000",ink1:"#f4efe6",ink2:"#d6cfc2",ink3:"#a39b8e",amb:"0,0,0",d0:"#2a2722",d1:"#171512",d2:"#0a0a09",bg:"#0b0a09",hi:"#1d1b18",lo:"#181614",keyA:"#24211d",keyB:"#1d1b18",gold:"#e2c98f",goldEdge:"#a8925c",en:"#2a2a30",enD:"#000000",orbInk:"#48443d"}}};
-var NAMES={Nexus:"the bond that joins",Arx:"the citadel",Lares:"the household's own"};
-var st={pal:"lapis",mode:"day",logo:"heart",stone:"ball",stoneSet:0,gold:"deep",name:"Nexus",motion:"full",sound:"on",room:"home",sel:0,tab:"all",fold:{},navCollapsed:false,topCollapsed:false,door:"stars",doorSkip:false,tour:null};
+/* 0.11: the app has one name, Lares (her words, 14 December 2026); it is no longer a choice in Display or Settings */
+var APPN="Lares",MOTTO="the household's own";
+var st={pal:"lapis",mode:"day",logo:"heart",stone:"ball",stoneSet:0,gold:"deep",motion:"full",sound:"on",room:"home",sel:0,tab:"all",fold:{},navCollapsed:false,topCollapsed:false,door:"stars",doorSkip:false,tour:null};
 try{var sv=JSON.parse(localStorage.getItem("nexus-preview-2")||"{}");Object.keys(sv).forEach(function(k){if(k in st&&k!=="room")st[k]=sv[k];});if(!PALS[st.pal])st.pal="lapis";if(["dome","round","ball","galaxy"].indexOf(st.stone)<0||st.stoneSet!==2)st.stone="ball";}catch(e){}
 if(!st.fold||typeof st.fold!=="object"||Array.isArray(st.fold))st.fold={};
 st.navCollapsed=st.navCollapsed===true;st.topCollapsed=st.topCollapsed===true;
-/* the door (Nexus 0.3): which of the three, and whether Nexus opens straight to the app; the light may follow the system, as Ingenium's does */
+/* the door (Lares 0.3): which of the three, and whether Lares opens straight to the app; the light may follow the system, as Ingenium's does */
 st.doorSkip=st.doorSkip===true;if(["stars","sphere","vault"].indexOf(st.door)<0)st.door="stars";if(["day","night","auto"].indexOf(st.mode)<0)st.mode="day";
 function keep(){try{localStorage.setItem("nexus-preview-2",JSON.stringify(st));}catch(e){}}
 function $(id){return D.getElementById(id);}
@@ -3727,10 +3726,10 @@ function apply(){var P=PALS[st.pal],T0=P[ndNight()?"n":"d"],T=Object.assign({},T
     if(/^\d+,\d+,\d+$/.test(T0.accR||"")&&T0.acc===T0.gold){T.acc=deepG(T0.acc);T.accR=[1,3,5].map(function(i){return parseInt(T.acc.slice(i,i+2),16);}).join(",");}}H.style.setProperty("--gb1",deep?deepG("#e2c27a"):"#e2c27a");H.style.setProperty("--gb2",deep?deepG("#b9902f"):"#b9902f");H.setAttribute("data-pal",st.pal);H.setAttribute("data-mode",ndNight()?"night":"day");H.setAttribute("data-logo",st.logo);H.setAttribute("data-stone",st.stone);H.setAttribute("data-gold",st.gold==="light"?"light":"deep");H.setAttribute("data-motion",st.motion==="still"?"minimal":st.motion);
   Object.keys(T).forEach(function(k){H.style.setProperty("--"+k,T[k]);});
   H.style.setProperty("--desk","radial-gradient(ellipse 75% 85% at 72% 42%,"+T.d0+" 0%,"+T.d1+" 52%,"+T.d2+" 100%)");
-  $("word").textContent=st.name.toUpperCase();$("brand").title=st.name;$("footName").textContent=st.name.toUpperCase();$("abTitle").textContent="About "+st.name;
-  $("lede").textContent=st.name+", "+NAMES[st.name]+": every device, every backup and every service of your home, in one place. Your data stays on your own devices, and leaves home only as the sealed copy you send to the family home.";
+  $("word").textContent=APPN.toUpperCase();$("brand").title=APPN;$("footName").textContent=APPN.toUpperCase();$("abTitle").textContent="About "+APPN;
+  $("lede").textContent=APPN+", "+MOTTO+": every device, every backup and every service of your home, in one place. Your data stays on your own devices, and leaves home only as the sealed copy you send to the family home.";
   choices();keep();ndSync();rvSync();}
-/* the light: Day, Night, or as the system is set (Nexus 0.3: the door's own choice, as Ingenium's door has it; under Display too) */
+/* the light: Day, Night, or as the system is set (Lares 0.3: the door's own choice, as Ingenium's door has it; under Display too) */
 function ndDark(){try{return !!(W.matchMedia&&W.matchMedia("(prefers-color-scheme: dark)").matches);}catch(e){return false;}}
 function ndNight(){return st.mode==="night"||(st.mode==="auto"&&ndDark());}
 try{(function(){var q=W.matchMedia("(prefers-color-scheme: dark)"),f=function(){if(st.mode==="auto")apply();};if(q.addEventListener)q.addEventListener("change",f);else if(q.addListener)q.addListener(f);})();}catch(e){}
@@ -3740,10 +3739,10 @@ function seg(el,list,key){el.innerHTML=list.map(function(x){return '<button aria
 function sws(el){el.innerHTML=Object.keys(PALS).map(function(k){var P=PALS[k];return '<button class="sw" aria-pressed="'+(st.pal===k)+'" data-v="'+k+'" aria-label="'+P.name+'" style="--m1:'+P.m[0]+';--m2:'+P.m[1]+';--m3:'+P.m[2]+';--j1:'+P.j[0]+';--j2:'+P.j[1]+';--j3:'+P.j[2]+'"><i></i><b></b><em>'+P.name+'</em></button>';}).join("");
   Array.prototype.forEach.call(el.children,function(b){b.onclick=function(){st.pal=b.getAttribute("data-v");apply();say(PALS[st.pal].name);};});}
 function choices(){var fa=D.activeElement,fk=fa&&fa.parentNode&&fa.parentNode.id&&fa.hasAttribute&&fa.hasAttribute("data-v")?[fa.parentNode.id,fa.getAttribute("data-v")]:null;[["pvPal","mPal"]].forEach(function(a){a.forEach(function(id){sws($(id));});});
-  var L={mode:[["day","Day"],["auto","Follow the system"],["night","Night"]],door:[["stars","Constellation"],["sphere","Sphere"],["vault","Vault"]],logo:[["heart","With its sapphire heart"],["knot","The knot alone"]],stone:[["ball","Faceted ball"],["galaxy","Galaxy ball"],["round","Faceted round"],["dome","Smooth dome"]],gold:[["deep","Deep"],["light","Light"]],name:[["Nexus","Nexus"],["Arx","Arx"],["Lares","Lares"]],motion:[["full","Full"],["calm","Calm"],["still","Still"]],sound:[["on","On"],["off","Off"]]};
-  [["Mode","mode"],["Logo","logo"],["Stone","stone"],["Gold","gold"],["Name","name"],["Motion","motion"]].forEach(function(x){seg($("pv"+x[0]),L[x[1]],x[1]);seg($("m"+x[0]),L[x[1]],x[1]);});
+  var L={mode:[["day","Day"],["auto","Follow the system"],["night","Night"]],door:[["stars","Constellation"],["sphere","Sphere"],["vault","Vault"]],logo:[["heart","With its sapphire heart"],["knot","The knot alone"]],stone:[["ball","Faceted ball"],["galaxy","Galaxy ball"],["round","Faceted round"],["dome","Smooth dome"]],gold:[["deep","Deep"],["light","Light"]],motion:[["full","Full"],["calm","Calm"],["still","Still"]],sound:[["on","On"],["off","Off"]]};
+  [["Mode","mode"],["Logo","logo"],["Stone","stone"],["Gold","gold"],["Motion","motion"]].forEach(function(x){seg($("pv"+x[0]),L[x[1]],x[1]);seg($("m"+x[0]),L[x[1]],x[1]);});
   if($("mDoor"))seg($("mDoor"),L.door,"door");
-  /* Sound: Nexus's sound module (Ingenium's own) keeps its own On and Off and its level, so both places show the same */
+  /* Sound: Lares' sound module (Ingenium's own) keeps its own On and Off and its level, so both places show the same */
   if(window.NXSound){var ps=$("pvSound");if(ps&&!ps.__nxs){ps.__nxs=1;ps.innerHTML='<button type="button" data-snd-on="1" aria-pressed="false">On</button><button type="button" data-snd-on="0" aria-pressed="false">Off</button>';NXSound.bind(ps);ps.insertAdjacentHTML("afterend",'<span class="snd-state" role="status" aria-live="polite" data-snd-state></span>');NXSound.bind(ps.parentNode);}NXSound.mount($("mSound"));}
   /* the choice pressed by the keyboard keeps the focus, though it is drawn again */
   if(fk&&!D.contains(fa)){var fb=$(fk[0]);fb=fb&&fb.querySelector('[data-v="'+fk[1]+'"]');if(fb)try{fb.focus({preventScroll:true});}catch(e){}}}
@@ -3764,18 +3763,18 @@ function groupOf(r){for(var i=0;i<ROOMS.length;i++)for(var j=0;j<ROOMS[i].items.
 function room(r){var g=groupOf(r),opened=g&&st.fold[g],was=st.room,a=D.activeElement,fromNav=a&&a.closest&&a.closest("#nav button")?a.getAttribute("data-room"):"";st.room=r;if(opened){st.fold[g]=false;keep();}nav();
   /* the room in hand is never hidden: going to it opens its group */
   if(opened)Array.prototype.forEach.call($("nav").querySelectorAll('button[data-grp="'+g+'"]'),function(b,i){b.style.animationDelay=(i*0.035)+"s";b.classList.add("nx-unfold");});var home=r==="home";$("home").hidden=!home;$("room").hidden=home;
-  /* each room is drawn whole (Nexus 0.5: see the note at the head of the rooms). The window's title names it, a new room opens at its top,
+  /* each room is drawn whole (Lares 0.5: see the note at the head of the rooms). The window's title names it, a new room opens at its top,
      and a keyboard keeps its place: in the side, on the room's own key; elsewhere, on the room's name */
   if(home)$("room").innerHTML="";else rvShow(r);rvTitle();if(was!==r)try{W.scrollTo(0,0);}catch(e){}
   if(fromNav){var nb=$("nav").querySelector('button[data-room="'+fromNav+'"]');if(nb)try{nb.focus({preventScroll:true});}catch(e){}}
   else if(rvByKey()&&(!a||!D.contains(a)||a===D.body||(a.closest&&a.closest("[hidden]")))){var hd=home?D.querySelector(".hero h1"):$("rvH");if(hd){hd.setAttribute("tabindex","-1");try{hd.focus({preventScroll:true});}catch(e){}}}
   if(home&&sphere)sphere.kick();}
-/* ======== the rooms (Nexus 0.5, 5 December 2026) ========
+/* ======== the rooms (Lares 0.5, 5 December 2026) ========
    Her words (5 December 2026): "Then I want you to properly audit the Nexus app and really expand and deepen all of its pages and features."
    Until 0.5 fourteen of the fifteen rooms were one card each. Each is now a full page of the example home, made from the look that exists
    (the slab, the raised keys, the switch of choices, the jewels, the orbs, the meter and the bars): its readings, its lists (each line a key
    that does something), its actions, and the mark "Example home", which says what is invented. No key in a room reaches anything outside
-   this page: a key says what Nexus will do, and changes only what the page shows. Settings is real: its choices are the app's own, kept on
+   this page: a key says what Lares will do, and changes only what the page shows. Settings is real: its choices are the app's own, kept on
    this device. The rooms keep their place (the folder, the service, the choices) while the page is open, and forget it when it closes; the
    device in hand is Home's own, so Home, Backups and Devices always show the same device. */
 var RS={dtab:"all",folder:0,svc:0,model:0,when:"hour",what:"file",lvl:"some",rec:"all",quiet:"22",forget:0,
@@ -3794,7 +3793,7 @@ function rvAgo(m){if(m<60)return m+(m===1?" minute":" minutes")+" ago";var h=Mat
 function rvAt(x){if(typeof x==="number")return x;var p=x.split(":"),n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate(),+p[0],+p[1]),m=Math.floor((n-a)/60000);return m<0?m+1440:m;}
 function rvShort(n){return {"MacBook Pro":"MacBook","Mac, Intel":"Mac","HP laptop":"HP","Fire tablet":"Fire"}[n]||n;}
 function rvEye(r){var L=LATER[r]||["","","",""];if(L[1]){var p=L[1].split(", ");return p[0]+" · "+(p[1]||"");}return groupOf(r);}
-var XNOTE="An example home: its devices, sizes and times are invented. Nexus's services are being built, stage by stage, and nothing pressed here reaches your devices.";
+var XNOTE="An example home: its devices, sizes and times are invented. Lares' services are being built, stage by stage, and nothing pressed here reaches your devices.";
 function rvX(){return '<button type="button" class="count ex" data-a="ex" title="What is an example here"><i class="jewel pearl"></i>Example home</button>';}
 /* the head of a room: its Latin name and meaning (or its group), the mark, its name, what it holds, its readings, its keys, its stage */
 function rvHead(r,o){var L=LATER[r]||[r,"","",""];
@@ -3830,19 +3829,19 @@ function rvBackups(){var i=st.sel,d=DEV[i],late=d.state==="late",now=new Date(),
     +'<div class="row"><button type="button" class="key primary small" data-a="bkOne">Back up now</button><button type="button" class="key small" data-a="jump" data-v="restore">Restore a file</button></div>';
   var three=rvRow({at:rvSay("Here: the Mac mini keeps every device's copies, hour by hour, on its own sealed drive."),orb:"lapis",path:RI.mini,b:"Here, on the Mac mini",s:"Every hour · 700 GB in all",j:"lapis"})
     +rvRow({at:rvSay("The second drive holds a copy of the first, made every hour, and checked whole each morning."),orb:"lapis",path:RI.drive,b:"The second drive",s:"A copy of the first · checked this morning",j:"lapis"})
-    +rvRow({at:rvSay("Each night at 2:00 a copy is sealed with your key and sent to the family home, which keeps it and cannot read it."),orb:"pearl",path:RI.home,b:"The family home's Nexus",s:"Each night at 2:00 · sealed with your key",j:"lapis"});
+    +rvRow({at:rvSay("Each night at 2:00 a copy is sealed with your key and sent to the family home, which keeps it and cannot read it."),orb:"pearl",path:RI.home,b:"The family home's Lares",s:"Each night at 2:00 · sealed with your key",j:"lapis"});
   var whenW={hour:"an hour ago",night:"last night",week:"a week ago"},whatW={file:"a file from the "+d.name,folder:"a folder from the "+d.name,all:"the whole "+d.name};
   var rest='<div class="frow up"><span>From</span><button type="button" class="fromk" data-a="jump" data-v="devices"><b>'+esc(d.name)+'</b><small>Choose another device in the list above.</small></button></div>'
     +'<div class="frow up"><span>When</span>'+rvSeg("when",[["hour","An hour ago"],["night","Last night"],["week","A week ago"]],RS.when,"When")+'</div>'
     +'<div class="frow up"><span>What</span>'+rvSeg("what",[["file","A file"],["folder","A folder"],["all","The whole device"]],RS.what,"What")+'</div>'
-    +rvNote("Nexus brings back "+whatW[RS.what]+" as it was "+whenW[RS.when]+", to where it was, and keeps what is there now beside it.")
+    +rvNote("Lares brings back "+whatW[RS.what]+" as it was "+whenW[RS.when]+", to where it was, and keeps what is there now beside it.")
     +'<div class="row"><button type="button" class="key primary small" data-a="restore">Bring it back</button></div>';
   var keepP=[["Every hour","kept for a day"],["Every day","kept for a month"],["Every week","kept for a year"],["Every month","kept for three years"]].map(function(x){
       return rvLine("lapis",x[0],x[1],rvSay(x[0]+", a copy: "+x[1]+", then let go, the oldest first."));}).join("")
     +rvNote("When the drives fill, the oldest hourly copies go first. No copy goes before a newer one of the same file is kept.");
   var season='<div class="big"><span class="orb lapis">'+ico(RI.restore)+'</span><div><h3>Every file</h3><p>Of every device, brought back onto a spare drive, to prove the copies whole.</p></div></div>'
     +rvLine("lapis","Last tried","1 September 2026",rvSay("1 September 2026: every file came back whole, in 2 hours and 10 minutes."))
-    +rvLine("pearl","Next","21 December, the solstice",rvSay("The next whole restore is on 21 December. Nexus reminds you the day before."))
+    +rvLine("pearl","Next","21 December, the solstice",rvSay("The next whole restore is on 21 December. Lares reminds you the day before."))
     +'<div class="row"><button type="button" class="key small" data-a="season">Try it now</button></div>';
   return rvHead("backups",{now:1,counts:[["6","devices kept","Each device of the home is copied: two Macs, a laptop, a phone, an iPad and a Fire tablet."],["24","copies a day of each","Every hour, each device that is awake is copied."],["3","copies of each","Each copy is kept here, on the second drive, and at the family home."]],
       keys:[["Back up every device",RI.down,'data-a="bkAll"'],["Restore a file",RI.restore,'data-a="jump" data-v="restore"'],["The whole restore",RI.clock,'data-a="jump" data-v="season"']]})
@@ -3862,7 +3861,7 @@ function rvFiles(){if(!RS.fdev)RS.fdev=FOLD.map(function(f){var o=[0,0,0,0,0,0];
   var del=[["A folder of old receipts",26],["A zip of trip photos",12],["A draft letter",3]].map(function(x){return rvLine(x[1]<7?"amber":"pearl",x[0],x[1]+" days left",'data-a="undel" data-v="'+esc(x[0])+'"');}).join("")
     +rvNote("A file deleted on any device is kept at home for 30 days, then let go.");
   return rvHead("files",{counts:[[String(FOLD.length),"folders kept the same","Documents, Desktop, School and Scans, each kept the same on the devices you choose."],[String(part),"devices taking part",part===DEV.length?"Every device keeps at least one folder.":part+" devices keep at least one folder."],["30","days for deleted files","A deleted file waits at home for 30 days before it goes."]],
-      keys:[["Add a folder",RI.plus,rvSay("Choose a folder on any device, and Nexus keeps it the same on the others you choose. In the example home nothing is added.")],["Older versions",RI.clock,'data-a="jump" data-v="versions"'],["Recently deleted",RI.restore,'data-a="jump" data-v="deleted"']]})
+      keys:[["Add a folder",RI.plus,rvSay("Choose a folder on any device, and Lares keeps it the same on the others you choose. In the example home nothing is added.")],["Older versions",RI.clock,'data-a="jump" data-v="versions"'],["Recently deleted",RI.restore,'data-a="jump" data-v="deleted"']]})
     +'<div class="panels two">'+rvPanel("folders","The folders","Kept the same",list)+rvPanel("folder","The folder",f[0],one)
     +rvPanel("versions","Older versions","Notes for the year",vers)+rvPanel("deleted","Recently deleted","Kept for 30 days",del)+'</div>';}
 
@@ -3879,7 +3878,7 @@ function rvStorage(){var meter='<div class="meter big" role="img" aria-label="1.
     +rvRow({at:rvSay("The second drive: 2 TB, a copy of the store made every hour. Healthy, and sealed."),orb:"lapis",path:RI.drive,b:"The second drive",s:"2 TB · a copy of the store · healthy · sealed",j:"lapis"})
     +'<div class="row"><button type="button" class="key small" data-a="drives">Check the drives</button></div>';
   return rvHead("storage",{now:1,counts:[["1.2","TB of 2 TB used","Backups, photos and files, on the Mac mini's store, and again on the second drive."],["33","GB more each month","The home's store grows by about 33 GB a month."],["2","years of room","At this pace the drives are full in about two years."]],
-      keys:[["Check the drives",RI.check,'data-a="drives"'],["Make room",RI.restore,rvSay("Nexus can let the oldest hourly copies go first, and shows what each step frees before anything goes. In the example home nothing is removed.")]]})
+      keys:[["Check the drives",RI.check,'data-a="drives"'],["Make room",RI.restore,rvSay("Lares can let the oldest hourly copies go first, and shows what each step frees before anything goes. In the example home nothing is removed.")]]})
     +'<div class="panels two">'+rvPanel("kinds","By kind","What is kept",kinds)+rvPanel("bydev","By device","What each holds",byDev)
     +rvPanel("growth","Growth","Month by month",grow)+rvPanel("drives","The drives","Where it all is",drives)+'</div>';}
 
@@ -3895,7 +3894,7 @@ function rvPhotos(){var yr=new Date().getFullYear(),Y=[],V=[1200,1800,2100,2500,
     +'<div class="panels two">'+rvPanel("years","By year","The library",byYear)+rvPanel("pdev","By device","Where they came from",byDev)
     +rvPanel("albums","Albums","Kept together",albums)+rvPanel("plater","Stage 5","What comes later",later)+'</div>';}
 
-/* ---- Devices: Lares, the household's own ---- */
+/* ---- Devices ---- */
 var JOINED=["14 March 2026","2 February 2026","21 May 2026","14 March 2026","30 June 2026","9 August 2026"];
 function rvDevices(){var i=st.sel,d=DEV[i],late=d.state==="late",away=/away/.test(d.sub);
   var tabs=[["all","All"],["comp","Computers"],["mob","Phones, tablets"]];
@@ -3912,8 +3911,8 @@ function rvDevices(){var i=st.sel,d=DEV[i],late=d.state==="late",away=/away/.tes
   var heart='<div class="big"><span class="orb lapis">'+ico(RI.mini)+'</span><div><h3>The Mac mini</h3><p>Always on · at home · up for 12 days</p></div></div>'
     +rvLine("lapis","It keeps","the copies, the tunnel",rvSay("The Mac mini keeps every device's copies and the tunnel home. Files come with Stage 2, the models with Stage 3."))
     +rvLine("lapis","Its drives","two, both sealed",rvSay("The Mac mini's store and the second drive, both sealed with your key."))
-    +'<div class="row"><button type="button" class="key small" '+rvSay("In the example home nothing restarts. Nexus would finish the copy under way, restart, and say when it is back.")+'>Restart it</button></div>';
-  var join='<div class="jsteps">'+[["I","Open Nexus on it","At home, on the device to add"],["II","Press Join","It asks the Mac mini to let it in"],["III","Confirm here","With your passkey, on a device already in"]].map(function(s){
+    +'<div class="row"><button type="button" class="key small" '+rvSay("In the example home nothing restarts. Lares would finish the copy under way, restart, and say when it is back.")+'>Restart it</button></div>';
+  var join='<div class="jsteps">'+[["I","Open Lares on it","At home, on the device to add"],["II","Press Join","It asks the Mac mini to let it in"],["III","Confirm here","With your passkey, on a device already in"]].map(function(s){
       return '<button type="button" class="step" '+rvSay(s[1]+": "+s[2].charAt(0).toLowerCase()+s[2].slice(1)+".")+'><i>'+s[0]+'</i><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span></button>';}).join("")+'</div>'
     +rvNote("A device joins only at home, and only with your word.");
   return rvHead("devices",{now:1,counts:[["6","devices","Two Macs, a laptop, a phone, an iPad and a Fire tablet."],["5","at home","Five devices are at home now; the Fire tablet among them is asleep."],["1","away","The iPhone is away, and reaches home through the tunnel."]],
@@ -3923,17 +3922,17 @@ function rvDevices(){var i=st.sel,d=DEV[i],late=d.state==="late",away=/away/.tes
 
 /* ---- People ---- */
 function rvPeople(){var LV={little:["Their own private space","Their own devices' copies"],some:["Their own private space","Their own devices' copies","The folders you share with them","The family photos"],all:["Everything, as you have it","Only you can give this"]};
-  var hh=rvRow({at:rvSay("You: the owner of this home, with all of it, once you make Nexus yours on its door."),orb:"lapis",path:RI.person,b:"You",s:"Makes Nexus yours",j:"lapis"})
+  var hh=rvRow({at:rvSay("You: the owner of this home, with all of it, once you make Lares yours on its door."),orb:"lapis",path:RI.person,b:"You",s:"Makes Lares yours",j:"lapis"})
     +rvRow({at:'data-a="addp"',orb:"pearl",path:RI.plus,b:"Someone else",s:"Add their profile",j:"pearl"});
   var lv=rvSeg("lvl",[["little","A little"],["some","Some"],["all","All of it"]],RS.lvl,"The level of access")+'<div class="lvl">'+LV[RS.lvl].map(function(t){return rvLine("lapis",t,"",rvSay(t+"."));}).join("")+'</div>'
     +rvNote("Each person is given a level by you alone, and you can change it at any moment.");
-  var priv=rvWord(rvSay("Each person's space is sealed with their own key, from the moment Nexus is made yours."),"Sealed for its owner","Each person has a space of their own, sealed with their own key, kept apart from everyone else's.");
-  var door=rvWord('data-a="door"',"Each person on the door","Nexus opens on its door, with a star for each person. Until Nexus is made yours, it shows one: You.")
+  var priv=rvWord(rvSay("Each person's space is sealed with their own key, from the moment Lares is made yours."),"Sealed for its owner","Each person has a space of their own, sealed with their own key, kept apart from everyone else's.");
+  var door=rvWord('data-a="door"',"Each person on the door","Lares opens on its door, with a star for each person. Until Lares is made yours, it shows one: You.")
     +'<div class="row"><button type="button" class="key small" data-a="door">Open the door</button></div>';
-  return rvHead("people",{counts:[["0","people yet","No one has made Nexus theirs yet: the star You, on the door, does it."],["3","levels of access","A little, some, or all of it."],["0","shared without your word","Nothing is shared with anyone unless you say so."]],
+  return rvHead("people",{counts:[["0","people yet","No one has made Lares theirs yet: the star You, on the door, does it."],["3","levels of access","A little, some, or all of it."],["0","shared without your word","Nothing is shared with anyone unless you say so."]],
       keys:[["Add someone",RI.plus,'data-a="addp"'],["Open the door",RI.door,'data-a="door"']]})
     +'<div class="panels two">'+rvPanel("household","The household","Who is here",hh)+rvPanel("levels","Levels","What each may reach",lv)
-    +rvPanel("private","Private spaces","Each person's own",priv)+rvPanel("pdoor","The door","Who opens Nexus",door)+'</div>';}
+    +rvPanel("private","Private spaces","Each person's own",priv)+rvPanel("pdoor","The door","Who opens Lares",door)+'</div>';}
 
 /* ---- Away: Iter, the way home ---- */
 function rvAway(){var pic='<div class="homes" role="button" tabindex="0" data-a="tunnel" aria-label="Test the tunnel"><span class="orb lapis h1">'+ico(RI.home)+'</span><span class="orb pearl h2">'+ico(ICO.phone)+'</span>'
@@ -3958,8 +3957,8 @@ function rvServices(){var i=RS.svc,s=SERVICES[i],run=s[1]==="Running";
   var list=SERVICES.map(function(x,k){return rvRow({at:'data-a="svc" data-i="'+k+'"',sel:k===i,orb:k===i?"lapis":"pearl",path:rPath(SVCD[k][3]),b:x[0],s:x[1],j:x[2]});}).join("");
   var one='<div class="big"><span class="orb '+(run?"lapis":"pearl")+'">'+ico(rPath(SVCD[i][3]))+'</span><div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div></div>'
     +rvNote(SVCD[i][0])+rvLine(run?"lapis":"pearl","Its health",SVCD[i][1],rvSay(s[0]+": "+SVCD[i][1].charAt(0).toLowerCase()+SVCD[i][1].slice(1)+"."))+rvLine("lapis","Used by",SVCD[i][2],rvSay(s[0]+" is used by: "+SVCD[i][2]+"."))
-    +'<div class="row">'+(run?'<button type="button" class="key small" '+rvSay("In the example home nothing restarts. Nexus would let the copy under way finish, restart the service, and say when it is back.")+'>Restart it</button>':'')+'<button type="button" class="key small" data-go="guide">Read the Guide</button></div>';
-  var apps=[["Ingenium","Its copies and its notices","Ingenium's own copies are kept here, and its Watch shows Nexus's notices."],["Clavis","Its search and its cloud, from Stage 3","Clavis's library and search will be kept at home, from Stage 3."]].map(function(x){return rvLine("lapis",x[0],x[1],rvSay(x[2]));}).join("")
+    +'<div class="row">'+(run?'<button type="button" class="key small" '+rvSay("In the example home nothing restarts. Lares would let the copy under way finish, restart the service, and say when it is back.")+'>Restart it</button>':'')+'<button type="button" class="key small" data-go="guide">Read the Guide</button></div>';
+  var apps=[["Ingenium","Its copies and its notices","Ingenium's own copies are kept here, and its Watch shows Lares' notices."],["Clavis","Its search and its cloud, from Stage 3","Clavis's library and search will be kept at home, from Stage 3."]].map(function(x){return rvLine("lapis",x[0],x[1],rvSay(x[2]));}).join("")
     +rvNote("Each app reaches only the services it needs.");
   return rvHead("services",{now:1,counts:[["4","services","Backups, files, models, and Clavis Cloud and search."],["1","running","Backups of every device is running."],["3","to come","Files at Stage 2; the models, and Clavis Cloud and search, at Stage 3."]],
       keys:[["Check every service",RI.check,'data-a="svcCheck"']]})
@@ -3985,15 +3984,15 @@ function rvAlerts(){var go=NTF.map(function(x){return '<div class="trow"><span c
   var quiet=rvSeg("quiet",[["none","None"],["22","10 PM to 7 AM"],["23","11 PM to 8 AM"]],RS.quiet,"Quiet hours")+rvNote("In the quiet hours only an urgent notice comes: a drive failing, or a stranger at the tunnel.");
   var recent=[["amber","Two devices that are not yours knocked at the tunnel, and were refused","today"],["lapis","The weekly self check found no weak point","last Sunday"],["amber","The second drive was away for 3 minutes, and came back","last Tuesday"],["pearl","The Fire tablet slept for two days","last month"]].map(function(x){
       return rvLine(x[0],x[1],x[2],rvSay(x[2].charAt(0).toUpperCase()+x[2].slice(1)+": "+x[1].charAt(0).toLowerCase()+x[1].slice(1)+"."));}).join("");
-  return rvHead("alerts",{now:1,counts:[["0","notices now","All is well: nothing waits for you."],["3","ways to be told","Your phone, Ingenium and email, each as you choose."],["1","self check each Sunday","Every Sunday Nexus looks for a weak point."]],
+  return rvHead("alerts",{now:1,counts:[["0","notices now","All is well: nothing waits for you."],["3","ways to be told","Your phone, Ingenium and email, each as you choose."],["1","self check each Sunday","Every Sunday Lares looks for a weak point."]],
       keys:[["Send a test notice",rPath("alerts"),'data-a="testN"']]})
-    +'<div class="panels two">'+rvPanel("where","Where notices go","How you are told",go)+rvPanel("earn","What earns a notice","What Nexus watches",earn)
+    +'<div class="panels two">'+rvPanel("where","Where notices go","How you are told",go)+rvPanel("earn","What earns a notice","What Lares watches",earn)
     +rvPanel("quiet","Quiet hours","When to keep quiet",quiet)+rvPanel("recent","Recent","The last notices",recent)+'</div>';}
 
 /* ---- Record: Acta, the records (each entry so many minutes ago, or at a time of day) ---- */
 var REC=[[12,"MacBook Pro","Backups","sent its copy home: 1.2 GB","ok"],[16,"HP laptop","Backups","sent its copy home: 640 MB","ok"],[22,"iPad","Backups","sent its copy home: 310 MB","ok"],[34,"Mac, Intel","Backups","sent its copy home: 2.1 GB","ok"],
   [41,"iPhone","Backups","sent its copy home through the tunnel: 180 MB","ok"],[42,"iPhone","the tunnel","joined from away, through the tunnel","ok"],[95,"A device not yours","the tunnel","was refused at the tunnel's opening","no"],
-  [300,"A device not yours","the tunnel","was refused at the tunnel's opening","no"],["07:40","Fire tablet","Backups","went to sleep; its copy waits for it to wake","sleep"],["02:00","The family home's Nexus","Backups","took the night's sealed copy","ok"]];
+  [300,"A device not yours","the tunnel","was refused at the tunnel's opening","no"],["07:40","Fire tablet","Backups","went to sleep; its copy waits for it to wake","sleep"],["02:00","The family home's Lares","Backups","took the night's sealed copy","ok"]];
 function rvRecord(){var f=RS.rec;
   var all=REC.map(function(e){return [rvAt(e[0])].concat(e.slice(1));}).sort(function(a,b){return a[0]-b[0];});
   var rows=all.filter(function(e){return f==="all"||(f==="backups"&&e[2]==="Backups")||(f==="tunnel"&&e[2]==="the tunnel")||(f==="refused"&&e[4]==="no");}).map(function(e){
@@ -4007,9 +4006,9 @@ function rvRecord(){var f=RS.rec;
     +'<div class="panels two">'+rvPanel("log","The last day","Who reached what",log)+'<div class="stack">'+rvPanel("kept","Kept","For a year",kept)+rvPanel("noted","What is noted","Every reach",noted)+'</div></div>';}
 
 /* ---- Security: Praesidium, the guard ---- */
-function rvSecurity(){var sign=rvLine("lapis","A passkey","on your phone and your Mac",rvSay("Your passkey opens Nexus on your phone and your Mac. It never leaves them."))
+function rvSecurity(){var sign=rvLine("lapis","A passkey","on your phone and your Mac",rvSay("Your passkey opens Lares on your phone and your Mac. It never leaves them."))
     +rvLine("lapis","A passphrase","kept on paper, at home",rvSay("Your passphrase is for the day a passkey is lost. Keep it on paper, at home."))
-    +rvLine("pearl","Each person's own","once Nexus is made yours",rvSay("Each person has a sign-in of their own once Nexus is made yours, on its door."));
+    +rvLine("pearl","Each person's own","once Lares is made yours",rvSay("Each person has a sign-in of their own once Lares is made yours, on its door."));
   var seal=rvRow({at:rvSay("The Mac mini's store is sealed: without your key it is unreadable."),orb:"lapis",path:RI.mini,b:"The Mac mini's store",s:"Sealed with your key",j:"lapis"})
     +rvRow({at:rvSay("The second drive is sealed: without your key it is unreadable."),orb:"lapis",path:RI.drive,b:"The second drive",s:"Sealed with your key",j:"lapis"})
     +rvRow({at:rvSay("The family home keeps your copy sealed, and does not have your key: it cannot read it."),orb:"pearl",path:RI.home,b:"The family home's copy",s:"Sealed before it leaves",j:"lapis"});
@@ -4020,18 +4019,18 @@ function rvSecurity(){var sign=rvLine("lapis","A passkey","on your phone and you
     +'<div class="panels two">'+rvPanel("sign","Sign-in","Your passkey",sign)+rvPanel("seal","Sealed","Every drive",seal)
     +rvPanel("conn","Connections","Sealed even at home",conn)+rvPanel("report","This week's report","Sunday's self check",rep)+'</div>';}
 
-/* ---- the Guide: every part of Nexus, in plain words (each part opens and closes) ---- */
+/* ---- the Guide: every part of Lares, in plain words (each part opens and closes) ---- */
 var GUIDE=[["home","Home","The whole house at a glance.",["Home shows the sphere, the four steps, your devices, the device you chose, the copy away from home, and the health of each part.","Press a device to choose it. The round key at the head of each panel, and each card at the foot, open the room it belongs to."]],
-  ["sphere","The sphere","Your home as an armillary sphere.",["The knot at its heart is Nexus's logo; each jewel is a device.","Point at the sphere and it lifts and turns to you. Press it anywhere to open the next device, or press a jewel to open its own, and turn its rings with your hand. On the keyboard, the left and right arrows turn it from one device to the next, and Enter plays the knot's flourish."]],
-  ["door","The door","Where Nexus opens.",["Nexus opens on its door. Press your star (or your jewel, or your medallion), or Enter, then give your passkey, to go in. At the first start the door has one star, You: it makes Nexus yours, and you become its owner. Someone else is the place for a new person, whom the owner adds.","The owner chooses the door under Display, Door: the constellation, the sphere or the vault. Until Nexus is made yours, the switch on the door opens it straight to Home instead. The knot in the top bar opens the door at any time."]],
-  ["top","The top bar","The knot, and a row of keys.",["At the left, the knot and the name: press the knot to open the door.","At the right, in turn: the fold key; At home, which opens Devices; Tunnel, which opens Away; Last copy, which opens Backups; the clock; the person key, with the name of who is in, to lock Nexus, sign out or let someone else in; Display; About; Help, which opens this Guide. The fold key folds the row away, all but itself and Help."]],
+  ["sphere","The sphere","Your home as an armillary sphere.",["The knot at its heart is Lares' logo; each jewel is a device.","Point at the sphere and it lifts and turns to you. Press it anywhere to open the next device, or press a jewel to open its own, and turn its rings with your hand. On the keyboard, the left and right arrows turn it from one device to the next, and Enter plays the knot's flourish."]],
+  ["door","The door","Where Lares opens.",["Lares opens on its door. Press your star (or your jewel, or your medallion), or Enter, then give your passkey, to go in. At the first start the door has one star, You: it makes Lares yours, and you become its owner. Someone else is the place for a new person, whom the owner adds.","The owner chooses the door under Display, Door: the constellation, the sphere or the vault. Until Lares is made yours, the switch on the door opens it straight to Home instead. The knot in the top bar opens the door at any time."]],
+  ["top","The top bar","The knot, and a row of keys.",["At the left, the knot and the name: press the knot to open the door.","At the right, in turn: the fold key; At home, which opens Devices; Tunnel, which opens Away; Last copy, which opens Backups; the clock; the person key, with the name of who is in, to lock Lares, sign out or let someone else in; Display; About; Help, which opens this Guide. The fold key folds the row away, all but itself and Help."]],
   ["side","The side bar","The rooms, in four groups.",["Keep, Join, Watch and Help. Press a group's name to fold its rooms away, or to show them again.","The small key at the head of the side folds the whole side away; the key at the left edge brings it back. Both are kept as you leave them."]],
-  ["display","Display","How Nexus looks.",["The palette, the light (Day, Follow the system, Night), the door, the logo, the stone, the gold, the name, the motion and the sound. Every choice is kept on this device. Settings holds the main choices too, with the start and a way to forget them."]],
-  ["sound","Sound","As Ingenium sounds.",["A soft sound when the pointer comes onto a key, another when a key goes down, a page turning between rooms, a chime for a notice, and Nexus's own sound for going in through the door. Turn the sound off, or choose each sound, under Display, Sound."]],
-  ["rooms","The rooms","What each room holds.",["Backups: each device's copies, the three copies of each, and how to bring a file back. Files and sync: the folders kept the same, their older versions, and what was deleted. Storage: what is kept, by kind and by device, and how fast it grows. Photos: the library of every device.","Devices: each device, its access, and how to add one. People: the household and its levels of access. Away: the tunnel home, and who may join from away. Services: what the Mac mini keeps for your apps. Models: the models kept at home.","Alerts: how you are told, and of what. Record: who reached what, and when. Security: your passkey, the sealed drives, and the weekly report. Settings: the choices Nexus offers today."]],
+  ["display","Display","How Lares looks.",["The palette, the light (Day, Follow the system, Night), the door, the logo, the stone, the gold, the motion and the sound. Every choice is kept on this device. Settings holds the main choices too, with the start and a way to forget them."]],
+  ["sound","Sound","As Ingenium sounds.",["A soft sound when the pointer comes onto a key, another when a key goes down, a page turning between rooms, a chime for a notice, and Lares' own sound for going in through the door. Turn the sound off, or choose each sound, under Display, Sound."]],
+  ["rooms","The rooms","What each room holds.",["Backups: each device's copies, the three copies of each, and how to bring a file back. Files and sync: the folders kept the same, their older versions, and what was deleted. Storage: what is kept, by kind and by device, and how fast it grows. Photos: the library of every device.","Devices: each device, its access, and how to add one. People: the household and its levels of access. Away: the tunnel home, and who may join from away. Services: what the Mac mini keeps for your apps. Models: the models kept at home.","Alerts: how you are told, and of what. Record: who reached what, and when. Security: your passkey, the sealed drives, and the weekly report. Settings: the choices Lares offers today."]],
   ["keys","Keys on the keyboard","For those who use the keyboard.",["F1 opens this Guide. Escape closes About and Display. Tab moves from key to key, and Enter or Space presses the key in hand. On the sphere, the left and right arrows turn it."]],
-  ["example","What is an example","And what is real.",["This build shows an example home: its devices, sizes and times are invented. Nexus's services (the copies, the files, the tunnel, the models) are being built, stage by stage. Nothing pressed in a room reaches your devices; the mark Example home says so in each room.","What is real: the look, the door, the sign-in with its people and their levels, the sounds, and every choice under Display and Settings."]],
-  ["data","Your data","What Nexus keeps, and where.",["Nexus runs on this device alone. It keeps your choices here (the look, the door, the sound) and sends nothing anywhere. Settings, This device, forgets them.","Once Nexus is made yours, each person's own look and choices are sealed in a space of their own, with a key of their own that only their passkey (or their ten words) opens. The household's list, signed with the owner's key, stays on this device until the owner removes each person."]]];
+  ["example","What is an example","And what is real.",["This build shows an example home: its devices, sizes and times are invented. Lares' services (the copies, the files, the tunnel, the models) are being built, stage by stage. Nothing pressed in a room reaches your devices; the mark Example home says so in each room.","What is real: the look, the door, the sign-in with its people and their levels, the sounds, and every choice under Display and Settings."]],
+  ["data","Your data","What Lares keeps, and where.",["Lares runs on this device alone. It keeps your choices here (the look, the door, the sound) and sends nothing anywhere. Settings, This device, forgets them.","Once Lares is made yours, each person's own look and choices are sealed in a space of their own, with a key of their own that only their passkey (or their ten words) opens. The household's list, signed with the owner's key, stays on this device until the owner removes each person."]]];
 /* each part's sign: the room's own where there is one, else a plain drawing of the part */
 var GICO={home:rPath("home"),sphere:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3.2 3 3.2 15 0 18",door:RI.door,top:"M3 5h18v5H3zM6 7.5h.01M3 14h18M3 18h12",
   side:"M4 4h6v16H4zM13 6h7M13 10h7M13 14h7",display:"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.5v17",sound:RI.tone,
@@ -4040,16 +4039,15 @@ var GICO={home:rPath("home"),sphere:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h
 function rvGuide(){var all=GUIDE.every(function(g){return RS.open[g[0]];});
   var body=GUIDE.map(function(g){var on=!!RS.open[g[0]];return '<div class="gq'+(on?" on":"")+'">'+rvRow({at:'data-a="gq" data-v="'+g[0]+'" aria-expanded="'+on+'" aria-controls="ga-'+g[0]+'"',orb:on?"lapis":"pearl",path:GICO[g[0]]||rPath("guide"),b:g[1],s:g[2]})
     +'<div class="ga" id="ga-'+g[0]+'"'+(on?'':' hidden')+'>'+g[3].map(function(p){return '<p>'+esc(p)+'</p>';}).join("")+'</div></div>';}).join("");
-  return rvHead("guide",{real:1,lede:"How each part of Nexus works, in plain words. Press a part to open it, and again to close it.",stage:"The Guide grows with each stage, as each part is built.",
+  return rvHead("guide",{real:1,lede:"How each part of Lares works, in plain words. Press a part to open it, and again to close it.",stage:"The Guide grows with each stage, as each part is built.",
       keys:[[all?"Close every part":"Open every part",RI.open,'data-a="gAll"']]})
     +'<section class="slab panel pop guide" id="rv-guide" aria-label="The Guide">'+body+'</section>';}
 
-/* ---- Settings: the choices Nexus offers today, the app's own ---- */
+/* ---- Settings: the choices Lares offers today, the app's own ---- */
 function rvStSeg(k,list,lab){return '<div class="seg" role="group" aria-label="'+esc(lab)+'">'+list.map(function(x){var on=k==="doorSkip"?(st.doorSkip?"1":"0")===x[0]:st[k]===x[0];
     return '<button type="button" data-a="st" data-k="'+k+'" data-v="'+x[0]+'" aria-pressed="'+on+'">'+esc(x[1])+'</button>';}).join("")+'</div>';}
 function rvSettings(){var look='<div class="frow"><span>Palette</span><div class="sws" id="sPal" role="group" aria-label="Palette"></div></div>'
     +'<div class="frow"><span>Light</span>'+rvStSeg("mode",[["day","Day"],["auto","Follow the system"],["night","Night"]],"Light")+'</div>'
-    +'<div class="frow"><span>Name</span>'+rvStSeg("name",[["Nexus","Nexus"],["Arx","Arx"],["Lares","Lares"]],"Name")+'</div>'
     +'<div class="row"><button type="button" class="key small" data-a="display">More in Display</button></div>';
   var door='<div class="frow"><span>Door</span>'+rvStSeg("door",[["stars","Constellation"],["sphere","Sphere"],["vault","Vault"]],"Door")+'</div>'
     +'<div class="frow"><span>At start</span>'+rvStSeg("doorSkip",[["0","The door"],["1","Straight to Home"]],"At start")+'</div>'
@@ -4058,11 +4056,11 @@ function rvSettings(){var look='<div class="frow"><span>Palette</span><div class
     +'<div class="frow"><span>Sound</span><div class="seg" id="sSnd" role="group" aria-label="Sound"><button type="button" data-snd-on="1" aria-pressed="false">On</button><button type="button" data-snd-on="0" aria-pressed="false">Off</button></div></div>'
     +'<div class="row"><button type="button" class="key small" data-a="display">Each sound, in Display</button></div>';
   var armed=RS.forget&&Date.now()-RS.forget<5000;
-  var dev=rvNote("Nexus keeps your choices on this device, in its own storage, and nowhere else.")
-    +'<div class="row"><button type="button" class="key small" data-a="forget">'+(armed?"Press again to forget":"Forget the choices kept here")+'</button><button type="button" class="key small" data-a="about">About '+esc(st.name)+'</button></div>';
+  var dev=rvNote("Lares keeps your choices on this device, in its own storage, and nowhere else.")
+    +'<div class="row"><button type="button" class="key small" data-a="forget">'+(armed?"Press again to forget":"Forget the choices kept here")+'</button><button type="button" class="key small" data-a="about">About '+esc(APPN)+'</button></div>';
   var else_=[["Notices","under Alerts","alerts"],["Who may join from away","under Away","away"],["How long copies are kept","under Backups","backups"],["The household","under People","people"]].map(function(x){return rvLine("lapis",x[0],x[1],'data-go="'+x[2]+'"');}).join("");
-  return rvHead("settings",{real:1,lede:"The choices Nexus offers today, in one place. Each takes effect at once, and is kept on this device.",stage:"These choices are real. More come with each stage.",now:1})
-    +'<div class="panels two">'+rvPanel("look","Look","How Nexus looks",look)+rvPanel("sdoor","The door","How Nexus opens",door)
+  return rvHead("settings",{real:1,lede:"The choices Lares offers today, in one place. Each takes effect at once, and is kept on this device.",stage:"These choices are real. More come with each stage.",now:1})
+    +'<div class="panels two">'+rvPanel("look","Look","How Lares looks",look)+rvPanel("sdoor","The door","How Lares opens",door)
     +rvPanel("motion","Motion and sound","How it moves and sounds",ms)+rvPanel("this","This device","What is kept here",dev)+'</div>'
     +'<div class="panels">'+rvPanel("else","Elsewhere","Choices in their rooms",else_)+'</div>';}
 
@@ -4080,7 +4078,7 @@ function rvRedo(){var r=st.room;if(r==="home")return;var a=D.activeElement,sel="
   if(a&&$("room").contains(a)){tag=a.tagName.toLowerCase();["data-a","data-k","data-v","data-i","data-go","data-snd-on"].forEach(function(n){var v=a.getAttribute(n);if(v!=null)sel+="["+n+'="'+v.replace(/["\\]/g,"\\$&")+'"]';});}
   var y=W.pageYOffset||0;$("room").innerHTML=rvBody(r);rvAfter(r);try{W.scrollTo(0,y);}catch(e){}
   if(sel){var b=$("room").querySelector(tag+sel);if(b)try{b.focus({preventScroll:true});}catch(e){}}}
-function rvTitle(){try{D.title=st.room==="home"?st.name:(LATER[st.room]||[st.room])[0]+" · "+st.name;}catch(e){}}
+function rvTitle(){try{D.title=st.room==="home"?APPN:(LATER[st.room]||[st.room])[0]+" · "+APPN;}catch(e){}}
 function rvSync(){rvTitle();if(st.room==="settings")rvRedo();}
 /* a key that leads to a panel: the page goes to it, and the panel rises a little to show where it is */
 function rvJump(id){var el=$("rv-"+id);if(!el)return;var still=H.getAttribute("data-motion")==="minimal",top=el.getBoundingClientRect().top+(W.pageYOffset||0)-64;
@@ -4114,8 +4112,8 @@ var RA={home:function(){room("home");},ex:function(){say(XNOTE);},jump:function(
   drives:function(){say("Both drives checked: healthy, sealed, and every copy whole. In the example home this is shown, not run.");},
   dtab:function(t){RS.dtab=t.getAttribute("data-v");rvRedo();},
   find:function(){var d=DEV[st.sel];say(d.state==="late"?d.name+" is asleep: it sounds its tone when it wakes.":/away/.test(d.sub)?d.name+" is away: it sounds its tone through the tunnel.":d.name+" sounds a soft tone for ten seconds.");},
-  withdraw:function(){var d=DEV[st.sel];say("In the example home nothing is withdrawn. Nexus would ask for your passkey; then the "+d.name+" could reach nothing until it joins again.");},
-  addp:function(){say("Make Nexus yours first: the knot in the top bar opens the door, and You, on it, begins. Then add each person here.");},
+  withdraw:function(){var d=DEV[st.sel];say("In the example home nothing is withdrawn. Lares would ask for your passkey; then the "+d.name+" could reach nothing until it joins again.");},
+  addp:function(){say("Make Lares yours first: the knot in the top bar opens the door, and You, on it, begins. Then add each person here.");},
   door:function(){try{doorOpen(true);}catch(e){}},
   tunnel:function(){rvWave($("room").querySelector("#rv-tunnel svg.wv"));say("The tunnel answered the iPhone in 38 milliseconds. In the example home this is shown, not measured.");},
   mayjoin:function(t){var k=+t.getAttribute("data-i");RS.join[k]=RS.join[k]?0:1;rvRedo();say(DEV[k].name+(RS.join[k]?" may join from away.":" may not join from away now."));},
@@ -4129,10 +4127,10 @@ var RA={home:function(){room("home");},ex:function(){say(XNOTE);},jump:function(
   gq:function(t){var k=t.getAttribute("data-v");RS.open[k]=!RS.open[k];rvRedo();},
   gAll:function(){var all=GUIDE.every(function(g){return RS.open[g[0]];});GUIDE.forEach(function(g){RS.open[g[0]]=!all;});rvRedo();},
   st:function(t){var k=t.getAttribute("data-k"),v=t.getAttribute("data-v");if(k==="doorSkip")st.doorSkip=v==="1";else st[k]=v;apply();
-    if(k==="doorSkip")say(st.doorSkip?"From now on Nexus opens straight to Home. The knot in the top bar still opens the door.":"Nexus opens on its door again.");},
+    if(k==="doorSkip")say(st.doorSkip?"From now on Lares opens straight to Home. The knot in the top bar still opens the door.":"Lares opens on its door again.");},
   display:function(){setTimeout(rvDisplay,0);},
   about:function(){about(true);},
-  forget:function(){if(RS.forget&&Date.now()-RS.forget<5000){RS.forget=0;try{localStorage.removeItem("nexus-preview-2");localStorage.removeItem("nexus_sound_2");}catch(e){}say("The choices kept here are forgotten. Nexus starts again as it first was.");setTimeout(function(){location.reload();},900);return;}
+  forget:function(){if(RS.forget&&Date.now()-RS.forget<5000){RS.forget=0;try{localStorage.removeItem("nexus-preview-2");localStorage.removeItem("nexus_sound_2");}catch(e){}say("The choices kept here are forgotten. Lares starts again as it first was.");setTimeout(function(){location.reload();},900);return;}
     RS.forget=Date.now();rvRedo();say("Press again to forget every choice kept on this device: the look, the door and the sound.");setTimeout(function(){if(RS.forget&&Date.now()-RS.forget>=5000){RS.forget=0;if(st.room==="settings")rvRedo();}},5200);}};
 $("room").addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("[data-a],[data-go],[data-say]"):null;if(!t||!$("room").contains(t))return;
   var a=t.getAttribute("data-a");if(a){if(RA[a])RA[a](t);return;}var g=t.getAttribute("data-go");if(g){room(g);return;}var s=t.getAttribute("data-say");if(s)say(s);});
@@ -4201,8 +4199,8 @@ $("lastKey").addEventListener("click",function(){room("backups");});
 function help(){room("guide");say("The Guide: how each part works, in plain words.");}
 $("helpKey").onclick=help;
 /* About: the app, its version, where it runs, and who made it */
-function where(){try{if(W.__nexusApp==="ios")return "The Nexus app for iPhone and iPad";if(typeof W.NexusNative!=="undefined")return "The Nexus app for Android phones and tablets, and Fire tablets";
-  var p=+location.port;if(location.hostname==="127.0.0.1"&&p>=17986&&p<=17995)return /Win/i.test(navigator.platform||navigator.userAgent||"")?"The Nexus app for Windows":"The Nexus app for Mac";}catch(e){}
+function where(){try{if(W.__nexusApp==="ios")return "The Lares app for iPhone and iPad";if(typeof W.NexusNative!=="undefined")return "The Lares app for Android phones and tablets, and Fire tablets";
+  var p=+location.port;if(location.hostname==="127.0.0.1"&&p>=17986&&p<=17995)return /Win/i.test(navigator.platform||navigator.userAgent||"")?"The Lares app for Windows":"The Lares app for Mac";}catch(e){}
   return "The page, in a web browser";}
 var abFrom=null;
 function about(open){var a=$("about");if(open){abFrom=D.activeElement;$("menu").classList.remove("on");$("abVer").textContent=VER;$("abWhere").textContent=where();a.hidden=false;
@@ -4225,7 +4223,7 @@ D.addEventListener("click",function(e){var pth=e.composedPath?e.composedPath():[
 $("homes").onclick=function(){homesWave();say("A sealed copy is on its way to the family home.");};
 $("homes").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("homes").click();}};
 $("backup").onclick=function(){if(sphere)sphere.waveAll();say("Backing up every device that is awake.");};
-/* Home's keys that lead to a room (Nexus 0.5): the readings, the round keys at the head of the panels, the health cards, Add a device, Try a
+/* Home's keys that lead to a room (Lares 0.5): the readings, the round keys at the head of the panels, the health cards, Add a device, Try a
    restore and the word on the copy away; each opens its room, and where it names a part of the room, the page goes to that part */
 $("home").addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("[data-go]"):null;if(!t||!$("home").contains(t))return;
   var j=t.getAttribute("data-jump");room(t.getAttribute("data-go"));if(j)rvJump(j);});
@@ -4254,7 +4252,7 @@ if(window.NX3){
   logos[0]=NX3.Logo($("logoBar"),{foc:3.9,reach:180});
   $("brand").onclick=function(){if(logos[0])logos[0].flourish();ndFromBar();};
 }
-/* ---- Nexus's door (Nexus 0.3, 5 December 2026): see the note at the head of its styles. It stands when Nexus opens, unless "Open straight
+/* ---- Lares' door (Lares 0.3, 5 December 2026): see the note at the head of its styles. It stands when Lares opens, unless "Open straight
    to the app" is chosen; the knot in the top bar opens it again. Going in: the line to your star lights (the vault draws its bolts and
    swings open), and the door fades away to Home. ---- */
 var ND=null;
@@ -4327,7 +4325,7 @@ function ndBuild(){if(ND)return;
     var wp=t.closest("#ndWho [data-nd-pick]");if(wp){var j=+wp.getAttribute("data-nd-pick");ND.lastKind="";
       if(ND.sphere){try{ND.sphere.turn(j-ND.front);}catch(x){ndSetFront(j);}}else ndSetFront(j);}});
   ndAll("[data-nd-straight]").forEach(function(c){c.addEventListener("change",function(){st.doorSkip=c.checked;ndAll("[data-nd-straight]").forEach(function(o){o.checked=c.checked;});keep();
-    say(c.checked?"From now on Nexus opens straight to Home. The logo in the top bar still opens this door.":"Nexus opens on this door again.");});});
+    say(c.checked?"From now on Lares opens straight to Home. The logo in the top bar still opens this door.":"Lares opens on this door again.");});});
   D.addEventListener("keydown",function(e){if(e.key!=="Shift")ND.byKey=true;
     /* Help (F1) at the door goes in, to the Guide, as the door's own Guide key does (the page's own F1 opens the Guide) */
     if(e.key==="F1"&&ndShown())doorClose();},true);
@@ -4341,15 +4339,15 @@ function ndBuild(){if(ND)return;
   ndSync();}
 function ndShown(){var d=$("introDoor");return !!d&&!d.hidden;}
 function ndSync(){if(!ND)return;
-  ndAll("#introDoor .nd-name").forEach(function(b){b.textContent=st.name;});
-  ndAll("#introDoor [data-nd-motto]").forEach(function(e){e.textContent=String(NAMES[st.name]||"").toUpperCase();});
+  ndAll("#introDoor .nd-name").forEach(function(b){b.textContent=APPN;});
+  ndAll("#introDoor [data-nd-motto]").forEach(function(e){e.textContent=String(MOTTO||"").toUpperCase();});
   ndAll("#ndTheme button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-m")===st.mode));});
   ndAll("[data-nd-straight]").forEach(function(c){c.checked=!!st.doorSkip;});
-  $("ndWord").textContent=st.name.toUpperCase();if(VER)$("ndVer").textContent=VER;
-  var kl=st.name+"'s logo, the knot"+(st.logo==="heart"?" with its sapphire heart":"")+". Press it and it plays its flourish.";
+  $("ndWord").textContent=APPN.toUpperCase();if(VER)$("ndVer").textContent=VER;
+  var kl=APPN+"' logo, the knot"+(st.logo==="heart"?" with its sapphire heart":"")+". Press it and it plays its flourish.";
   ndAll("#introDoor .nd-knot-cv").forEach(function(c){c.setAttribute("aria-label",kl);});
   var m=ndMed();H.style.setProperty("--ndm1",m[0]);H.style.setProperty("--ndm2",m[1]);H.style.setProperty("--ndm3",m[2]);
-  try{$("brand").setAttribute("aria-label",st.name+": press the knot to open the door");}catch(e){}
+  try{$("brand").setAttribute("aria-label",APPN+": press the knot to open the door");}catch(e){}
   if(ndShown()){if(ND.design!==st.door)ndShow(st.door);else if(ND.design==="stars")ndDrawLines();}}
 /* the person chosen: whom Enter lets in. On the sphere it may be Someone else (Enter then adds a profile); real is the last person chosen */
 function ndSetFront(i){var p=NDWHO[i];if(!p)return;ND.front=i;if(!p.add)ND.real=i;
@@ -4361,18 +4359,18 @@ function ndSetFront(i){var p=NDWHO[i];if(!p)return;ND.front=i;if(!p.add)ND.real=
 function ndAim(i){var d=((ND.angles[i]-ND.bez)%360+540)%360-180;ND.bez+=d;$("ndBezel").style.transform="rotate("+ND.bez+"deg)";$("ndVread").innerHTML=ndReads(NDWHO[i]);}
 /* going in: each door opens in its own way, then fades to Home. Someone else (a new person) is the sign-in's to add (from 0.8), below */
 function ndGoIn(i){var p=NDWHO[i],d=$("introDoor");if(!p)return;
-  if(p.add){say("Only the owner adds someone: make Nexus yours first.");return;}
+  if(p.add){say("Only the owner adds someone: make Lares yours first.");return;}
   if(ND.busy||!ndShown()||d.classList.contains("leaving"))return;ndSetFront(i);var t=0;
   if(!ndStill()){if(ND.design==="vault"){$("ndVault").classList.add("open");t=1300;}else t=420;}
   ND.busy=setTimeout(function(){ND.busy=0;doorClose();},t);}
-/* the sphere: Nexus's own, as on Home. The hand turns it; a press on it brings the next person to the front; a jewel pressed lets that person
+/* the sphere: Lares' own, as on Home. The hand turns it; a press on it brings the next person to the front; a jewel pressed lets that person
    in; the knot at its heart plays its flourish and opens nothing. The chosen person's name rides under their jewel, and the name of the jewel
    under the pointer shows while the pointer is on it */
 function ndPlaceTags(sc){var n=NDWHO.length,js=sc.j.slice(0,n),zs=js.map(function(p){return p.z;}),zmin=Math.min.apply(null,zs),zmax=Math.max.apply(null,zs);
   js.forEach(function(p,i){var t=ND.tags[i];if(!t)return;var f=zmax>zmin?(zmax-p.z)/(zmax-zmin):1,on=i===ND.front||i===ND.hov,o=!on?0:i===ND.hov?1:0.6+0.4*f;
     t.style.transform="translate("+p.x.toFixed(1)+"px,"+(p.y+p.r+6).toFixed(1)+"px) translate(-50%,0)";
     t.style.opacity=o.toFixed(2);t.style.pointerEvents=o>0.3?"auto":"none";t.style.zIndex=i===ND.hov?"5":"4";});}
-function ndStillImg(cv){var img=new Image();img.src=NDSTILL;img.alt=st.name+"'s logo, the knot";if(cv&&cv.parentNode)cv.parentNode.replaceChild(img,cv);}
+function ndStillImg(cv){var img=new Image();img.src=NDSTILL;img.alt=APPN+"' logo, the knot";if(cv&&cv.parentNode)cv.parentNode.replaceChild(img,cv);}
 function ndMakeSphere(){var cv=$("ndSph"),S=null;
   try{if(W.NX3)S=NX3.Sphere(cv,{devices:NDWHO.length,late:NDWHO.map(function(p){return p.add?1:0;}),current:function(){return ND.front;},
     onSelect:function(i){var k=ND.lastKind;ND.lastKind="";if(k==="jewel")ndGoIn(i);else ndSetFront(i);},
@@ -4382,7 +4380,7 @@ function ndMakeSphere(){var cv=$("ndSph"),S=null;
   cv.addEventListener("keydown",function(){ND.lastKind="";},true);
   try{S.turn(0);}catch(x){}
   return S;}
-/* the knot: Nexus's logo, live, as Ingenium's logo is: it turns to the hand, lifts under the pointer, and a press plays its flourish and its
+/* the knot: Lares' logo, live, as Ingenium's logo is: it turns to the hand, lifts under the pointer, and a press plays its flourish and its
    sound. It opens nothing. One drawing for each door, made when its door is first shown; only the door on the screen draws */
 function ndKnot(n){var cv=$("ndKnot"+n);if(!cv)return null;var K=null;
   try{if(W.NX3)K=NX3.Logo(cv,{foc:3.9,reach:360});}catch(x){K=null;}
@@ -4440,7 +4438,7 @@ function doorOpen(fromBar){var d=$("introDoor");if(!d||!ND)return;clearTimeout(N
 function doorClose(){var d=$("introDoor");if(!d||!ND||d.hidden||d.classList.contains("leaving"))return;clearTimeout(ND.busy);ND.busy=0;
   d.classList.remove("opening");d.classList.add("leaving");ndWake();
   clearTimeout(ND.T);ND.T=setTimeout(function(){ndEnterSound();d.hidden=true;},ndStill()?0:450);}
-/* the sound for entering Nexus, as Ingenium's welcome door has it. The sound module plays it when the door goes within a second and a half of the
+/* the sound for entering Lares, as Ingenium's welcome door has it. The sound module plays it when the door goes within a second and a half of the
    press that crossed it; the vault's bolts take longer, and so can a slow device, so the door sounds it itself as it goes. Every way through the
    door is a person's own press or key (Enter, a star, a jewel, a medallion, the Guide, Help); the module never plays the sound twice within 0.6 s */
 function ndEnterSound(){try{if(W.NXSound)NXSound.play("room");}catch(e){}}
@@ -4450,14 +4448,14 @@ function ndShut(){var d=$("introDoor");d.classList.remove("leaving","opening");$
 function ndFromBar(){if(!ND)return;clearTimeout(ND.barT);ND.barT=setTimeout(function(){doorOpen(true);},ndStill()?0:280);}
 ndBuild();if(ndShown())doorOpen(false);
 window.__nx={st:st,sphere:function(){return sphere;},pick:pick,room:room,apply:apply,door:{open:doorOpen,close:doorClose,show:ndShow,state:function(){return ND;}}};
-/* ---- Nexus's sign-in, profiles and levels of access (from Nexus 0.8), as the preview she approved on 5 December 2026 has them.
+/* ---- Lares' sign-in, profiles and levels of access (from Lares 0.8), as the preview she approved on 5 December 2026 has them.
    Her words (3 December 2026): "I want Nexus to have its own sign-in/introduction door and different profiles and different tiers of access".
-   Carried from Ingenium's own (its record 02, the sign-in; 04, profiles; 08, carrying them into another app), in Nexus's door and words:
+   Carried from Ingenium's own (its record 02, the sign-in; 04, profiles; 08, carrying them into another app), in Lares' door and words:
    each person a star (a jewel, a medallion); a passkey of their own, or none; a passphrase of ten words for the day a passkey is lost; three
    levels, A little, Some and All of it, given by the owner alone. The keys are Ingenium's, unchanged: PBKDF2-SHA-256 of at least 600,000
    rounds, set to about three quarters of a second on the device; AES-GCM-256 with a fresh 12 byte nonce and a 128 bit tag; one random data
    key for each person, wrapped by each way in; the person bound into every seal as additional data; the data keys held in this closure only.
-   New for Nexus: the household's list is signed with the owner's own key (ECDSA P-256), so no one but the owner can add a person or raise a
+   New for Lares: the household's list is signed with the owner's own key (ECDSA P-256), so no one but the owner can add a person or raise a
    level. One who opens straight away (offered at A little only) has their data key wrapped by a key this device keeps beside the records:
    anyone at the device can open them, as the owner is told when choosing it. Everything the sign-in keeps is in the app's own store, under
    names that begin "nexus-signin". ---- */
@@ -4469,7 +4467,7 @@ var LVN={little:"A little",some:"Some",all:"All of it"};
 var LVR={little:["Their own private space","Their own devices' copies"],some:["Their own private space","Their own devices' copies","The folders you share with them","The family photos"],all:["Everything, as you have it","Only you can give this"]};
 var AT={little:["home","backups","files","devices","guide","settings"],some:["home","backups","files","photos","devices","guide","settings"]};
 /* each person's own look, kept sealed in their own space; the door wears the owner's (it is drawn before anyone is in) */
-var MINE=["pal","mode","logo","stone","stoneSet","gold","name","motion","fold","navCollapsed","topCollapsed"];
+var MINE=["pal","mode","logo","stone","stoneSet","gold","motion","fold","navCollapsed","topCollapsed"];
 var KI={key:"M14.5 9.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM13.2 12.7L20 19.5M17 16.5l2-2M19 18.5l1.5-1.5",
   eye:"M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
   shut:"M3 3l18 18M10.6 5.6c.5-.1.9-.1 1.4-.1 6.4 0 10 6.5 10 6.5a17 17 0 0 1-3.1 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
@@ -4488,7 +4486,7 @@ function ssDel(k){try{sessionStorage.removeItem(k);}catch(e){}}
 function jget(k){try{return JSON.parse(lsGet(k)||"null");}catch(e){return null;}}
 /* the rules the preview let one change to try them: Straight away at A little only; the lock after time away as each person chose */
 var PV={any:false,fast:false};
-/* ---------- WebCrypto, as Ingenium's r197 has it, with Nexus's names ---------- */
+/* ---------- WebCrypto, as Ingenium's r197 has it, with Lares' names ---------- */
 function sub(){return (W.crypto&&W.crypto.subtle)||null;}
 function rnd(n){var u=new Uint8Array(n);W.crypto.getRandomValues(u);return u;}
 function b64e(u){var s="";for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
@@ -4518,7 +4516,7 @@ function checkWords(raw){var ws=normPhrase(raw).split(" ").filter(Boolean),out=[
     var best=null,bd=9;WORDS.forEach(function(x){var d=lev(w,x);if(d<bd){bd=d;best=x;}});bad.push({n:i+1,w:w,near:bd<=2?best:null});out.push(w);});
   return {words:out,bad:bad};}
 function countSay(n){return n===0?"Type the words: the phrase has ten.":n===1?"That is one word: the phrase has ten.":"That is "+n+" words: the phrase has ten.";}
-function badSay(bad){return bad.map(function(b){return "Word "+b.n+", “"+b.w+"”, is not one of the words Nexus gives"+(b.near?" (did you mean “"+b.near+"”?)":"")+".";}).join(" ");}
+function badSay(bad){return bad.map(function(b){return "Word "+b.n+", “"+b.w+"”, is not one of the words Lares gives"+(b.near?" (did you mean “"+b.near+"”?)":"")+".";}).join(" ");}
 /* Caps Lock (from 0.10): a note under the passkey fields while it is on, read from each key pressed in them (and from a press on a field);
    its own Day look and its own Night look are in the styles (.sg-caps) */
 function capsWatch(c){var ins=c.querySelectorAll('input[type="password"]');if(!ins.length)return;var note=c.querySelector(".sg-caps");
@@ -4567,7 +4565,7 @@ function canon(o){return JSON.stringify({v:o.v,pub:o.pub,list:o.list.map(functio
 function verifyList(o){if(!o||!o.pub||!o.sig||!sub())return Promise.resolve(false);
   return sub().importKey("spki",b64d(o.pub),{name:"ECDSA",namedCurve:"P-256"},false,["verify"]).then(function(pk){return sub().verify({name:"ECDSA",hash:"SHA-256"},pk,b64d(o.sig),TE.encode(canon(o)));}).catch(function(){return false;});}
 /* the owner's signing key is kept sealed with the owner's own data key: only the owner's passkey (or ten words) reaches it. A copy of its public
-   half is sealed beside it, so the owner's own sign-in finds a list signed with another key (one put in the list's place outside Nexus) */
+   half is sealed beside it, so the owner's own sign-in finds a list signed with another key (one put in the list's place outside Lares) */
 function ownPub(ownerKey){var r=readRec("owner");if(!r||!r.pk)return Promise.reject(new Error("nopk"));return dec(ownerKey,b64d(r.pk.iv),ad("pub","owner"),b64d(r.pk.ct)).then(b64e);}
 function signWith(ownerKey,o){var r=readRec("owner");if(!r||!r.sk)return Promise.reject(new Error("nosk"));
   return ownPub(ownerKey).then(function(pub){o.pub=pub;return dec(ownerKey,b64d(r.sk.iv),ad("sign","owner"),b64d(r.sk.ct));})
@@ -4603,14 +4601,14 @@ SG.state=function(){return {list:L,bad:BAD,in:IN?IN.id:null,iter:ITER};};
 /* ---------- the door's people ---------- */
 NDICO.key=KI.key;
 function doorPeople(){NDWHO.length=0;
-  if(!L){NDWHO.push({id:"first",name:"You",st:"Make Nexus yours",first:1});return;}
+  if(!L){NDWHO.push({id:"first",name:"You",st:"Make Lares yours",first:1});return;}
   L.list.forEach(function(p){if(BAD&&p.id!=="owner")return;NDWHO.push({id:p.id,name:p.name,st:doorSt(p),lock:p.pw!=="none"});});
   NDWHO.push({id:"add",name:"Someone else",st:"Add their profile",add:1});}
 function lower(s){return s.charAt(0).toLowerCase()+s.slice(1);}
 var ico0=ndIcoOf;ndIcoOf=function(p){return p.first?ndIco(KI.key):ico0(p);};
-ndAria=function(p){return p.first?"You: make Nexus yours. Press to begin":p.add?"Someone else: add their profile":p.name+": "+lower(p.st)+". Go in as "+p.name;};
-ndReads=function(p){return p.first?"<b>You</b>: make Nexus yours.":p.add?"<b>Someone else</b>: add their profile.":"<b>"+esc(p.name)+"</b> "+esc(lower(p.st))+".";};
-ndEnterText=function(p){return p.first?"Make Nexus yours":p.add?"Add someone else":"Enter as "+p.name;};
+ndAria=function(p){return p.first?"You: make Lares yours. Press to begin":p.add?"Someone else: add their profile":p.name+": "+lower(p.st)+". Go in as "+p.name;};
+ndReads=function(p){return p.first?"<b>You</b>: make Lares yours.":p.add?"<b>Someone else</b>: add their profile.":"<b>"+esc(p.name)+"</b> "+esc(lower(p.st))+".";};
+ndEnterText=function(p){return p.first?"Make Lares yours":p.add?"Add someone else":"Enter as "+p.name;};
 function initial(n){return String(n||"?").trim().charAt(0).toUpperCase()||"?";}
 /* the door drawn again for the household as it is now (ndBuild draws it once): the same markup, the same keys */
 function redrawPeople(){if(!ND)return;ND.spots=ndSpots();ND.angles=ndAngles();
@@ -4662,7 +4660,7 @@ function reach(lvl){return '<ul class="sg-reach">'+LVR[lvl].map(function(t){retu
 function owner(){return person("owner");}
 /* ---------- the cards ---------- */
 var VIEW={
-  first:function(p,x){return '<h3>Make Nexus yours</h3><p class="sg-lede">You are the owner of this home: you add each person, and give each their level. Your passkey opens Nexus, and seals what it keeps for you.</p>'
+  first:function(p,x){return '<h3>Make Lares yours</h3><p class="sg-lede">You are the owner of this home: you add each person, and give each their level. Your passkey opens Lares, and seals what it keeps for you.</p>'
     +fld("Your name","name","text","off","As it should stand on your star")+'<div class="sg-two">'+fld("A passkey","p1","password","new-password","Eight characters or more")+fld("The passkey again","p2","password","new-password","")+'</div>'+MSG+keys("Next",["Back"],'<button type="button" class="sg-u" data-sg="later">Not now: look around first</button>');},
   own:function(p,x){return head(p,"Chooses a passkey now")+'<p class="sg-lede">Welcome, '+esc(p.name)+'. Choose your passkey: it opens your own space, and no one else\'s passkey opens it, not even the owner\'s.</p>'
     +'<div class="sg-two">'+fld("A passkey","p1","password","new-password","Eight characters or more")+fld("The passkey again","p2","password","new-password","")+'</div>'+MSG+keys("Next",["Back"]);},
@@ -4680,7 +4678,7 @@ var VIEW={
       +'<div class="sg-f"><span>Their level</span>'+lvSeg(x.lvl)+reach(x.lvl)+'</div><div class="sg-f"><span>How they open</span>'+pwSeg(x.pw,x.lvl)+'</div>'
       +'<p class="sg-note">'+(x.pw==="none"?"They open straight away: anyone at this device can go in as them. What they keep is still sealed, with a key this device holds.":"They choose their passkey, and get their own ten words, the first time they go in.")
       +(PV.any?"":" Straight away is offered at A little only, so that no one opens more than a little without a passkey.")+'</p>'+MSG+keys("Add them",["Back"]);},
-  added:function(p,x){return head(p)+'<p class="sg-lede">'+esc(p.name)+' is on the door now, at '+LVN[p.lvl]+'. '+(p.pw==="none"?esc(p.name)+" opens straight away.":esc(p.name)+" chooses a passkey the first time they go in.")+'</p>'+keys(IN?"Back to Nexus":"Done");},
+  added:function(p,x){return head(p)+'<p class="sg-lede">'+esc(p.name)+' is on the door now, at '+LVN[p.lvl]+'. '+(p.pw==="none"?esc(p.name)+" opens straight away.":esc(p.name)+" chooses a passkey the first time they go in.")+'</p>'+keys(IN?"Back to Lares":"Done");},
   full:function(p,x){return '<h3>The door is full</h3><p class="sg-lede">The door has room for five people. To add another, the owner removes someone under People.</p>'+keys("Back");},
   notOwner:function(p,x){var o=owner();return '<h3>Someone new</h3><p class="sg-lede">Only the owner adds someone to the household. Ask '+esc(o?o.name:"the owner")+'.</p>'+keys("Back");},
   switch:function(p,x){var m=me();return head(p)+'<p class="sg-lede">'+esc(m.name)+' is in now. To go in as '+esc(p.name)+', '+esc(m.name)+' signs out first.</p>'+keys("Sign out and go on",["Back"]);},
@@ -4721,7 +4719,7 @@ var GO={
   switch:function(p){leave("switch",p.id);},
   wait:function(p){var f=triesOf(p.id);if(Date.now()<f.until){msg("Not yet: "+Math.ceil((f.until-Date.now())/1000)+" seconds more.",true);return;}card("pass",p);}};
 var ACT={back:function(){closeCard();},
-  /* before there is a household, Nexus can still be looked round as it opened before, with no one in and nothing sealed */
+  /* before there is a household, Lares can still be looked round as it opened before, with no one in and nothing sealed */
   later:function(){closeCard();goIn0(ND.front);},eye:function(t){var i=t.parentNode.querySelector("input"),on=i.type==="password";i.type=on?"text":"password";t.setAttribute("aria-pressed",String(on));t.innerHTML=svg(on?KI.shut:KI.eye);t.setAttribute("aria-label",on?"Hide it":"Show it as it is typed");},
   forgot:function(){card("recover",CARD.__p);},pass:function(){card("pass",CARD.__p);},words:function(){card("words",CARD.__p,CARD.__x);},wback:function(){var x=CARD.__x;card(x.who==="first"?"first":"own",CARD.__p,{});},
   lvl:function(t){var x=CARD.__x;x.name=val("name");x.lvl=t.getAttribute("data-v");rekeep(x);},pw:function(t){if(t.disabled)return;var x=CARD.__x;x.name=val("name");x.pw=t.getAttribute("data-v");rekeep(x);}};
@@ -4733,10 +4731,10 @@ function roomName(r){var n=r;ROOMS.forEach(function(g){g.items.forEach(function(
 /* ---------- going in, and coming out ---------- */
 function goInto(id,fresh){var i=indexOf(id),p=person(id);closeCard();H.classList.add("sg-who-in");if(id==="owner")ownerCheck();
   openDesk().then(function(ch){if(ch&&ch.choices)wear(ch.choices);else if(fresh||!jget(deskKey(id)))sealDesk().catch(function(){});afterIn();
-    say(fresh?"Welcome, "+p.name+". Nexus is yours, at "+LVN[p.lvl]+".":p.name+" is in, at "+LVN[p.lvl]+".");if(i>=0)goIn0(i);});}
+    say(fresh?"Welcome, "+p.name+". Lares is yours, at "+LVN[p.lvl]+".":p.name+" is in, at "+LVN[p.lvl]+".");if(i>=0)goIn0(i);});}
 /* the owner's own sign-in checks that the list was signed with the owner's own key (its public half is sealed in the owner's space) */
 function ownerCheck(){ownPub(IN.key).then(function(pub){if(L&&pub!==L.pub&&!BAD){BAD=true;doorPeople();redrawPeople();if(st.room==="people")rvRedo();
-  say("The household's list was not signed by you: it was changed outside Nexus. See People.");}},function(){});}
+  say("The household's list was not signed by you: it was changed outside Lares. See People.");}},function(){});}
 function wear(ch){MINE.forEach(function(k){if(k in ch)st[k]=ch[k];});if(!st.fold||typeof st.fold!=="object"||Array.isArray(st.fold))st.fold={};try{applyCollapse();}catch(e){}apply();nav();}
 /* a person's own space: their look, sealed with their own data key */
 function sealDesk(){if(!IN)return Promise.resolve();var o={v:1,choices:{}},id=IN.id,iv=rnd(12);MINE.forEach(function(k){o.choices[k]=st[k];});
@@ -4750,7 +4748,7 @@ var keep0=keep;keep=function(){if(!IN){keep0();return;}if(isOwner())keep0();seal
 var goIn0=ndGoIn;
 ndGoIn=function(i){var p=NDWHO[i],d=$("introDoor");if(!p||!ndShown()||d.classList.contains("leaving")||ND.busy)return;ndSetFront(i);
   if(p.first){card("first");return;}
-  if(p.add){if(!L)return;if(BAD){say("The household's list was changed outside Nexus: the owner goes in first.");return;}if(IN&&!isOwner()){card("notOwner");return;}if(L.list.length>=MAXP){card("full");return;}
+  if(p.add){if(!L)return;if(BAD){say("The household's list was changed outside Lares: the owner goes in first.");return;}if(IN&&!isOwner()){card("notOwner");return;}if(L.list.length>=MAXP){card("full");return;}
     card(IN?"add":"ownerAsk",null,{});return;}
   var q=person(p.id);if(!q)return;
   if(IN&&IN.id===q.id){closeCard();goIn0(i);return;}
@@ -4762,7 +4760,7 @@ ndGoIn=function(i){var p=NDWHO[i],d=$("introDoor");if(!p||!ndShown()||d.classLis
 var show0=ndShow;ndShow=function(n){show0(n);if(CARD&&CARD.__on){placeCard();ndFit();}};
 var shut0=ndShut;ndShut=function(){closeCard();shut0();};
 /* once there is a household, no one passes the door without going in as themselves: not by the door's Guide key, nor by F1 */
-var close0=doorClose;doorClose=function(){if(L&&!IN){if(ndShown())say("Choose who you are, and go in: Nexus opens to the people of its household.");return;}close0();};
+var close0=doorClose;doorClose=function(){if(L&&!IN){if(ndShown())say("Choose who you are, and go in: Lares opens to the people of its household.");return;}close0();};
 var open0=doorOpen;doorOpen=function(fromBar){if(MENU)MENU.classList.remove("on");open0(fromBar);};
 try{W.__nx.door.open=doorOpen;W.__nx.door.close=doorClose;W.__nx.door.show=ndShow;}catch(e){}
 /* Lock now and the lock after time away keep the person chosen on the door; Sign out does not. Either way the page starts again, so no key and
@@ -4780,20 +4778,20 @@ var nav0=nav;nav=function(){nav0();if(!IN||allowed("security"))return;
   qa("#nav h4.nx-fold").forEach(function(g){var k=g.getAttribute("data-grp"),n=qa('#nav button[data-grp="'+k+'"]').length;if(!n){g.remove();return;}var dt=g.querySelector(".dots");if(dt)dt.innerHTML=new Array(Math.min(6,n)+1).join("<i></i>");});};
 var room0=room;room=function(r){if(IN&&!allowed(r)){var p=me();say(p.name+"'s level, "+LVN[p.lvl]+", does not reach "+roomName(r)+". The owner can change it under People.");return;}room0(r);};
 try{W.__nx.room=room;}catch(e){}
-/* the door's own choices belong to the owner: Display's Door, and Settings' door, are the owner's alone; with a sign-in, Nexus always opens
+/* the door's own choices belong to the owner: Display's Door, and Settings' door, are the owner's alone; with a sign-in, Lares always opens
    on its door (a person who asks for a passkey cannot be gone past) */
 var choices0=choices;choices=function(){choices0();var m=$("mDoor");if(!m)return;var own=!IN||isOwner(),h=m.previousElementSibling,hint=m.nextElementSibling;
   [m,h,hint].forEach(function(e){if(e&&(e===m||e.tagName==="H5"||e.classList.contains("mhint")))e.hidden=!own;});};
 var rvSettings0=RV.settings;RV.settings=function(){var h=rvSettings0();if(!L)return h;var t=D.createElement("template");t.innerHTML=h;
   qa('[data-k="doorSkip"]',t.content).forEach(function(b){var f=b.closest(".frow");if(f)f.remove();});
   if(IN&&!isOwner()){qa('[data-k="door"]',t.content).forEach(function(b){var f=b.closest(".frow");if(f)f.remove();});qa('[data-a="forget"]',t.content).forEach(function(b){b.remove();});}
-  var sd=t.content.querySelector("#rv-sdoor");if(sd)sd.insertAdjacentHTML("beforeend",rvNote(isOwner()||!IN?"With the sign-in, Nexus always opens on its door, so each person goes in as you chose.":"The door is the owner's to choose. Nexus always opens on it."));
+  var sd=t.content.querySelector("#rv-sdoor");if(sd)sd.insertAdjacentHTML("beforeend",rvNote(isOwner()||!IN?"With the sign-in, Lares always opens on its door, so each person goes in as you chose.":"The door is the owner's to choose. Lares always opens on it."));
   var w=D.createElement("div");w.appendChild(t.content);return w.innerHTML;};
 /* ---------- the person key in the top bar, and its panel ---------- */
 var KEY=D.createElement("button");KEY.type="button";KEY.className="cl-key sg-key";KEY.id="sgKey";KEY.hidden=true;KEY.setAttribute("aria-haspopup","true");$("topTools").insertBefore(KEY,$("dispKey"));
 var MENU=D.createElement("div");MENU.className="slab menu sg-menu";MENU.id="sgMenu";MENU.setAttribute("role","dialog");MENU.setAttribute("aria-label","Who is in");D.body.appendChild(MENU);
 function drawKey(){var p=me();KEY.hidden=!p;if(!p)return;KEY.innerHTML='<span class="sg-dot" aria-hidden="true">'+esc(initial(p.name))+'</span><span class="kl">'+esc(p.name)+'</span>';
-  KEY.title=p.name+" is in, at "+LVN[p.lvl]+": lock Nexus, sign out, or let someone else in";KEY.setAttribute("aria-label",p.name+", "+LVN[p.lvl]+": who is in");}
+  KEY.title=p.name+" is in, at "+LVN[p.lvl]+": lock Lares, sign out, or let someone else in";KEY.setAttribute("aria-label",p.name+", "+LVN[p.lvl]+": who is in");}
 function row(a,ic,t,s){return '<button type="button" class="sg-row" data-sgm="'+a+'">'+svg(ic)+'<span>'+esc(t)+'</span>'+(s?'<small>'+esc(s)+'</small>':'')+'</button>';}
 function drawMenu(){var p=me();if(!p)return;var r=readRec(p.id),idle=(r&&r.idle)||15;
   MENU.innerHTML='<div class="eyebrow ink">Who is in</div><div class="title">'+esc(p.name)+'</div><p class="mhint">'+esc(LVN[p.lvl])+' · '+esc(opens(p))+(p.id==="owner"?" · the owner":"")+'</p>'
@@ -4804,7 +4802,7 @@ function drawMenu(){var p=me();if(!p)return;var r=readRec(p.id),idle=(r&&r.idle)
 KEY.onclick=function(e){e.stopPropagation();var r=KEY.getBoundingClientRect();MENU.style.top=Math.round(r.bottom+10)+"px";MENU.style.right=Math.max(12,Math.round(innerWidth-r.right))+"px";drawMenu();
   $("menu").classList.remove("on");MENU.classList.toggle("on");};
 MENU.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-sgm]"):null;if(!t)return;var a=t.getAttribute("data-sgm");
-  if(a==="idle"){var r=readRec(IN.id);if(r){r.idle=+t.getAttribute("data-v");r.changed=Date.now();if(!writeRec(IN.id,r)){say("This browser's store refused the change.");return;}}drawMenu();say("Nexus locks after "+t.getAttribute("data-v")+" minutes away.");return;}
+  if(a==="idle"){var r=readRec(IN.id);if(r){r.idle=+t.getAttribute("data-v");r.changed=Date.now();if(!writeRec(IN.id,r)){say("This browser's store refused the change.");return;}}drawMenu();say("Lares locks after "+t.getAttribute("data-v")+" minutes away.");return;}
   MENU.classList.remove("on");
   if(a==="lock")leave("lock",IN.id);else if(a==="out")leave("out");else if(a==="other")leave("other");else if(a==="people")room("people");});
 D.addEventListener("click",function(e){if(!MENU.classList.contains("on"))return;if(e.target.closest&&(e.target.closest("#sgMenu")||e.target.closest("#sgKey")))return;MENU.classList.remove("on");});
@@ -4822,7 +4820,7 @@ RV.people=function(){if(!L||!IN)return rvPeople();var own=isOwner(),list=L.list;
     +'<div class="row">'+(q.pw==="none"?'':'<button type="button" class="key small" data-a="sgReset">'+(RS.sgReset===q.id?"Press again to start it again":"Start their space again")+'</button>')+'<button type="button" class="key small" data-a="sgDrop">'+(RS.sgDrop===q.id?"Press again to remove "+esc(q.name):"Remove "+esc(q.name))+'</button></div></div>';}
   else if(q.id==="owner")ctl=rvNote(own?"You are the owner: all of it, always with your passkey. Only you add someone, change a level or remove someone.":q.name+" is the owner, with all of it.");
   else ctl=rvNote("Only the owner changes "+q.name+"'s level.");
-  if(own&&BAD)ctl=rvLine("amber","Changed outside Nexus","not signed by you",rvSay("This list was changed outside Nexus. Until you sign it again, only you can go in."))
+  if(own&&BAD)ctl=rvLine("amber","Changed outside Lares","not signed by you",rvSay("This list was changed outside Lares. Until you sign it again, only you can go in."))
     +rvNote("Check each person and their level. Sign the list again only if it is as you want it; otherwise remove whoever should not be here.")
     +'<div class="row"><button type="button" class="key small" data-a="sgResign">Sign it again as it stands</button></div>'+ctl;
   var lv=rvSeg("lvl",[["little",LVN.little],["some",LVN.some],["all",LVN.all]],RS.lvl,"The levels")
@@ -4831,13 +4829,13 @@ RV.people=function(){if(!L||!IN)return rvPeople();var own=isOwner(),list=L.list;
   var d=jget(deskKey(IN.id)),r=readRec(IN.id),bytes=d&&d.ct?b64d(d.ct).length:0;
   var mine=rvWord(rvSay("Your space is sealed with your own key: AES-GCM-256 under your own data key."),"Sealed for you","Your look and your choices, "+bytes+" bytes on this device, sealed with AES-GCM-256 under your own key"+(r&&r.kdf?", which your passkey opens after "+r.kdf.iter.toLocaleString("en-GB")+" rounds of PBKDF2-SHA-256.":", which this device's own key opens."))
     +'<div class="row"><button type="button" class="key small" data-a="sgRaw">See it as the device keeps it</button></div>'+(RS.sgRaw&&d?'<div class="sg-seal">'+esc(d.ct.slice(0,120))+'…</div>':'');
-  var door=rvWord('data-a="door"',"Each person on the door","Nexus opens on its door, with a star for each person and how they open. The household's list is signed with the owner's key, so only the owner adds someone or changes a level.")
+  var door=rvWord('data-a="door"',"Each person on the door","Lares opens on its door, with a star for each person and how they open. The household's list is signed with the owner's key, so only the owner adds someone or changes a level.")
     +'<div class="row"><button type="button" class="key small" data-a="door">Open the door</button></div>';
   return rvHead("people",{real:1,now:1,lede:"The household: each person with a space of their own, sealed with their own key, at the level you give them.",stage:"The sign-in, the people and their levels are real. What the other rooms show is still the example home.",
       counts:[[String(list.length),list.length===1?"person now":"people now","Each person has a star on the door."],["3","levels of access","A little, some, or all of it."],["0","shared without your word","Nothing is shared with anyone unless you say so."]],
       keys:own?[["Add someone",RI.plus,'data-a="sgAdd"'],["Open the door",RI.door,'data-a="door"']]:[["Open the door",RI.door,'data-a="door"']]})
     +'<div class="panels two">'+rvPanel("household","The household","Who is here",hh+ctl)+rvPanel("levels","Levels","What each may reach",lv)
-    +rvPanel("private","Your own space","Sealed for you",mine)+rvPanel("pdoor","The door","Who opens Nexus",door)+'</div>';};
+    +rvPanel("private","Your own space","Sealed for you",mine)+rvPanel("pdoor","The door","Who opens Lares",door)+'</div>';};
 function relist(fn,say1){if(!isOwner())return;signWith(IN.key,changed(fn)).then(function(){doorPeople();redrawPeople();rvRedo();if(say1)say(say1);},function(e){say(e&&e.message==="store"?"This browser's store refused the change: nothing was changed.":"Nothing was changed.");});}
 RA.sgPick=function(t){CHO=+t.getAttribute("data-i");RS.sgReset=RS.sgDrop="";rvRedo();};
 RA.sgAdd=function(){if(!isOwner())return;if(L.list.length>=MAXP){say("The door has room for five people.");return;}doorOpen(true);card("add",null,{});};
@@ -4863,14 +4861,14 @@ var rvSec0=RV.security;RV.security=function(){var h=rvSec0();if(!IN)return h;var
     +rvLine("lapis","Each person's own",n+(n===1?" person, with their own key":" people, each with their own key"),rvSay("Each person's space is sealed with their own data key."))
     +(r&&r.kdf?rvLine("lapis","Rounds of PBKDF2",r.kdf.iter.toLocaleString("en-GB"),rvSay("Your passkey is stretched by "+r.kdf.iter.toLocaleString("en-GB")+" rounds of PBKDF2-SHA-256: about three quarters of a second on this device.")):""));}
   var w=D.createElement("div");w.appendChild(t.content);return w.innerHTML;};
-/* ---------- Nexus's own Guide page, and its guided tour (from 0.9) ----------
+/* ---------- Lares' own Guide page, and its guided tour (from 0.9) ----------
    Her words (3 December 2026): "I want Nexus to have [...] its own Guide page and guided tour."
    Built as she chose it (6 December 2026): "I choose this option for the guide page, please build it into the app". The Guide is a page of
    its own. Its head holds the words and an open golden book: its left page lists the tour's chapters, its right page the chapter to take
    next, with a gold plaque that begins the tour or carries it on. Below, with no long wide card: the tour, chapter by chapter, as a
-   contents; what is new, version by version; and a part for every room and every part of Nexus, under a divider tab for each group of the
+   contents; what is new, version by version; and a part for every room and every part of Lares, under a divider tab for each group of the
    side bar, with Show me (the tour, from that part) and a key that opens it. Help, and F1, open the Guide at the part of the room in hand.
-   The tour walks through Nexus itself, as Ingenium's does: a ring goes round each part it speaks of, and a card beside it, placed where it
+   The tour walks through Lares itself, as Ingenium's does: a ring goes round each part it speaks of, and a card beside it, placed where it
    covers nothing the ring holds, says what the part is, in plain words. Where a part can be shown working (a restore, a device found, the
    tunnel tested, the self check run), the tour presses its keys. When the tour ends, everything is put back as it was: each choice a room
    held, the device in hand, the folds of the bars. It goes only to the rooms the person in may reach, and each person's place in it is
@@ -4883,24 +4881,24 @@ var gdDesk0=openDesk;openDesk=function(){return gdDesk0().then(function(ch){var 
 function gtSt(){var t=st.tour;if(!t||typeof t!=="object"||Array.isArray(t))t=st.tour={};if(!t.stops||typeof t.stops!=="object"||Array.isArray(t.stops))t.stops={};return t;}
 /* a chapter is seen once each of its stops (those this person's level reaches) has been shown */
 function gtSeen(ch){var s=st.tour&&st.tour.stops;return !!s&&typeof s==="object"&&ch.s.every(function(x){return s[x.k]===1;});}
-/* ---------- the Guide's parts: every room and every part of Nexus, grouped as the side bar groups the rooms ---------- */
+/* ---------- the Guide's parts: every room and every part of Lares, grouped as the side bar groups the rooms ---------- */
 var GTI="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z";
 var GDG=["Getting about","Keep","Join","Watch","Help","Your look","Good to know"];
 var GD=[
-  ["door",0,"The door","Where Nexus opens.",["Nexus opens on its door. Press your star (or your jewel, or your medallion), or Enter, then give your passkey, to go in. At the first start the door has one star, You: it makes Nexus yours, and you become its owner. Someone else is the place for a new person, whom the owner adds.",
-    "The owner chooses the door under Display, Door: the constellation, the sphere or the vault. Until Nexus is made yours, the switch on the door opens it straight to Home instead. The knot in the top bar opens the door at any time.",
-    "New here? Take the tour, on the door, walks you through Nexus, and Read the Guide opens this page. Both are there before Nexus is made yours, and when someone who is in opens the door from the knot."],"door"],
+  ["door",0,"The door","Where Lares opens.",["Lares opens on its door. Press your star (or your jewel, or your medallion), or Enter, then give your passkey, to go in. At the first start the door has one star, You: it makes Lares yours, and you become its owner. Someone else is the place for a new person, whom the owner adds.",
+    "The owner chooses the door under Display, Door: the constellation, the sphere or the vault. Until Lares is made yours, the switch on the door opens it straight to Home instead. The knot in the top bar opens the door at any time.",
+    "New here? Take the tour, on the door, walks you through Lares, and Read the Guide opens this page. Both are there before Lares is made yours, and when someone who is in opens the door from the knot."],"door"],
   ["top",0,"The top bar","The knot, and a row of keys.",["At the left, the knot and the name: press the knot to open the door.",
-    "At the right, in turn: the fold key; At home, which opens Devices; Tunnel, which opens Away; Last copy, which opens Backups; the clock; the person key, with the name of who is in, to lock Nexus, sign out or let someone else in; Display; About; Help, which opens this Guide at the part of the room in hand. The fold key folds the row away, all but itself and Help."],""],
+    "At the right, in turn: the fold key; At home, which opens Devices; Tunnel, which opens Away; Last copy, which opens Backups; the clock; the person key, with the name of who is in, to lock Lares, sign out or let someone else in; Display; About; Help, which opens this Guide at the part of the room in hand. The fold key folds the row away, all but itself and Help."],""],
   ["side",0,"The side bar","The rooms, in four groups.",["Keep, Join, Watch and Help. Press a group's name to fold its rooms away, or to show them again.",
     "The small key at the head of the side folds the whole side away; the key at the left edge brings it back. Both are kept as you leave them.",
     "With a household, the side bar shows each person the rooms their level reaches."],""],
   ["home",0,"Home","The whole house at a glance.",["Home shows the sphere, the four steps, your devices, the device you chose, the copy away from home, and the health of each part.",
     "Press a device to choose it. The round key at the head of each panel, and each card at the foot, open the room it belongs to.",
     "The four steps under the sphere, Find, Copy, Seal and Keep, each play their part on the sphere when pressed."],"home"],
-  ["sphere",0,"The sphere","Your home as an armillary sphere.",["The knot at its heart is Nexus's logo; each jewel is a device.",
+  ["sphere",0,"The sphere","Your home as an armillary sphere.",["The knot at its heart is Lares' logo; each jewel is a device.",
     "Point at the sphere and it lifts and turns to you. Press it anywhere to open the next device, or press a jewel to open its own, and turn its rings with your hand. On the keyboard, the left and right arrows turn it from one device to the next, and Enter plays the knot's flourish."],"home"],
-  ["backups",1,"Backups","Arca, the chest: each device's copies.",["Choose a device to see its last eight hours of copies, and where its three copies are: here on the Mac mini, on the second drive, and at the family home's Nexus, sealed with your key before it leaves. Back up now copies the device in hand; Back up every device copies each one that is awake.",
+  ["backups",1,"Backups","Arca, the chest: each device's copies.",["Choose a device to see its last eight hours of copies, and where its three copies are: here on the Mac mini, on the second drive, and at the family home's Lares, sealed with your key before it leaves. Back up now copies the device in hand; Back up every device copies each one that is awake.",
     "Restore brings back a file, a folder or the whole device, as it was an hour ago, last night or a week ago, to where it was, and keeps what is there now beside it. Copies are kept every hour for a day, every day for a month, every week for a year, and every month for three years.",
     "Once a season a whole restore is tried onto a spare drive, and touches nothing of yours."],"backups"],
   ["files",1,"Files and sync","The same folders on every device.",["Each folder is kept the same on the devices you choose: under Kept the same on, press a device to add it, or to stop. The home always keeps its own copy.",
@@ -4909,8 +4907,8 @@ var GD=[
     "The drives: the Mac mini's store, and the second drive, which holds a copy of the store made every hour. Both are sealed. Check the drives looks at both."],"storage"],
   ["photos",1,"Photos","The library of every device.",["Every photo and video of every device, kept at home: by the year it was taken, by the device it came from, and in albums.",
     "Stage 5 brings the rest: each phone's new photos kept at home within the hour, faces and places found on the Mac mini and never sent away, and the library sealed and kept at the family home too."],"photos"],
-  ["devices",2,"Devices","Lares, the household's own.",["Each device, with a key of its own made when it joined: when it was last seen, when it joined, and its copies. Find it makes the device sound a soft tone; Withdraw its access takes its key away, so that it reaches nothing until it joins again.",
-    "The Mac mini is the heart of the house. A new device joins in three steps: open Nexus on it, press Join, and confirm on a device already in, with your passkey. A device joins only at home, and only with your word."],"devices"],
+  ["devices",2,"Devices","Each device, with its own key.",["Each device, with a key of its own made when it joined: when it was last seen, when it joined, and its copies. Find it makes the device sound a soft tone; Withdraw its access takes its key away, so that it reaches nothing until it joins again.",
+    "The Mac mini is the heart of the house. A new device joins in three steps: open Lares on it, press Join, and confirm on a device already in, with your passkey. A device joins only at home, and only with your word."],"devices"],
   ["people",2,"People","The household, and its levels.",["Each person has a space of their own, sealed with their own key, and a level of access that the owner alone gives: A little, Some, or All of it. A little reaches Home, Backups, Files and sync, Devices, the Guide and Settings; Some adds Photos; All of it reaches every room.",
     "The owner adds someone, changes a level, lets someone at A little open straight away, starts a person's space again, or removes them. The household's list is signed with the owner's key."],"people"],
   ["away",2,"Away","Iter, the way home.",["The tunnel home: one guarded opening in the home's router, for your own devices only. Test the tunnel times how fast it answers. Under Who may join, choose which devices may join from away.",
@@ -4925,19 +4923,19 @@ var GD=[
     "Every entry is kept on the Mac mini for a year, then let go, the oldest first. No entry leaves the home."],"record"],
   ["security",3,"Security","Praesidium, the guard.",["The sign-in; the drives, each sealed (the Mac mini's store, the second drive, and the copy at the family home, sealed before it leaves); and every connection between your devices sealed, even inside the house.",
     "Each Sunday a self check looks for a weak point, and a short report says what it found. Run the self check runs it now."],"security"],
-  ["guide",4,"The Guide and the tour","This page, and the walk through Nexus.",["At its head, an open golden book: its left page lists the tour's chapters, and its right page the chapter to take next, with a gold plaque that begins the tour or carries it on. Below, the tour chapter by chapter, what is new, and a part for every room and every part of Nexus, under a divider tab for each group. Help, in the top bar, and F1 open the Guide at the part of the room in hand. Each part has Show me, which starts the tour there, and a key that opens it.",
-    "The tour walks through Nexus itself, chapter by chapter: a ring goes round each part it speaks of, and a card beside it says what it is. Where a part can be shown working, the tour presses its keys; when it ends, everything is put back as it was. It goes only to the rooms your level reaches, and remembers where you stopped."],""],
-  ["settings",4,"Settings","The choices, in one place.",["Look: the palette, the light and the name, with more in Display. The door: which of the three, and, before Nexus is made yours, whether it opens on its door or straight to Home. Motion (Full, Calm or Still) and the sound.",
-    "This device: forget the choices kept here, and About. Elsewhere: the choices that live in their rooms. With a household, the door is the owner's to choose, and Nexus always opens on it."],"settings"],
-  ["display",5,"Display","How Nexus looks.",["The palette, the light (Day, Follow the system, Night), the door, the logo, the stone, the gold, the name, the motion and the sound. Every choice is kept on this device. Settings holds the main choices too, with the start and a way to forget them.",
+  ["guide",4,"The Guide and the tour","This page, and the walk through Lares.",["At its head, an open golden book: its left page lists the tour's chapters, and its right page the chapter to take next, with a gold plaque that begins the tour or carries it on. Below, the tour chapter by chapter, what is new, and a part for every room and every part of Lares, under a divider tab for each group. Help, in the top bar, and F1 open the Guide at the part of the room in hand. Each part has Show me, which starts the tour there, and a key that opens it.",
+    "The tour walks through Lares itself, chapter by chapter: a ring goes round each part it speaks of, and a card beside it says what it is. Where a part can be shown working, the tour presses its keys; when it ends, everything is put back as it was. It goes only to the rooms your level reaches, and remembers where you stopped."],""],
+  ["settings",4,"Settings","The choices, in one place.",["Look: the palette and the light, with more in Display. The door: which of the three, and, before Lares is made yours, whether it opens on its door or straight to Home. Motion (Full, Calm or Still) and the sound.",
+    "This device: forget the choices kept here, and About. Elsewhere: the choices that live in their rooms. With a household, the door is the owner's to choose, and Lares always opens on it."],"settings"],
+  ["display",5,"Display","How Lares looks.",["The palette, the light (Day, Follow the system, Night), the door, the logo, the stone, the gold, the motion and the sound. Every choice is kept on this device. Settings holds the main choices too, with the start and a way to forget them.",
     "With a household, each person's look is their own, sealed in their own space, and the door is the owner's to choose."],"display"],
-  ["sound",5,"Sound","As Ingenium sounds.",["A soft sound when the pointer comes onto a key, another when a key goes down, a page turning between rooms, a chime for a notice, and Nexus's own sound for going in through the door. Turn the sound off, or choose each sound, under Display, Sound."],"display"],
+  ["sound",5,"Sound","As Ingenium sounds.",["A soft sound when the pointer comes onto a key, another when a key goes down, a page turning between rooms, a chime for a notice, and Lares' own sound for going in through the door. Turn the sound off, or choose each sound, under Display, Sound."],"display"],
   ["keys",6,"Keys on the keyboard","For those who use the keyboard.",["F1 opens this Guide. Escape closes About and Display. Tab moves from key to key, and Enter or Space presses the key in hand. On the sphere, the left and right arrows turn it.",
     "In the tour, the right arrow goes on and the left arrow goes back; Escape ends the tour, and puts back what it pressed."],""],
-  ["example",6,"What is an example","And what is real.",["This build shows an example home: its devices, sizes and times are invented. Nexus's services (the copies, the files, the tunnel, the models) are being built, stage by stage. Nothing pressed in a room reaches your devices; the mark Example home says so in each room.",
+  ["example",6,"What is an example","And what is real.",["This build shows an example home: its devices, sizes and times are invented. Lares' services (the copies, the files, the tunnel, the models) are being built, stage by stage. Nothing pressed in a room reaches your devices; the mark Example home says so in each room.",
     "What is real: the look, the door, the sign-in with its people and their levels, the Guide and the tour, the sounds, and every choice under Display and Settings."],""],
-  ["data",6,"Your data","What Nexus keeps, and where.",["Nexus runs on this device alone. It keeps your choices here (the look, the door, the sound) and sends nothing anywhere. Settings, This device, forgets them.",
-    "Once Nexus is made yours, each person's own look and choices are sealed in a space of their own, with a key of their own that only their passkey (or their ten words) opens. The household's list, signed with the owner's key, stays on this device until the owner removes each person. Each person's place in the tour is kept with their look."],""]];
+  ["data",6,"Your data","What Lares keeps, and where.",["Lares runs on this device alone. It keeps your choices here (the look, the door, the sound) and sends nothing anywhere. Settings, This device, forgets them.",
+    "Once Lares is made yours, each person's own look and choices are sealed in a space of their own, with a key of their own that only their passkey (or their ten words) opens. The household's list, signed with the owner's key, stays on this device until the owner removes each person. Each person's place in the tour is kept with their look."],""]];
 /* the tour's stop for each part, where it has one */
 var GDS={door:"top.knot",top:"top.bar",side:"side.bar",home:"home.words",sphere:"home.sphere",backups:"keep.backups",files:"keep.files",storage:"keep.storage",photos:"keep.photos",
   devices:"join.devices",people:"join.people",away:"join.away",services:"join.services",models:"join.models",alerts:"watch.alerts",record:"watch.record",security:"watch.security",
@@ -4952,35 +4950,35 @@ function gtAnd(w){return w.length>1?w.slice(0,-1).join(", ")+" and "+w[w.length-
 function gtRooms(m){var w=Object.keys(m).filter(gtReach).map(function(r){return m[r];});if(w.length)w[0]=w[0].charAt(0).toUpperCase()+w[0].slice(1);return gtAnd(w);}
 function gtFew(){var p=IN&&me();return p&&p.lvl!=="all"?p:null;}
 var GTC=[
-  {id:"welcome",n:"Welcome",t:"What Nexus is, and what is an example",x:"That is Nexus, and its example home.",ic:GTI},
+  {id:"welcome",n:"Welcome",t:"What Lares is, and what is an example",x:"That is Lares, and its example home.",ic:GTI},
   {id:"home",n:"Home",t:"The sphere, the four steps and your devices",x:"Home holds the whole house at a glance.",ic:rPath("home")},
   {id:"top",n:"The top bar",t:"The knot, and a row of keys",x:"The top bar says how the house is, and its knot opens the door.",ic:GICO.top},
   {id:"side",n:"The side bar",t:function(){var n=gtGroups().length;return (gtFew()?"Your rooms":"Every room")+", in "+(GTNUM[n]||n)+(n===1?" group":" groups");},x:"Every room is one press away, in the side bar.",ic:GICO.side},
   {id:"keep",n:"Keep",t:function(){return gtRooms({backups:"backups",files:"files",storage:"storage",photos:"photos"});},x:"Keep holds every copy, and brings anything back.",ic:rPath("backups")},
   {id:"join",n:"Join",t:function(){return gtRooms({devices:"devices",people:"people",away:"the way home",services:"services",models:"models"});},x:"Join holds who and what belongs to the home.",ic:rPath("devices")},
   {id:"watch",n:"Watch",t:function(){return gtRooms({alerts:"alerts",record:"the record",security:"security"});},x:"Watch keeps an eye on the house, and tells you.",ic:rPath("alerts")},
-  {id:"you",n:function(){return IN?"Who is in":"Make Nexus yours";},t:function(){return IN?"Lock, sign out, or let someone else in":"Your own passkey, and your household";},
-    x:function(){return IN?"Your name in the top bar locks Nexus, or lets someone else in.":"The knot and the door make Nexus yours.";},ic:RI.person},
+  {id:"you",n:function(){return IN?"Who is in":"Make Lares yours";},t:function(){return IN?"Lock, sign out, or let someone else in":"Your own passkey, and your household";},
+    x:function(){return IN?"Your name in the top bar locks Lares, or lets someone else in.":"The knot and the door make Lares yours.";},ic:RI.person},
   {id:"yours",n:"Look and help",t:"Display, Settings and the Guide",x:"",ic:GICO.display}];
 /* a stop: its room (none: the room in hand), what the ring goes round, its words, and what it shows working */
 function gtTap(sel){var el=typeof sel==="string"?D.querySelector(sel):sel;if(!el)return false;el.setAttribute("data-nx-down","");
   gtLater(function(){el.removeAttribute("data-nx-down");try{el.click();}catch(e){}},170);return true;}
 function gtUnfoldTop(){if(st.topCollapsed){st.topCollapsed=false;try{applyCollapse();}catch(e){}}}
 var GTS=[
-  {k:"welcome.hello",c:"welcome",room:"home",sel:null,center:1,t:"Welcome to Nexus",
-    b:"Nexus keeps your home's devices safe: it copies each one every hour, keeps three copies of each, and keeps them at home, sealed with your own key. This tour walks through it, chapter by chapter, and shows each part working.",
+  {k:"welcome.hello",c:"welcome",room:"home",sel:null,center:1,t:"Welcome to Lares",
+    b:"Lares keeps your home's devices safe: it copies each one every hour, keeps three copies of each, and keeps them at home, sealed with your own key. This tour walks through it, chapter by chapter, and shows each part working.",
     tip:"Next goes on, Back goes back, and End the tour puts back what it pressed. The arrow keys do the same, and Escape ends it."},
   {k:"welcome.example",c:"welcome",room:"home",sel:"#exHome",t:"An example home",
-    b:"Until Nexus's services are built, its rooms show an example home: its devices, sizes and times are invented, and nothing pressed in a room reaches your devices. This mark says so, on Home and in each room.",
+    b:"Until Lares' services are built, its rooms show an example home: its devices, sizes and times are invented, and nothing pressed in a room reaches your devices. This mark says so, on Home and in each room.",
     tip:"What is real: the look, the door, the sign-in with its people and their levels, the Guide and this tour, and every choice under Display and Settings.",
     demo:function(){gtTap("#exHome");}},
   {k:"home.words",c:"home",room:"home",sel:"#home .hero .words",t:"How the house is",
     b:"Home says at a glance how the house is: how many devices are safe, how long since the last copy, and how many copies of each are kept. Each number is a key to its room, and the keys below do the most common things."},
   {k:"home.sphere",c:"home",room:"home",sel:"#obj",t:"The sphere",
-    b:"Your home as an armillary sphere: the knot at its heart is Nexus's logo, and each jewel is a device. Point at it and it turns to you; press a jewel to choose its device.",
-    tip:"Press the knot at its heart for Nexus's own flourish.",demo:function(){if(sphere)try{sphere.flourish();}catch(e){}}},
+    b:"Your home as an armillary sphere: the knot at its heart is Lares' logo, and each jewel is a device. Point at it and it turns to you; press a jewel to choose its device.",
+    tip:"Press the knot at its heart for Lares' own flourish.",demo:function(){if(sphere)try{sphere.flourish();}catch(e){}}},
   {k:"home.steps",c:"home",room:"home",sel:"#steps",also:"#obj",t:"Four steps",
-    b:"What Nexus does for each device, in order: it finds it, copies it every hour, seals the copy with your own key, and keeps it here and at the family home. Each step plays its part on the sphere when pressed.",
+    b:"What Lares does for each device, in order: it finds it, copies it every hour, seals the copy with your own key, and keeps it here and at the family home. Each step plays its part on the sphere when pressed.",
     demo:function(){gtTap('#steps .step[data-i="0"]');gtLater(function(){gtTap('#steps .step[data-i="1"]');},1800);gtLater(function(){gtTap('#steps .step[data-i="2"]');},4900);gtLater(function(){gtTap('#steps .step[data-i="3"]');},6900);},after:function(){WALK++;}},
   {k:"home.devices",c:"home",room:"home",sel:"#home .panels > section:first-child",also:"#home .panels > section:nth-child(2)",t:"Your devices",
     b:"Each device, with the time of its last copy. Press one to choose it: the sphere turns to it, and the panel beside it shows its copies. The round key at the head of each panel opens its room.",
@@ -4989,9 +4987,9 @@ var GTS=[
     b:function(){return "At home, Tunnel and Last copy say how the house is, and each opens its room. Then the clock"+(IN?", the key with your name":"")+", Display, About, and Help, which opens the Guide at the part of the room you are in.";},
     tip:"The round key at the left of the row folds it away, all but itself and Help."},
   {k:"top.knot",c:"top",room:null,sel:"#brand",t:"The knot",
-    b:function(){return "Nexus's own knot, and its name. Press the knot: it plays its flourish, and opens the door"+(L?", where each person of the household goes in.":".");}},
+    b:function(){return "Lares' own knot, and its name. Press the knot: it plays its flourish, and opens the door"+(L?", where each person of the household goes in.":".");}},
   {k:"side.bar",c:"side",room:null,sel:"#side",t:"The side bar",before:function(){if(st.navCollapsed){st.navCollapsed=false;try{applyCollapse();}catch(e){}}},
-    b:function(){var p=gtFew(),g=gtGroups(),n=g.length;return (p?"The rooms your level, "+LVN[p.lvl]+", reaches":"Every room of Nexus")+", in "+(GTNUM[n]||n)+(n===1?" group":" groups")+": "+gtAnd(g)+". Press a room to open it.";},
+    b:function(){var p=gtFew(),g=gtGroups(),n=g.length;return (p?"The rooms your level, "+LVN[p.lvl]+", reaches":"Every room of Lares")+", in "+(GTNUM[n]||n)+(n===1?" group":" groups")+": "+gtAnd(g)+". Press a room to open it.";},
     tip:function(){return innerWidth>1000?"Press a group's name to fold its rooms away. The small key at the head of the side folds the whole side away, and the key at the left edge brings it back.":"";}},
   {k:"keep.backups",c:"keep",room:"backups",sel:"#rv-restore",t:"Backups: bring it back",
     b:"Each device is copied every hour, and each copy is kept in three places. Restore brings back a file, a folder or the whole device as it was, and keeps what is there now beside it.",
@@ -5030,17 +5028,17 @@ var GTS=[
     b:"Every drive sealed, every connection sealed even inside the house, and each Sunday a self check that looks for a weak point.",
     demo:function(){gtTap('#room [data-a="selfcheck"]');}},
   {k:"you.in",c:"you",room:null,when:function(){return !!IN;},sel:function(){return MENU.classList.contains("on")?MENU:KEY;},t:"Who is in",before:gtUnfoldTop,
-    b:function(){var p=me();return "Your name, "+p.name+", in the top bar. Press it to lock Nexus, sign out, or let someone else in"+(p.pw!=="none"?", and to choose how soon Nexus locks itself after time away":"")+".";},
+    b:function(){var p=me();return "Your name, "+p.name+", in the top bar. Press it to lock Lares, sign out, or let someone else in"+(p.pw!=="none"?", and to choose how soon Lares locks itself after time away":"")+".";},
     demo:function(){if(!MENU.classList.contains("on"))KEY.click();},after:function(){MENU.classList.remove("on");}},
-  {k:"you.first",c:"you",room:null,when:function(){return !IN&&!L;},sel:"#brand",t:"Make Nexus yours",
-    b:"Press the knot, then You on the door: choose your name and a passkey, and keep the ten words you are given, for the day a passkey is forgotten. Nexus is then yours: you are its owner, and you add each person of the household."},
+  {k:"you.first",c:"you",room:null,when:function(){return !IN&&!L;},sel:"#brand",t:"Make Lares yours",
+    b:"Press the knot, then You on the door: choose your name and a passkey, and keep the ten words you are given, for the day a passkey is forgotten. Lares is then yours: you are its owner, and you add each person of the household."},
   {k:"yours.display",c:"yours",room:null,sel:function(){var m=$("menu");return m.classList.contains("on")?m:$("dispKey");},t:"Display",before:gtUnfoldTop,
-    b:function(){return "How Nexus looks: the palette, the light, "+(L&&!isOwner()?"":"the door, ")+"the logo, the stone, the gold, the name, the motion and the sound."+(L?" Each person's look is their own, kept in their own space.":" Every choice is kept on this device.");},
+    b:function(){return "How Lares looks: the palette, the light, "+(L&&!isOwner()?"":"the door, ")+"the logo, the stone, the gold, the motion and the sound."+(L?" Each person's look is their own, kept in their own space.":" Every choice is kept on this device.");},
     demo:function(){if(innerWidth>600&&!$("menu").classList.contains("on"))rvDisplay();},after:function(){$("menu").classList.remove("on");}},
   {k:"yours.settings",c:"yours",room:"settings",sel:"#rv-look",t:"Settings",
-    b:"The choices Nexus offers, in one place: the look, the door, motion and sound, and what is kept on this device. Each takes effect at once."},
+    b:"The choices Lares offers, in one place: the look, the door, motion and sound, and what is kept on this device. Each takes effect at once."},
   {k:"yours.guide",c:"yours",room:"guide",sel:function(){return innerWidth<=600?$("gdBook"):$("rv-tour");},t:"The Guide",
-    b:"Every part of Nexus in plain words, and this tour, chapter by chapter. Help, or F1, opens the Guide at the part of the room you are in, and each part's Show me starts the tour there."}];
+    b:"Every part of Lares in plain words, and this tour, chapter by chapter. Help, or F1, opens the Guide at the part of the room you are in, and each part's Show me starts the tour there."}];
 /* ---------- the chapters and stops this person may take: only the rooms their level reaches ---------- */
 function gtReach(r){if(!r||r==="home")return true;return !!D.querySelector('#nav button[data-room="'+r+'"]');}
 function gtV(x){return typeof x==="function"?x():x;}
@@ -5127,9 +5125,9 @@ function gtInter(ci){gtClear();gtMenuClose();gtLeave();T.mode="inter";T.ici=ci;v
 function gtFinale(){gtClear();gtMenuClose();gtLeave();T.mode="end";var c=$("gtCard");
   if(st.room!=="home")room("home");try{W.scrollTo({top:0,behavior:ndStill()?"auto":"smooth"});}catch(e){W.scrollTo(0,0);}
   gtRestore();var t=gtSt();t.done=true;t.last=null;keep();
-  var tries=(IN?[]:[["f-make","Make Nexus yours",RI.door]]).concat([["f-look","Choose your look",GICO.display],["f-guide","Read the Guide",rPath("guide")]]).filter(Boolean);
+  var tries=(IN?[]:[["f-make","Make Lares yours",RI.door]]).concat([["f-look","Choose your look",GICO.display],["f-guide","Read the Guide",rPath("guide")]]).filter(Boolean);
   c.innerHTML='<div class="gt-in" aria-live="polite">'+gtTop("The tour · all "+T.chs.length+" chapters")
-    +'<h2 class="gt-title" id="gtTitle">You know your way around</h2><p class="gt-body">That is Nexus, room by room, and everything the tour pressed is back as it was. '+(tries.length===3?"Three good first steps:":"Good first steps:")+'</p>'
+    +'<h2 class="gt-title" id="gtTitle">You know your way around</h2><p class="gt-body">That is Lares, room by room, and everything the tour pressed is back as it was. '+(tries.length===3?"Three good first steps:":"Good first steps:")+'</p>'
     +'<div class="gt-tries">'+tries.map(function(x){return '<button type="button" class="key small" data-gt="'+x[0]+'">'+ico(x[2])+esc(x[1])+'</button>';}).join("")+'</div>'+gtProg(T.chs.length)
     +'<div class="gt-row"><button type="button" class="key small" data-gt="back">Back</button><span class="gt-n"></span><button type="button" class="key small primary" data-gt="finish">Finish</button></div></div>';
   c.hidden=false;try{if(W.NXSound)NXSound.play("cards");}catch(e){}gtLater(function(){gtPlace(true);},0);gtFocus();}
@@ -5156,7 +5154,7 @@ function gtClick(e){var t=e.target.closest?e.target.closest("[data-gt]"):null;if
   else if(a==="f-make"){gtEnd(true,"quiet");gdMakeYours();}
   else if(a==="f-look"){gtEnd(true,"quiet");RA.display();}
   else if(a==="f-guide"){gtEnd(true,"quiet");room("guide");}}
-/* Make Nexus yours, from the tour's end: the door opens, with You chosen */
+/* Make Lares yours, from the tour's end: the door opens, with You chosen */
 function gdMakeYours(){try{doorOpen(true);}catch(e){}setTimeout(function(){try{if(!IN&&!L)ndGoIn(ND.front||0);}catch(e){}},420);}
 /* ---------- the start, and putting everything back ---------- */
 function gtStart(from){if(T.on||ndShown())return false;var chs=gtBuild();if(!chs.length)return false;var flat=gtFlat(chs),i=0;
@@ -5233,8 +5231,9 @@ function gdOpenKey(g){var k=g[5];if(!k)return "";
   if(!gtReach(k))return "";return '<button type="button" class="key small" data-go="'+k+'">'+ico(rPath(k))+'Open '+esc(roomName(k))+'</button>';}
 /* a room this person's level does not reach */
 function gdFar(g){var k=g[5],p=IN&&me();return !!(p&&k&&k!=="door"&&k!=="display"&&!gtReach(k));}
-var GDN=[["0.10","The ten words checked one by one, and Caps Lock","14 December 2026: when the ten words open nothing, each is checked, and a word that is not one of Nexus's words is named by its number, with the nearest word; a phrase of more or fewer than ten words is told by its count; and a note says when Caps Lock is on."],
-  ["0.9","The Guide as a page of its own, and the tour","6 December 2026: the Guide as a page of its own, the tour's chapters in an open golden book and a part for every room under divider tabs; and the guided tour, which walks through Nexus itself."],
+var GDN=[["0.11","Nexus is now Lares","14 December 2026: the app is called Lares, the household's own, everywhere: in its window, on its door, in this Guide, in its installers and on its pages on GitHub. The name is no longer a choice in Display or Settings, and Devices gives its Latin name, Lares, to the app. The people, the passkeys and the choices kept on each device stay as they were."],
+  ["0.10","The ten words checked one by one, and Caps Lock","14 December 2026: when the ten words open nothing, each is checked, and a word that is not one of Lares' words is named by its number, with the nearest word; a phrase of more or fewer than ten words is told by its count; and a note says when Caps Lock is on."],
+  ["0.9","The Guide as a page of its own, and the tour","6 December 2026: the Guide as a page of its own, the tour's chapters in an open golden book and a part for every room under divider tabs; and the guided tour, which walks through Lares itself."],
   ["0.8","Its own sign-in, with its people and their levels","5 December 2026: its own sign-in, with its people and their levels of access."],
   ["0.7","The sphere and vault doors stand whole in the window","5 December 2026: the sphere and vault doors stand whole in the window, and the notices name the work of others each app carries."],
   ["0.6","Alerts' switches turn by their names","5 December 2026: the names of the switches under Alerts turn them, and the device a restore comes from is a key."],
@@ -5242,22 +5241,22 @@ var GDN=[["0.10","The ten words checked one by one, and Caps Lock","14 December 
   ["0.4","The door's design, chosen under Display","5 December 2026: the door's design chosen under Display alone, and no card when the knot is pressed."],
   ["0.3","The door at the start, in three designs","5 December 2026: the door at the start, in her three designs: the constellation, the sphere and the vault."],
   ["0.2","The top bar, the side bar that folds away, and About","4 December 2026: the family's top bar, a side bar that folds away, About, and the whole sphere answers the hand."],
-  ["0.1","The first Nexus","4 December 2026: the first build of Nexus."]];
+  ["0.1","The first Lares","4 December 2026: the first build of Lares."]];
 RV.guide=function(){var chs=gtBuild(),t=st.tour||{},ns=chs.filter(gtSeen).length,
     carry=!!(t.last&&!t.done&&gtFind(chs,t.last)>=0);
   var ks=carry?[["Carry on the tour",GTI,'data-a="gdCarry"'],["Start from the beginning",RI.restore,'data-a="gdTour"']]:[[t.done?"Take the tour again":"Take the tour",GTI,'data-a="gdTour"']];
-  var counts=[[String(chs.length),"chapters in the tour","The tour walks through Nexus in "+chs.length+" chapters"+(IN&&me()&&me().lvl!=="all"?", the rooms your level reaches.":".")],
-    [String(GD.length),"parts in the Guide","A part for every room, and for every part of Nexus."],[String(ns),ns===1?"chapter seen":"chapters seen",ns?"The chapters you have taken, kept with your look.":"No chapter taken yet."]];
+  var counts=[[String(chs.length),"chapters in the tour","The tour walks through Lares in "+chs.length+" chapters"+(IN&&me()&&me().lvl!=="all"?", the rooms your level reaches.":".")],
+    [String(GD.length),"parts in the Guide","A part for every room, and for every part of Lares."],[String(ns),ns===1?"chapter seen":"chapters seen",ns?"The chapters you have taken, kept with your look.":"No chapter taken yet."]];
   var head='<section class="slab rhead gd-head pop" aria-labelledby="rvH"><div class="gd-words"><div class="rh-top"><div class="eyebrow">How each part works</div></div>'
-    +'<h1 id="rvH" tabindex="-1">Guide</h1><p class="lede">How each part of Nexus works, in plain words, and a tour that walks through Nexus itself, chapter by chapter. Press a chapter in the book to take it, or the gold plaque on its right page '+(t.done?'to take the tour again':carry?'to carry on':'to begin')+'.</p>'
+    +'<h1 id="rvH" tabindex="-1">Guide</h1><p class="lede">How each part of Lares works, in plain words, and a tour that walks through Lares itself, chapter by chapter. Press a chapter in the book to take it, or the gold plaque on its right page '+(t.done?'to take the tour again':carry?'to carry on':'to begin')+'.</p>'
     +'<div class="counts">'+counts.map(function(c){return '<button type="button" class="count" data-say="'+esc(c[2])+'"><b class="n">'+esc(c[0])+'</b>'+esc(c[1])+'</button>';}).join("")+'</div>'
     +'<div class="keys">'+ks.map(function(k,i){return '<button type="button" class="key'+(i===0?" primary":"")+'" '+k[2]+'>'+ico(k[1])+esc(k[0])+'</button>';}).join("")+'</div>'
-    +'<p class="stage"><i class="jewel lapis"></i><span>Real: the Guide and the tour, which walk through Nexus as it is. What the rooms show is still the example home.</span></p></div>'+gdBook(chs)+'</section>';
+    +'<p class="stage"><i class="jewel lapis"></i><span>Real: the Guide and the tour, which walk through Lares as it is. What the rooms show is still the example home.</span></p></div>'+gdBook(chs)+'</section>';
   /* the tour, chapter by chapter: a contents, as the book's; each chapter's name to press, its numeral, its stops, and a jewel once seen */
   var tour='<ol class="gx-chs">'+chs.map(function(ch,i){var on=gtSeen(ch),st2=ch.s.length+(ch.s.length===1?" stop":" stops");
     return '<li><button type="button" class="gx-ch'+(on?' seen':'')+'" data-a="gdStar" data-i="'+i+'" aria-label="'+esc("Chapter "+(i+1)+", "+gtN(ch.c)+": "+gtT(ch.c)+", "+st2+(on?". Seen.":"."))+'">'
       +'<span class="gx-n">'+gbRom(i)+'</span><span class="gx-tx"><b>'+esc(gtN(ch.c))+'</b><small>'+esc(gtT(ch.c)+" · "+st2)+'</small></span><i class="jewel '+(on?"lapis":"pearl")+'"></i></button></li>';}).join("")+'</ol>';
-  var news=GDN.map(function(x){return rvLine("lapis",x[1],x[0],rvSay("Nexus "+x[0]+", "+x[2]));}).join("");
+  var news=GDN.map(function(x){return rvLine("lapis",x[1],x[0],rvSay("Lares "+x[0]+", "+x[2]));}).join("");
   return head+'<div class="panels two">'+rvPanel("tour","The tour","Chapter by chapter",tour)+rvPanel("new","What is new","Version by version",news)+'</div>'
     +'<section class="slab panel pop guide gx gx-tabs" id="rv-guide" aria-label="The Guide, part by part">'+gxBody(chs)+'</section>';};
 RA.gdTour=function(){gtStart(0);};
@@ -5336,16 +5335,16 @@ D.addEventListener("keydown",function(e){var t=e.target;if(!t||!t.closest||!t.cl
   if(n<0)return;e.preventDefault();RA.gxg(ts[n]);try{ts[n].focus();}catch(x){}});
 
 /* ---------- at the start ---------- */
-/* with a household, Nexus always opens on its door (the early script no longer shuts it then); before one, it opens as it did */
+/* with a household, Lares always opens on its door (the early script no longer shuts it then); before one, it opens as it did */
 if(L){H.classList.add("sg-signed");st.doorSkip=false;}
 doorPeople();redrawPeople();
 if(L&&$("introDoor").hidden)doorOpen(false);
 (function(){var f=ssGet(P+"-front"),why=ssGet(P+"-why"),goOnTo=-1;ssDel(P+"-why");ssDel(P+"-front");
   if(f){var i=indexOf(f);if(i>=0){ND.real=i;ndSetFront(i);var q=person(f);if(q&&q.pw!=="none"&&(why==="lock"||why==="idle"||why==="switch")){if(chosen(q))card("pass",q);else if(why==="switch")card("own",q,{});}
     else if(q&&q.pw==="none"&&why==="switch")goOnTo=i;}}
-  var w={lock:"Nexus is locked.",idle:"Nexus locked itself after time away.",out:"Signed out: no one is in.",other:"Signed out: choose who goes in.",switch:"Signed out."}[why];
+  var w={lock:"Lares is locked.",idle:"Lares locked itself after time away.",out:"Signed out: no one is in.",other:"Signed out: choose who goes in.",switch:"Signed out."}[why];
   if(w)setTimeout(function(){say(w);},400);if(goOnTo>=0)setTimeout(function(){ndGoIn(goOnTo);},450);})();
-if(L)verifyList(L).then(function(ok){if(ok)return;BAD=true;doorPeople();redrawPeople();say("The household's list was changed outside Nexus: only the owner can go in, to check it and sign it again.");});
+if(L)verifyList(L).then(function(ok){if(ok)return;BAD=true;doorPeople();redrawPeople();say("The household's list was changed outside Lares: only the owner can go in, to check it and sign it again.");});
 SG.ready=true;
 })();
 
