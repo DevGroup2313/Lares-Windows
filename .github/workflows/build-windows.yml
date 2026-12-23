@@ -30,6 +30,9 @@ concurrency:
 
 permissions:
   contents: write
+  # GitHub's own signed record of which build made each file (from 0.12)
+  id-token: write
+  attestations: write
 
 defaults:
   run:
@@ -57,6 +60,9 @@ jobs:
           # Windows' own file version allows no part above 65535
           echo "LARES_VERNUM=$V.0.${{ github.run_number }}" >> "$GITHUB_ENV"
           echo "LARES_RUNS_ON=Windows 10 and 11 (64-bit)" >> "$GITHUB_ENV"
+
+      - name: The page's own rules name every script it holds
+        run: python tools/seal_page.py --check
 
       - name: Install the build tools
         run: python -m pip install --disable-pip-version-check pyinstaller==6.22.3 pywebview==6.2.1 pythonnet==3.2.0
@@ -164,6 +170,13 @@ jobs:
           cp "dist/$APP_FILE.exe" LICENCE.txt THIRD_PARTY_NOTICES.txt "$RUNNER_TEMP/portable/$APP_FILE/"
           cd "$RUNNER_TEMP/portable" && 7z a -tzip -mx=5 "$RUNNER_TEMP/${APP_FILE}-Windows-portable.zip" "$APP_FILE" > /dev/null
           ls -la "$RUNNER_TEMP"/*.zip "$RUNNER_TEMP/setup"
+
+      - name: GitHub's record of the build that made these files
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            ${{ runner.temp }}/setup/${{ env.APP_FILE }}-Setup.exe
+            ${{ runner.temp }}/${{ env.APP_FILE }}-Windows-portable.zip
 
       - name: Publish to Releases
         env:

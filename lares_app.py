@@ -15,10 +15,13 @@
 #   Lares --selftest out.json   checks the page and its server, writes what it
 #                               found to out.json, and closes (the cloud build
 #                               runs this on each build before publishing it)
+import base64
 import functools
+import hashlib
 import http.server
 import json
 import os
+import re
 import socketserver
 import sys
 import threading
@@ -29,10 +32,23 @@ import urllib.request
 APP_NAME = "Lares"
 PAGE = "lares.html"
 PORT0 = 17986          # Lares' own port (Phaistos uses 17973), and the nine after it if it is taken
-VERSION = "0.11"
+VERSION = "0.12"
 # 0.11: the folder of the settings keeps the name the app had until 0.10, so that what Nexus kept there is what Lares finds
 DATA_NAME = "Nexus"
 PAPER = "#EEF2FB"      # the window's colour while the page opens: the page's own day paper
+
+
+GUARD = {"Content-Security-Policy": "frame-ancestors 'none'", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
+         "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Resource-Policy": "same-origin"}
+
+
+def rules_right(text):
+    """Whether the page names what it may run and load, and each of its scripts is one it names (0.12)."""
+    m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">', text)
+    marks = ["'sha256-" + base64.b64encode(hashlib.sha256(b.encode("utf-8")).digest()).decode("ascii") + "'"
+             for b in re.findall(r"<script>(.*?)</script>", text, re.S)]
+    return bool(m and marks and all(k in m.group(1) for k in marks) and "default-src 'none'" in m.group(1)
+                and "connect-src 'none'" in m.group(1) and "unsafe-eval" not in m.group(1))
 
 
 def here():
@@ -86,6 +102,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         http.server.SimpleHTTPRequestHandler.send_header(self, "Pragma", "no-cache")
         http.server.SimpleHTTPRequestHandler.send_header(self, "Expires", "0")
         http.server.SimpleHTTPRequestHandler.send_header(self, "X-Content-Type-Options", "nosniff")
+        # 0.12: no other page may hold this one inside it, or read it (the page's own rules are in its first lines)
+        for name, value in GUARD.items():
+            http.server.SimpleHTTPRequestHandler.send_header(self, name, value)
         return http.server.SimpleHTTPRequestHandler.end_headers(self)
 
     def _plain(self, code, text, extra=None):
@@ -189,6 +208,9 @@ def selftest(out):
         res["words_ok"] = "function checkWords(" in text and ".sg-caps{" in text
         # 0.11: one name, Lares, and no name to choose in Display or Settings
         res["one_name"] = 'id="mName"' not in text and 'rvStSeg("name"' not in text and "<title>Lares</title>" in text
+        # 0.12: the page's own rules, with every script it holds named in them; Argon2id inside; a key for each level
+        res["rules_ok"] = rules_right(text)
+        res["keys_ok"] = "function LaresArgon2()" in text and "nexus-level " in text and "PBKDF2" in text
         res["foreign_host_refused"] = fetch(base + "/" + PAGE, host="example.org")[0] == 421
         res["other_files_refused"] = fetch(base + "/lares_app.py")[0] == 404
         try:
@@ -202,7 +224,7 @@ def selftest(out):
                 res["window_kind"] = "winforms (WebView2)"
         except Exception as e:
             res["webview_error"] = "%s: %s" % (type(e).__name__, e)
-        res["ok"] = (code == 200 and res["title_ok"] and res["sound_ok"] and res["drawing_ok"] and res["signin_ok"] and res["guide_ok"] and res["words_ok"] and res["one_name"]
+        res["ok"] = (code == 200 and res["title_ok"] and res["sound_ok"] and res["drawing_ok"] and res["signin_ok"] and res["guide_ok"] and res["words_ok"] and res["one_name"] and res["rules_ok"] and res["keys_ok"]
                      and res["foreign_host_refused"] and res["other_files_refused"] and "webview_error" not in res)
         httpd.shutdown()
     except Exception as e:
@@ -229,10 +251,13 @@ def main():
     url = "http://127.0.0.1:%d/%s" % (port, PAGE)
     webview.create_window(APP_NAME, url, width=1280, height=860, min_size=(900, 620),
                           background_color=PAPER, text_select=True)
+    # 0.12: the web view's own inspection tools stay shut, and it saves no file (pywebview's defaults, said here so that they stay)
+    webview.settings["ALLOW_DOWNLOADS"] = False
+    webview.settings["OPEN_DEVTOOLS_IN_DEBUG"] = False
     store = store_dir()
     # private_mode=False keeps the page's settings after the window closes; storage_path keeps them in the app's own folder.
     # Each richer start falls back to a plainer one when this pywebview does not take its options.
-    for kwargs in (dict(private_mode=False, storage_path=store), dict(private_mode=False), dict()):
+    for kwargs in (dict(debug=False, private_mode=False, storage_path=store), dict(private_mode=False), dict()):
         try:
             webview.start(**kwargs)
             break
