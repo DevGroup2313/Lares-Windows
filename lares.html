@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cwJdJDWqOff62u2tZASEhoHPOgsTyJ6UNQp+8ITsGK0=' 'sha256-oJrolxRpfrlh6ntqIwRty8Ytyd1cmTmyHcX1voGI+oQ=' 'sha256-dMv4OxjcPEdOGsliI3G5y+DK1o2xXshpYA4ih1ryka8=' 'sha256-YzUjOUw7Uo1r0MbhqN4/4noOtLxPySVDSRy86Xbgfcg=' 'sha256-rcLHthe04oDOHZPh0SOVhiEu41aYOhDgZmxCZXzsZ+k='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lares</title><meta name="version" content="0.12"><meta name="lares-build" content="0.12"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
+<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cwJdJDWqOff62u2tZASEhoHPOgsTyJ6UNQp+8ITsGK0=' 'sha256-oJrolxRpfrlh6ntqIwRty8Ytyd1cmTmyHcX1voGI+oQ=' 'sha256-dMv4OxjcPEdOGsliI3G5y+DK1o2xXshpYA4ih1ryka8=' 'sha256-YzUjOUw7Uo1r0MbhqN4/4noOtLxPySVDSRy86Xbgfcg=' 'sha256-ekQotgaDXqkS1R/ku6PLCUDT1uZXbbtcu56gjaaabpU='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lares</title><meta name="version" content="0.13"><meta name="lares-build" content="0.12"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
 Doc Garamond, in regular, semibold and italic, made from Cormorant, version 4.001; and Doc Capitals, made from Cinzel,
 version 2.000. In the styles below they are called "Nx Serif" and "Nx Caps". Both are under the SIL Open Font License,
 version 1.1, which follows in full for each, with each one's copyright notice, so that the letters never travel without
@@ -537,8 +537,8 @@ html[data-motion="minimal"] .ab-card{animation:none}
 .foot .fw{font:600 11px/1 var(--caps);letter-spacing:.3em;color:var(--ink3)}
 .foot i{font:italic 500 14.5px/1.3 var(--serif);color:var(--ink2)}
 .foot small{font-size:11.5px;color:var(--ink3)}
-.toast{position:fixed;z-index:70;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;transition:all .3s cubic-bezier(.2,.8,.2,1);padding:11px 18px;border-radius:999px;
-  background:linear-gradient(var(--keyA),var(--keyB));box-shadow:var(--keyhi);font-size:13.5px;color:var(--ink1);pointer-events:none}
+.toast{position:fixed;z-index:70;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;transition:all .3s cubic-bezier(.2,.8,.2,1);padding:11px 18px;border-radius:22px;width:max-content;max-width:min(520px,calc(100vw - 32px));box-sizing:border-box;
+  background:linear-gradient(var(--keyA),var(--keyB));box-shadow:var(--keyhi);font-size:13.5px;line-height:1.45;color:var(--ink1);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:1180px){.obj{width:470px;height:450px}.hero .words{max-width:470px}.panels{grid-template-columns:1fr 1fr}.health{grid-template-columns:1fr 1fr}}
 @media (max-width:1000px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
@@ -953,6 +953,31 @@ html[data-mode="night"] .sg-caps{color:var(--gold);background:color-mix(in srgb,
 .sg-card .seg{flex-wrap:wrap;max-width:100%;border-radius:18px}
 .sg-card .seg button{white-space:nowrap}
 .sg-card .seg button[disabled],#rv-household .seg button[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+/* the recovery sheet (from 0.13): a paper on the card, warm by Day and deep by Night; its rows as they are printed */
+.sg-paper{margin:12px 0 0;padding:12px 14px 13px;border-radius:14px;color:#1c2a55;background:linear-gradient(#fffdf6,#f6edd8);box-shadow:inset 0 0 0 1px rgba(168,128,44,.42),0 2px 0 rgba(255,255,255,.7) inset,0 8px 18px rgba(38,52,92,.14)}
+.sg-ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 0 7px;border-bottom:1px solid rgba(168,128,44,.45);font:600 11.5px/1.2 var(--sans)}
+.sg-ph b{font:600 17px/1 var(--serif)}
+html[data-mode="night"] .sg-paper{color:#f3e3bd;background:linear-gradient(#2a1224,#170c1e);box-shadow:inset 0 0 0 1px rgba(214,176,98,.42),inset 0 1px 0 rgba(255,226,170,.16),0 10px 22px rgba(0,0,0,.42)}
+html[data-mode="night"] .sg-ph{border-bottom-color:rgba(214,176,98,.42)}
+.sg-code{margin:9px 0 0;padding:0;list-style:none;counter-reset:c;display:grid;gap:5px;font:600 17px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.05em}
+.sg-code li{display:grid;grid-template-columns:22px repeat(4,minmax(0,1fr));align-items:baseline}
+.sg-code li::before{counter-increment:c;content:counter(c);font:600 11px/1 var(--sans);letter-spacing:0;color:#8a6414}
+html[data-mode="night"] .sg-code li::before{color:#d9b46a}
+.sg-paper:not(.open) .sg-code{-webkit-user-select:none;user-select:none}
+.sg-in.sg-tall{height:auto;padding:9px 12px}
+.sg-tall textarea{flex:1 1 auto;min-width:0;height:84px;border:0;outline:0;resize:none;padding:0;background:transparent;color:var(--ink1);font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.04em;text-transform:uppercase;scrollbar-width:none}
+.sg-tall textarea::-webkit-scrollbar{display:none}
+.sg-tall textarea::placeholder{color:var(--ink3);opacity:.8;font:500 15px/1.4 var(--sans);letter-spacing:.02em;text-transform:none}
+@media (max-width:380px){.sg-code{font-size:15px;letter-spacing:.02em}.sg-code li{grid-template-columns:16px repeat(4,minmax(0,1fr))}}
+/* and on paper: white, with the inks of Day (sapphire and gold) or of Night (dark red and gold), each dark enough to print */
+#sgPaper{display:none}
+@media print{html.sg-print,html.sg-print body{height:auto!important;overflow:visible!important;background:#fff!important}html.sg-print body>*:not(#sgPaper){display:none!important}
+  html.sg-print #sgPaper{display:block;--pk:#17306f;margin:0;padding:6mm 4mm;color:#1a1a22;background:#fff;font:400 11.5pt/1.5 Georgia,"Times New Roman",serif}
+  html.sg-print[data-mode="night"] #sgPaper{--pk:#6d1226}
+  #sgPaper h1{margin:0;font-size:26pt;line-height:1.1;font-weight:500;color:var(--pk)}#sgPaper .pt{margin:2pt 0 0;font-size:14pt;color:var(--pk)}#sgPaper p{margin:3pt 0 0}
+  #sgPaper h2{margin:18pt 0 0;padding:0 0 3pt;border-bottom:1pt solid #9a7220;font-size:14pt;font-weight:600;color:var(--pk)}
+  #sgPaper .sg-code{width:120mm;margin:9pt 0 0;gap:5pt;font-size:16pt;letter-spacing:.06em;color:#000}#sgPaper .sg-code li{grid-template-columns:9mm repeat(4,1fr);break-inside:avoid}#sgPaper .sg-code li::before{font-size:9pt;color:#6b4d10}
+  #sgPaper ul{margin:6pt 0 0;padding:0 0 0 14pt}#sgPaper li{margin:0 0 3pt}#sgPaper .sg-code li{margin:0}}
 .sg-reach{margin:8px 0 0;padding:0;list-style:none;font:500 12.5px/1.45 var(--sans);color:var(--ink2)}
 .sg-reach li{display:flex;align-items:center;gap:7px}
 .sg-reach .jewel{width:8px;height:8px}
@@ -1324,7 +1349,7 @@ html[data-motion="minimal"] .gx-tab{transition:none}
       </div>
     </div>
     <div id="room" hidden></div>
-    <footer class="foot" id="foot"><span class="fw"><span id="footName">LARES</span> · <span id="footVer">0.12</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
+    <footer class="foot" id="foot"><span class="fw"><span id="footName">LARES</span> · <span id="footVer">0.13</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
   </main>
 </div>
 <div class="slab menu" id="menu" role="dialog" aria-label="Display">
@@ -1413,7 +1438,7 @@ html[data-motion="minimal"] .gx-tab{transition:none}
       <p class="nd-tour">New here? <button type="button" class="key small" data-nd-tour>Take the tour</button><button type="button" class="key small" data-nd-guide>Read the Guide</button></p>
       <label class="nd-straight"><span class="eswitch"><input type="checkbox" data-nd-straight><span class="etrack"></span></span><span>Open straight to the app from now on</span></label>
     </div>
-    <footer class="foot nd-foot" id="ndFoot"><span class="fw"><span id="ndWord">LARES</span> · <span id="ndVer">0.12</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
+    <footer class="foot nd-foot" id="ndFoot"><span class="fw"><span id="ndWord">LARES</span> · <span id="ndVer">0.13</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
   </section>
 </div>
 <script>/* before the page is first drawn: the door stays shut for anyone who chose to open straight to the app, and shows the door chosen */
@@ -3678,7 +3703,7 @@ var LATER={backups:["Backups","Arca, the chest","Each device's backups, hour by 
   models:["Models","Mentes, the minds","Your models on the Mac mini, lent to every device at home, and on each device when away.","Stage 3"],
   alerts:["Alerts","Vigiliae, the night watches","A notice on your phone, a sign inside Ingenium and an email, as you choose.","Stage 1"],
   record:["Record","Acta, the records","Who reached which service, and when, kept for a year.","Stage 2"],
-  security:["Security","Praesidium, the guard","Passkey and passphrase, every drive sealed, traffic sealed even at home, and a short report each week.","Stage 1"],
+  security:["Security","Praesidium, the guard","Passkey, passphrase and recovery sheet, every drive sealed, traffic sealed even at home, and a short report each week.","Stage 1"],
   guide:["Guide","","How each part works, in plain words.","With each stage"],
   settings:["Settings","","Every option, built in, for you to choose.","With each stage"]};
 var SERVICES=[["Backups of every device","Running","lapis"],["Files the same everywhere","Stage 2","pearl"],["Models lent to every device","Stage 3","pearl"],["Clavis Cloud and search","Stage 3","pearl"]];
@@ -3715,7 +3740,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function ico(d){return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';}
 function roman(n){var r="",m=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];m.forEach(function(x){while(n>=x[0]){r+=x[1];n-=x[0];}});return r;}
 var MONG=["IANUARII","FEBRUARII","MARTII","APRILIS","MAII","IUNII","IULII","AUGUSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];
-var toastT=0;function say(t){var e=$("toast");e.textContent=t;try{if(window.NXSound)NXSound.notice(t);}catch(x){}e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove("on");},2600);}
+var toastT=0;function say(t){var e=$("toast");e.textContent=t;try{if(window.NXSound)NXSound.notice(t);}catch(x){}e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove("on");},Math.min(9000,Math.max(2600,String(t).length*55)));}
 /* ---- the look: every colour the page uses comes from the palette, by day or by night ---- */
 /* her words (3 December 2026): "update every gold inside the app accordingly ... please make sure that there are not any leaks": every gold
    the page paints flat (the gold ink, the gold edges, the meter's gold) is made deeper as the drawn gold is: darker in its middle tones and
@@ -4035,8 +4060,8 @@ var GUIDE=[["home","Home","The whole house at a glance.",["Home shows the sphere
   ["rooms","The rooms","What each room holds.",["Backups: each device's copies, the three copies of each, and how to bring a file back. Files and sync: the folders kept the same, their older versions, and what was deleted. Storage: what is kept, by kind and by device, and how fast it grows. Photos: the library of every device.","Devices: each device, its access, and how to add one. People: the household and its levels of access. Away: the tunnel home, and who may join from away. Services: what the Mac mini keeps for your apps. Models: the models kept at home.","Alerts: how you are told, and of what. Record: who reached what, and when. Security: your passkey, the sealed drives, and the weekly report. Settings: the choices Lares offers today."]],
   ["keys","Keys on the keyboard","For those who use the keyboard.",["F1 opens this Guide. Escape closes About and Display. Tab moves from key to key, and Enter or Space presses the key in hand. On the sphere, the left and right arrows turn it."]],
   ["example","What is an example","And what is real.",["This build shows an example home: its devices, sizes and times are invented. Lares' services (the copies, the files, the tunnel, the models) are being built, stage by stage. Nothing pressed in a room reaches your devices; the mark Example home says so in each room.","What is real: the look, the door, the sign-in with its people and their levels, the sounds, and every choice under Display and Settings."]],
-  ["data","Your data","What Lares keeps, and where.",["Lares runs on this device alone. It keeps your choices here (the look, the door, the sound) and sends nothing anywhere. Settings, This device, forgets them.","A passkey has twelve characters or more, and Lares refuses one that is easily guessed; it can suggest five words instead. Your ten words open your space once, if the passkey is forgotten: Lares then gives you ten new ones. Lose both, and nothing can open your space.",
-    "Once Lares is made yours, each person's own look and choices are sealed in a space of their own, with a key of their own that only their passkey (or their ten words) opens. The household's list, signed with the owner's key, stays on this device until the owner removes each person."]]];
+  ["data","Your data","What Lares keeps, and where.",["Lares runs on this device alone. It keeps your choices here (the look, the door, the sound) and sends nothing anywhere. Settings, This device, forgets them.","A passkey has twelve characters or more, and Lares refuses one that is easily guessed; it can suggest five words instead. Your ten words open your space once, if the passkey is forgotten: Lares then gives you ten new ones. With a recovery sheet, they open it only together with a key on a second paper. Lose your passkey and either paper, and nothing can open your space.",
+    "Once Lares is made yours, each person's own look and choices are sealed in a space of their own, with a key of their own that only their passkey (or their ten words, with their recovery sheet once they have made one) opens. The household's list, signed with the owner's key, stays on this device until the owner removes each person."]]];
 /* each part's sign: the room's own where there is one, else a plain drawing of the part */
 var GICO={home:rPath("home"),sphere:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3.2 3 3.2 15 0 18",door:RI.door,top:"M3 5h18v5H3zM6 7.5h.01M3 14h18M3 18h12",
   side:"M4 4h6v16H4zM13 6h7M13 10h7M13 14h7",display:"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.5v17",sound:RI.tone,
@@ -4469,7 +4494,9 @@ window.__nx={st:st,sphere:function(){return sphere;},pick:pick,room:room,apply:a
    only grows, and each person's record remembers whose list it was, and which; someone new goes in the first time with five words from the
    owner; a passkey has twelve characters or more and must not be easily guessed; the ten words are spent once they are used; and Argon2id
    makes each guess slow for one who has copied the files. What this cannot do, said plainly: one who can write every file Lares keeps can
-   still empty it, or put the whole of an earlier day back; they gain no key by it that they did not have that day. ---- */
+   still empty it, or put the whole of an earlier day back; they gain no key by it that they did not have that day.
+   From 0.13 (her words, the same day: "Build with recovery"): a recovery sheet, a second
+   paper with a key of its own, without which the ten words open nothing; and a new data key whenever a way in changes. ---- */
 (function(){
 var SG=W.__sg={},P="nexus-signin",LIST=P+"-people",TE=new TextEncoder(),TD=new TextDecoder();
 var WORDS="actor adobe agate agent alarm album alley anchor angle ankle anvil apple apron arbor arena argon armor arrow ash aspen atlas auburn autumn award axle badge bagel baker bamboo banjo barley barn basil basket baton beak bean beard beaver bell belt bench berry bishop bison blade blanket blaze bloom blossom boat bolt bonnet book booth border bottle bowl box brass bread breeze brick bridge bugle bulb bundle burrow cabin cable cactus cake candle canoe canvas canyon cape carbon card carpet carrot castle cedar cellar chalk chapel cherry chime cider cinder circle citrus clay cloak clock cloud clover coach coast cobalt coin collar comet compass copper coral cord cork cotton cradle crane crate crayon creek crest crown crumb crystal cup curtain cushion cymbal dancer dawn deer delta denim desert dial dinner dolphin dome donkey door dough dragon drawer drum duck dune dust eagle earth easel eclipse eel elbow elder elm ember emerald ermine essay evening ewe fable falcon farm fence fennel fern ferry fiddle field finch flag flame flask fleece flint flock flour flute fog forest fork fossil fox frame freckle fudge gable galaxy garden garlic gate gazelle gem giant ginger glacier glass globe glove goblet goose gourd grain granite grape grass grove guitar gull hammer harbor harp harvest hatch hazel heather hedge helmet heron hill hinge honey hook horizon horn horse hotel hour hummer ice igloo ink inlet iris iron ivory ivy jacket jade jar jasmine jelly jigsaw juniper kayak kernel kettle key kite kitten knot koala label lace ladder ladle lagoon lamp lantern lark latch laurel lava lawn ledger lemon lens lentil letter lever lilac linen lion lizard lobster locket lodge loft lotus lute lynx magnet mango mantle maple marble marsh mask meadow medal melon mesa meteor mint mirror mitten moat monkey moose morning moss moth motor mug mule mural music napkin nectar needle nest net newt nickel night north notch nutmeg oak oar oasis oat octave olive onion opal orange orbit organ oven owl oyster paddle page paint palace panda pansy paper parcel parrot patch pebble pedal pelican pencil penguin pepper petal pewter piano picnic pier pigeon pillow pilot pine pistol plaster plate plum pocket poem pond pony poppy porch potato pouch prairie prism pudding pumpkin puppet puzzle quail quartz quiver rabbit radio raft rain raisin raven reed ribbon rice ring river road robin rocket roof rope rowan ruby rudder rug saddle sage sail salt satin saucer scarf school scroll seal shadow shawl sheep shield ship shore shovel silk skate sketch skirt sled sleeve slipper snail soap sofa spade sparrow spice spider spindle spoon spring spruce stable stair stamp star steel stem stone stool stove straw string summer sun swan sweater sword syrup table tailor tassel teapot temple tent thimble thistle thread thunder ticket tiger timber tin toast tomato torch tower train tray tree tribe trout tulip tunnel turnip turtle twig uncle unicorn valley vase velvet vessel vine volcano voyage wafer wallet walnut walrus wand warren water wave weaver wedge whale wheat wheel whistle willow winter wire wolf wood wool wren yacht yarn yew yogurt zebra zenith zephyr zinc zipper".split(" "),MIN_PW=12,N_WORDS=10,N_FIRST=5,MARK=P+"-mark",CHECK="nexus-lock-check v1",MAXP=5,MAXN=24;
@@ -4484,7 +4511,7 @@ var KI={key:"M14.5 9.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM13.2 12.7L20 19.5M17
   shut:"M3 3l18 18M10.6 5.6c.5-.1.9-.1 1.4-.1 6.4 0 10 6.5 10 6.5a17 17 0 0 1-3.1 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
   lock:"M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z",out:"M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",swap:"M7 7h11l-3-3M17 17H6l3 3",
   people:"M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M16 11a2.5 2.5 0 1 0 0-5M18 14.5c2 .6 3.4 2.4 3.8 5.5",
-  open:"M5 12.5l4 4 10-10",plus:"M12 5v14M5 12h14"};
+  open:"M5 12.5l4 4 10-10",plus:"M12 5v14M5 12h14",sheet:"M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14h7M9 17h4"};
 function svg(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';}
 function qa(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s));}
 /* ---------- the stores (each read and write checked: a refused write is said, and nothing is left half done) ---------- */
@@ -4503,8 +4530,8 @@ function rnd(n){var u=new Uint8Array(n);W.crypto.getRandomValues(u);return u;}
 function b64e(u){var s="";for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
 function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
 function no(m){return Promise.reject(new Error(m));}
-function kdf(secret,salt,iter){var s=sub();return s.importKey("raw",TE.encode(String(secret).normalize("NFC")),"PBKDF2",false,["deriveKey"])
-  .then(function(k){return s.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:salt,iterations:iter},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);});}
+function kdf(secret,salt,iter){var s=sub();return s.importKey("raw",TE.encode(String(secret).normalize("NFC")),"PBKDF2",false,["deriveBits"])
+  .then(function(k){return s.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:salt,iterations:iter},k,256);}).then(function(b){return new Uint8Array(b);});}
 function importDek(raw){return sub().importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"]);}
 function enc(key,iv,aad,bytes){return sub().encrypt({name:"AES-GCM",iv:iv,additionalData:TE.encode(aad),tagLength:128},key,bytes).then(function(b){return new Uint8Array(b);});}
 function dec(key,iv,aad,bytes){return sub().decrypt({name:"AES-GCM",iv:iv,additionalData:TE.encode(aad),tagLength:128},key,bytes).then(function(b){return new Uint8Array(b);});}
@@ -4524,10 +4551,11 @@ function argon(bytes,salt,k){return new Promise(function(yes,nay){var w=null,u="
 /* how a passkey or a set of words is stretched into a key: Argon2id from 0.12 (each guess must work through many megabytes of memory, so
    guessing is slow and dear even for one who has copied the files); PBKDF2 for what an earlier Lares sealed, and where Argon2id cannot run */
 var ARGON="Argon2id",A_MIN={m:19456,t:2};
-function stretch(secret,k){if(!k||!k.salt)return no("kdf");
+function stretchRaw(secret,k){if(!k||!k.salt)return no("kdf");
   if(k.name===ARGON){if(!(k.m>=8&&k.m<=1048576&&k.t>=1&&k.t<=64&&k.p>=1&&k.p<=4))return no("kdf");
-    return argon(TE.encode(String(secret).normalize("NFC")),b64d(k.salt),k).then(importDek);}
+    return argon(TE.encode(String(secret).normalize("NFC")),b64d(k.salt),k);}
   if(!(k.iter>=1&&k.iter<=10000000))return no("kdf");return kdf(secret,b64d(k.salt),k.iter);}
+function stretch(secret,k){return stretchRaw(secret,k).then(importDek);}
 function strong(k){return !!k&&k.name===ARGON&&k.m>=A_MIN.m&&k.t>=A_MIN.t;}
 /* the work, set once on each device: never under 19 MB worked through twice (the least OWASP names for Argon2id); 64 MB three times or more
    where the device does that in about a second */
@@ -4598,22 +4626,48 @@ function wordsKdf(r){return r.rec?r.rec.kdf||{name:"PBKDF2",hash:"SHA-256",iter:
 function sealRec(base,id,pass,phrase,raw0){var raw=raw0||rnd(32),r=base?JSON.parse(JSON.stringify(base)):{id:id,made:Date.now(),idle:15},ph=phrase===null?null:normPhrase(phrase);r.v=2;r.changed=Date.now();
   return Promise.all([calibrate(),importDek(raw)]).then(function(a){var key=a[1],kp=withSalt(a[0]),kw=withSalt(a[0]);
     return (pass===null?Promise.resolve():stretch(pass,kp).then(function(k){return box(k,ad("dek",id),raw);}).then(function(b){r.kdf=kp;r.dek=b;delete r.dev;}))
-      .then(function(){return ph===null?null:stretch(ph,kw).then(function(k){return Promise.all([box(k,ad("recovery",id),raw),box(key,ad("phrase",id),TE.encode(ph))]);}).then(function(b){r.rec={kdf:kw,iv:b[0].iv,ct:b[0].ct};r.phr=b[1];});})
+      .then(function(){return ph===null?null:Promise.all([wordsWrap(id,ph,kw,raw,null),box(key,ad("phrase",id),TE.encode(ph))]).then(function(b){r.rec=b[0];r.phr=b[1];});})
       .then(function(){return r.check?null:box(key,ad("check",id),TE.encode(CHECK)).then(function(b){r.check=b;});}).then(function(){return {rec:r,raw:raw,key:key};});});}
+/* the ten words' seal round the data key. With a recovery sheet (from 0.13) it needs both: what the words are stretched into, and what only the
+   sheet's own key can agree on with the open half kept here (a fresh pair for each seal). Neither opens anything without the other */
+function wordsWrap(id,ph,kw,raw,x){if(!x)return stretch(ph,kw).then(function(k){return box(k,ad("recovery",id),raw);}).then(function(b){return {kdf:kw,iv:b.iv,ct:b.ct};});
+  return Promise.all([stretchRaw(ph,kw),newPair(),sheetPub(x),sheetMark(x)]).then(function(a){return sub().deriveBits({name:"ECDH",public:a[2]},a[1].key,256)
+    .then(function(z){return bind(a[0],new Uint8Array(z),twoInfo(id,a[1].pk,b64e(x)));}).then(function(k){return box(k,ad("recovery2",id),raw);})
+    .then(function(b){return {kdf:kw,iv:b.iv,ct:b.ct,sh:{x:b64e(x),epk:a[1].pk,m:a[3]}};});});}
+/* a person's record made anew (from 0.13): a new data key, and everything the record holds sealed again with it, whenever a way in changes. An
+   older copy of the record, with the passkey or the words of that day, then opens nothing kept since. S is the person, opened; phrase null keeps
+   the ten words, sheet undefined keeps the recovery sheet (its open half is read from where it is sealed, not from the clear) */
+var RESEAL=[["sk","sign"],["pk","pub"],["eks","open"],["pin","pin"],["last","last"]];
+function remake(id,base,S,pass,phrase,sheet){return (phrase!==null?Promise.resolve(normPhrase(phrase)):base.phr?unbox(S.key,ad("phrase",id),base.phr).then(function(b){return TD.decode(b);}):Promise.resolve(null)).then(function(ph){
+  if(ph===null){if(sheet)return no("nophrase");return sealRec(base,id,pass,null,S.raw);}
+  var raw=rnd(32),r=JSON.parse(JSON.stringify(base));r.v=2;r.changed=Date.now();delete r.dev;delete r.nxt;
+  return Promise.all([importDek(raw),calibrate(),sheet!==undefined?sheet:base.sheet?unbox(S.key,ad("sheet",id),base.sheet).then(function(b){return JSON.parse(TD.decode(b));}):null]).then(function(a){var key=a[0],kp=withSalt(a[1]),kw=withSalt(a[1]),sh=a[2];
+    return Promise.all(RESEAL.map(function(q){return !base[q[0]]?null:unbox(S.key,ad(q[1],id),base[q[0]]).then(function(u){return box(key,ad(q[1],id),u);}).then(function(b){r[q[0]]=b;},function(e){if(q[0]!=="pin"&&q[0]!=="last")throw e;delete r[q[0]];});}))
+      .then(function(){return stretch(pass,kp);}).then(function(k){return box(k,ad("dek",id),raw);}).then(function(b){r.kdf=kp;r.dek=b;return wordsWrap(id,ph,kw,raw,sh?b64d(sh.x):null);})
+      .then(function(w){r.rec=w;return Promise.all([box(key,ad("phrase",id),TE.encode(ph)),box(key,ad("check",id),TE.encode(CHECK)),box(key,ad("old",id),S.raw),sh?box(key,ad("sheet",id),TE.encode(JSON.stringify({x:sh.x,made:sh.made}))):null]);})
+      .then(function(b){r.phr=b[0];r.check=b[1];r.old=b[2];if(b[3])r.sheet=b[3];else delete r.sheet;if(id==="owner")r.turn=1;return {rec:r,raw:raw,key:key};});});});}
+/* the new record kept: written whole in one step, and only then is the person's own space sealed again with the new key. Should Lares stop
+   between the two, the old key, sealed in the record, still opens that space the next time (openDesk) */
+function keepNew(id,S,m){if(!writeRec(id,m.rec))return no("store");var from=S.key;S.raw=m.raw;S.key=m.key;if(IN&&IN.id===id){clearTimeout(deskT);IN.raw=m.raw;IN.key=m.key;}
+  return deskTurn(id,from,m.key).then(function(){return S;},function(){return S;});}
+function deskTurn(id,from,to){var d=jget(deskKey(id));function done(){var r=readRec(id);if(r&&r.old){delete r.old;writeRec(id,r);}}if(!d||!d.iv||from===to){done();return Promise.resolve();}
+  return unbox(from,"nexus-desk @"+id,d).then(function(u){return box(to,"nexus-desk @"+id,u);}).then(function(b){if(lsSet(deskKey(id),JSON.stringify({v:1,iv:b.iv,ct:b.ct})))done();});}
 /* a record an earlier Lares sealed with PBKDF2 is sealed again with Argon2id, the first time its passkey is given: the passkey and the ten
    words stay as they are (the words are read from the person's own space, where they are kept sealed) */
-function renewRec(id,rec,pass,o){if(strong(rec.kdf)&&strong(wordsKdf(rec))&&rec.v===2)return Promise.resolve(rec);
-  return calibrate().then(function(k){if(k.name!==ARGON)return rec;
-    return (rec.phr&&!strong(wordsKdf(rec))?unbox(o.key,ad("phrase",id),rec.phr).then(function(b){return TD.decode(b);}):Promise.resolve(null)).then(function(ph){return sealRec(rec,id,pass,ph,o.raw);})
-      .then(function(m){if(!writeRec(id,m.rec))throw new Error("store");return m.rec;});});}
+function renewRec(id,rec,pass,S){if(strong(rec.kdf)&&strong(wordsKdf(rec))&&rec.v===2)return Promise.resolve(S);
+  return calibrate().then(function(k){if(k.name!==ARGON)return S;return remake(id,rec,S,pass,null).then(function(m){return keepNew(id,S,m);});});}
 /* one who opens straight away: their data key wrapped by a key this device keeps (in the app's own store, beside the records) */
 function makeOpenRecord(id,eks){var raw=rnd(32);return Promise.all([devKey(true),importDek(raw)]).then(function(r){
   return Promise.all([box(r[0],ad("device",id),raw),box(r[1],ad("check",id),TE.encode(CHECK)),box(r[1],ad("open",id),eks)]).then(function(c){
     return {rec:{v:2,id:id,made:Date.now(),changed:Date.now(),idle:15,dev:c[0],check:c[1],eks:c[2]},raw:raw,key:r[1]};});});}
 function checked(id,rec){return function(raw){return importDek(raw).then(function(key){return unbox(key,ad("check",id),rec.check).then(function(c){
   if(TD.decode(c)!==CHECK)throw new Error("check");return {id:id,raw:raw,key:key};});});};}
-/* the data key, from the passkey ("dek") or the ten words ("rec"); a wrong one is refused before anything is read */
-function openWith(id,rec,secret,which){var words=which==="rec",w=words?rec.rec:rec.dek;if(!w)return no("none");
+/* the data key, from the passkey ("dek") or the ten words ("rec", with the sheet's own key d where there is a sheet); a wrong one is refused
+   before anything is read */
+function openWith(id,rec,secret,which,d){var words=which==="rec",w=words?rec.rec:rec.dek;if(!w)return no("none");
+  if(words&&w.sh){if(!d)return no("sheet");var x=b64d(w.sh.x);return Promise.all([stretchRaw(normPhrase(secret),wordsKdf(rec)),sheetKey(d,x),sub().importKey("spki",b64d(w.sh.epk),EC,false,[])])
+    .then(function(a){return sub().deriveBits({name:"ECDH",public:a[2]},a[1],256).then(function(z){return bind(a[0],new Uint8Array(z),twoInfo(id,w.sh.epk,w.sh.x));});})
+    .then(function(k){return unbox(k,ad("recovery2",id),w);}).then(checked(id,rec));}
   return stretch(words?normPhrase(secret):secret,words?wordsKdf(rec):rec.kdf).then(function(k){return unbox(k,ad(words?"recovery":"dek",id),w);}).then(checked(id,rec));}
 function openDevice(id,rec){return devKey(false).then(function(k){if(!k)throw new Error("nodevice");return unbox(k,ad("device",id),rec.dev);}).then(checked(id,rec));}
 /* the device's own key, for those who open straight away: 32 random bytes in the app's own store, imported for each use. (A key kept in the
@@ -4622,6 +4676,47 @@ function openDevice(id,rec){return devKey(false).then(function(k){if(!k)throw ne
 function devKey(make){var k=P+"-device",s=lsGet(k),raw=null;
   if(s){try{raw=b64d(s);}catch(e){raw=null;}if(!raw||raw.length!==32)return no("device");return importDek(raw);}
   if(!make)return Promise.resolve(null);raw=rnd(32);if(!lsSet(k,b64e(raw)))return no("store");return importDek(raw);}
+/* ---------- the recovery sheet (from 0.13) ----------
+   Her words (23 December 2026): "Build with recovery". Until 0.12 the ten words opened a space alone, so
+   one paper and the device were enough. The sheet is a second paper with a key of its own (ECDH P-256), made on the person's device by the
+   device's own source of chance, shown once, and kept nowhere: Lares keeps only its open half, which opens nothing. The key, and the open half
+   (the sheet's open code, for another device of the same person), are each written as four rows of sixteen letters and numbers; each row
+   carries two bytes of check, so a slip is named by its row. The letters are Crockford's 32 (no I, L, O or U); O is read as 0, I and L as 1.
+   Of each pair, only one whose y is even is taken, so that the open half is its x alone: 32 bytes, as the key is. */
+var B32="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function cat(a,b){var u=new Uint8Array(a.length+b.length);u.set(a);u.set(b,a.length);return u;}
+function digest(u){return sub().digest("SHA-256",u).then(function(b){return new Uint8Array(b);});}
+function b64u(u){return b64e(u).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function b32(u){var s="",v=0,n=0;for(var i=0;i<u.length;i++){v=(v<<8)|u[i];n+=8;while(n>=5){s+=B32.charAt((v>>>(n-5))&31);n-=5;}v&=(1<<n)-1;}return s;}
+function unb32(s){var u=[],v=0,n=0;for(var i=0;i<s.length;i++){v=(v<<5)|B32.indexOf(s.charAt(i));n+=5;if(n>=8){u.push((v>>>(n-8))&255);n-=8;}v&=(1<<n)-1;}return new Uint8Array(u);}
+function rowSum(kind,n,u){return digest(cat(TE.encode("lares-sheet "+kind+" "+n+" "),u)).then(function(h){return h.slice(0,2);});}
+function rowsOf(kind,u){return Promise.all([1,2,3,4].map(function(n){var p=u.slice(n*8-8,n*8);return rowSum(kind,n,p).then(function(h){return b32(cat(p,h));});}));}
+function rowsRight(kind,all){return Promise.all([1,2,3,4].map(function(n){var p=unb32(all.slice(n*16-16,n*16));return rowSum(kind,n,p.slice(0,8)).then(function(h){return h[0]===p[8]&&h[1]===p[9]?p.slice(0,8):null;});}));}
+function cleanRow(t){return String(t||"").toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");}
+/* the four rows as they were typed: their 32 bytes, or which row is not as it stands on the paper */
+function readRows(kind,text){var ls=String(text||"").split(/[\r\n]+/).map(cleanRow).filter(Boolean),all=ls.join(""),i,other=kind==="key"?"open":"key";function why(t){return Promise.resolve({why:t});}
+  if(!all)return why("Type the four rows, please.");if(ls.length===4)for(i=0;i<4;i++)if(ls[i].length!==16)return why("Row "+(i+1)+" has "+ls[i].length+(ls[i].length===1?" letter or number":" letters and numbers")+": each row has sixteen.");
+  if(all.length!==64)return why("That is "+all.length+" letters and numbers: four rows of sixteen are 64.");
+  i=all.indexOf("U");if(i>=0)return why("There is a U in row "+(Math.floor(i/16)+1)+": a sheet has none. It may be a V.");
+  return rowsRight(kind,all).then(function(a){var bad=[];a.forEach(function(p,n){if(!p)bad.push(n+1);});if(!bad.length)return {u:cat(cat(a[0],a[1]),cat(a[2],a[3]))};
+    return rowsRight(other,all).then(function(b){if(b.every(Boolean))return {why:kind==="key"?"That is the sheet's open code. Its key is the other block of four rows.":"That is the sheet's key: keep it on paper. The open code is the other block of four rows."};
+      return {why:(bad.length===1?"Row "+bad[0]+" is":"Rows "+bad.slice(0,-1).join(", ")+" and "+bad[bad.length-1]+" are")+" not as on the sheet: look again."};});});}
+/* the open half from its x: the point of P-256 with that x and an even y. Only open values are worked on here */
+var FP="ffffffff00000001000000000000000000000000ffffffffffffffffffffffff",FB="5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b";
+function hexOf(u){return Array.from(u).map(function(b){return ("0"+b.toString(16)).slice(-2);}).join("");}
+function liftX(x){if(typeof BigInt!=="function")throw new Error("sheet");var B=BigInt,p=B("0x"+FP),b=B("0x"+FB),X=B("0x"+hexOf(x)),one=B(1),zero=B(0),two=B(2);if(x.length!==32||X>=p)throw new Error("sheet");
+  var c=(X*X%p*X-B(3)*X+b)%p;if(c<zero)c+=p;var e=(p+one)/B(4),y=one,q=c;while(e>zero){if(e%two===one)y=y*q%p;q=q*q%p;e/=two;}if(y*y%p!==c)throw new Error("sheet");if(y%two===one)y=p-y;
+  var h=y.toString(16),u=new Uint8Array(32);while(h.length<64)h="0"+h;for(var i=0;i<32;i++)u[i]=parseInt(h.substr(i*2,2),16);return u;}
+function sheetPub(x){return Promise.resolve().then(function(){return sub().importKey("raw",cat(new Uint8Array([4]),cat(x,liftX(x))),EC,false,[]);});}
+function sheetKey(d,x){return Promise.resolve().then(function(){return sub().importKey("jwk",{kty:"EC",crv:"P-256",d:b64u(d),x:b64u(x),y:b64u(liftX(x)),ext:true},EC,false,["deriveBits"]);});}
+function sheetMark(x){return digest(cat(TE.encode("lares-sheet mark "),x)).then(function(h){return b32(h.slice(0,5)).slice(0,4);});}
+function unb64u(s){return b64d(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4));}
+function newSheet(){return sub().generateKey(EC,true,["deriveBits"]).then(function(kp){return sub().exportKey("jwk",kp.privateKey);}).then(function(j){if(unb64u(j.y)[31]&1)return newSheet();
+  var d=unb64u(j.d),x=unb64u(j.x);return Promise.all([rowsOf("key",d),rowsOf("open",x),sheetMark(x)]).then(function(a){return {d:d,x:x,rows:a[0],open:a[1],mark:a[2],made:Date.now()};});});}
+/* two things made into one key: both are needed, and the seal is bound to the person, the fresh pair and the sheet */
+function bind(a,b,info){var s=sub();return s.importKey("raw",cat(a,b),"HKDF",false,["deriveKey"]).then(function(h){return s.deriveKey({name:"HKDF",hash:"SHA-256",salt:new Uint8Array(32),info:TE.encode(info)},h,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);});}
+function twoInfo(id,epk,x){return "nexus-two @"+id+" "+epk+" "+x;}
+function sheetOf(id){var r=readRec(id);return (r&&r.rec&&r.rec.sh)||null;}
 /* ---------- a key for each level (from 0.12) ----------
    Until 0.11 a level only hid rooms. Now each level has a random key of its own, and a room opens only to one who holds the key of the least
    level that reaches it. What a room keeps is sealed with that key (SG.room, below), so a page that is changed, or a list that says more than
@@ -4700,7 +4795,12 @@ function tidy(){["-lock@","-desk@","-tries@","-first@"].forEach(function(k){keys
 function today(){try{return new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}catch(e){return new Date().toDateString();}}
 function newId(){var u=rnd(6),s="";for(var i=0;i<6;i++)s+=(u[i]%36).toString(36);return "p"+Date.now().toString(36)+s;}
 /* a fresh pair for one whose data key is at hand: the private half sealed in their record, the open half given back for the list */
-function pairFor(id,key){return newPair().then(function(e){return box(key,ad("open",id),e.sk).then(function(b){var r=readRec(id);r.eks=b;r.v=2;if(!writeRec(id,r))throw new Error("store");return e.pk;});});}
+function pairFor(id,key){return newPair().then(function(e){return box(key,ad("open",id),e.sk).then(function(b){var r=readRec(id);r.eks=b;r.v=2;delete r.nxt;delete r.turn;if(!writeRec(id,r))throw new Error("store");return e.pk;});});}
+/* when the owner's record is made anew (from 0.13), the owner's pair and the levels' keys are changed with it, so an older copy of the record
+   opens no level either. The new private half is written beside the old before the list is signed, so a stop at any point leaves one that opens */
+function pairTurn(S){return newPair().then(function(e){return box(S.key,ad("next","owner"),e.sk).then(function(b){var r=readRec("owner");r.nxt=b;if(!writeRec("owner",r))throw new Error("store");
+  return signWith(S,changed(function(o){o.list.filter(function(p){return p.id==="owner";})[0].ek=e.pk;}),true);}).then(function(){return pairTake(S,e.sk);});});}
+function pairTake(S,sk){return box(S.key,ad("open","owner"),sk).then(function(b){var r=readRec("owner");r.eks=b;delete r.nxt;delete r.turn;if(!writeRec("owner",r))throw new Error("store");});}
 function makeOwner(name,pass,phrase){return sealRec(null,"owner",pass,phrase,null).then(function(m){
   return sub().generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]).then(function(kp){return Promise.all([sub().exportKey("pkcs8",kp.privateKey),sub().exportKey("spki",kp.publicKey)]);}).then(function(x){
     return Promise.all([box(m.key,ad("sign","owner"),new Uint8Array(x[0])),box(m.key,ad("pub","owner"),new Uint8Array(x[1]))]);}).then(function(c){m.rec.sk=c[0];m.rec.pk=c[1];
@@ -4718,9 +4818,10 @@ function admit(S){var own=S.id==="owner",r=readRec(S.id);if(!r)return no("none")
     var why=BAD||(!good?"changed":pub&&L.pub!==pub?"other":pin&&(L.n||0)<pin.n?"older":"");
     if(L.v!==2){if(!own)throw new Error(why?"bad:"+why:"owner");if(why){BAD=why;S.held=null;return newHeld().then(function(h){S.held=h;S.g=0;});}return moveOver(S);}
     if(why&&!own)throw new Error("bad:"+why);
-    return (r.eks?unbox(S.key,ad("open",S.id),r.eks):no("words")).then(function(sk){return takeFrom(why&&last?last:L,S.id,sk);}).then(function(h){S.held=h;S.g=(why&&last?last:L).g;},
+    var from=why&&last?last:L;return (r.eks?unbox(S.key,ad("open",S.id),r.eks):no("words")).then(function(sk){return takeFrom(from,S.id,sk);})
+      .catch(function(e){if(!r.nxt)throw e;return unbox(S.key,ad("next",S.id),r.nxt).then(function(sk){return takeFrom(from,S.id,sk).then(function(h){return pairTake(S,sk).then(function(){return h;});});});}).then(function(h){S.held=h;S.g=(why&&last?last:L).g;},
       function(e){if(!own)throw e;/* the owner is never kept out: with no key to be had, new ones are made, and signed with the next change */if(!why)why="changed";return newHeld().then(function(h){S.held=h;S.g=0;});})
-      .then(function(){BAD=why;return why?null:setPin(S,L);});});}
+      .then(function(){BAD=why;return why?null:setPin(S,L);}).then(function(){var q=readRec(S.id);if(own&&!BAD&&S.g&&q&&q.turn)return pairTurn(S).catch(function(){});});});}
 var BADT={changed:"The household's list was changed outside Lares.",other:"The household's list was put there by someone else: it is not signed by the owner.",older:"An older list of the household was put back.",
   gone:"The household's list is gone from this device."};
 function changed(fn){var o=JSON.parse(JSON.stringify(L));fn(o);return o;}
@@ -4751,7 +4852,7 @@ function invited(id){return !!jget(firstKey(id));}
 function waits(p){if(p.id==="owner"||p.pw==="none")return "";if(L&&L.v!==2)return "owner";return invited(p.id)?"first":!chosen(p)||!p.ek?"none":"";}
 function opens(p){var w=waits(p);return p.pw==="none"?"Opens straight away":w==="owner"?"Waits for the owner to go in once":w==="first"?"Goes in with first-time words":w==="none"?"Needs first-time words from the owner":"Asks for a passkey";}
 function doorSt(p){var w=waits(p);return p.pw==="none"?"Opens straight away":w==="owner"?"Waits for the owner":w==="first"?"First-time words":w==="none"?"Needs first-time words":"Asks for a passkey";}
-SG.state=function(){return {list:L,bad:BAD,in:IN?IN.id:null,kdf:KDF,held:IN&&IN.held?LVS.filter(function(l){return !!IN.held[l];}):[]};};
+SG.state=function(){return {list:L,bad:BAD,in:IN?IN.id:null,kdf:KDF,sheet:!!(IN&&sheetOf(IN.id)),held:IN&&IN.held?LVS.filter(function(l){return !!IN.held[l];}):[]};};
 /* ---------- the door's people ---------- */
 NDICO.key=KI.key;
 function doorPeople(){NDWHO.length=0;
@@ -4794,12 +4895,12 @@ function placeCard(){if(!CARD||!CARD.__on||!ND)return;var n=NDNUM[ND.design]||3,
   $("introDoor").classList.add("sg-on");}
 function card(mode,p,x){var c=cardEl();c.__on=true;c.__mode=mode;c.__p=p||null;c.__x=x||{};c.__busy=false;c.innerHTML=VIEW[mode](p,c.__x);
   c.__go=GO[mode]?function(){GO[mode](p,c.__x);}:null;c.setAttribute("aria-label",(c.querySelector("h3,.sg-head b")||{}).textContent||"Sign-in");
-  try{capsWatch(c);passWatch(c,p);}catch(e){}placeCard();ndFit();var f=c.querySelector("input");if(f)setTimeout(function(){if(c.contains(D.activeElement)||!c.contains(f))return;try{f.focus({preventScroll:true});}catch(e){}},80);
+  try{capsWatch(c);passWatch(c,p);}catch(e){}placeCard();ndFit();var f=c.querySelector("input,textarea");if(f)setTimeout(function(){if(c.contains(D.activeElement)||!c.contains(f))return;try{f.focus({preventScroll:true});}catch(e){}},80);
   try{c.scrollIntoView({block:"nearest"});}catch(e){}}
-function closeCard(){OWNTMP=null;if(!CARD)return;CARD.__on=false;if(CARD.parentNode)CARD.parentNode.removeChild(CARD);var d=$("introDoor");if(d)d.classList.remove("sg-on");if(ndShown())ndFit();}
-function msg(t,bad){if(!CARD)return;var m=CARD.querySelector(".sg-msg");if(m){m.textContent=t||"";m.classList.toggle("bad",!!bad);}
+function closeCard(){OWNTMP=null;paperOff();if(!CARD)return;CARD.__on=CARD.__home=false;if(CARD.parentNode)CARD.parentNode.removeChild(CARD);var d=$("introDoor");if(d)d.classList.remove("sg-on");if(ndShown())ndFit();}
+function msg(t,bad){if(!CARD)return;var m=CARD.querySelector(".sg-msg");if(m){m.textContent=t||"";m.classList.toggle("bad",!!bad);if(t)try{CARD.scrollIntoView({block:"nearest"});}catch(e){}}
   if(bad&&!ndStill()){CARD.classList.remove("sg-shake");void CARD.offsetWidth;CARD.classList.add("sg-shake");}}
-function busy(t){if(!CARD)return;CARD.__busy=true;var k=CARD.querySelector(".sg-keys");if(k)k.outerHTML='<div class="sg-busy" role="status"><i></i><span>'+esc(t)+'</span></div>';qa("input",CARD).forEach(function(i){i.disabled=true;});}
+function busy(t){if(!CARD)return;CARD.__busy=true;var k=CARD.querySelector(".sg-keys");if(k)k.outerHTML='<div class="sg-busy" role="status"><i></i><span>'+esc(t)+'</span></div>';qa("input,textarea",CARD).forEach(function(i){i.disabled=true;});}
 function val(n){var i=CARD&&CARD.querySelector('[name="'+n+'"]');return i?i.value:"";}
 /* as a new passkey is typed, what Lares makes of it is said under the fields */
 function passWatch(c,p){var i=c.querySelector('[name="p1"]');if(!i)return;var m=c.querySelector(".sg-msg");function hint(){if(m)m.innerHTML=SUG;}hint();
@@ -4813,6 +4914,18 @@ function chips(w){return '<ol class="sg-words">'+w.map(function(x){return '<li>'
 function head(p,st2){return '<div class="sg-head"><span class="med">'+esc(initial(p.name))+'</span><div><b>'+esc(p.name)+'</b><small>'+svg(p.pw==="none"?KI.open:KI.lock).replace("<svg",'<svg fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"')+esc(st2||opens(p))+'</small></div></div>';}
 function fld(label,name,type,auto,ph,extra){var pw=type==="password";return '<label class="sg-f"><span>'+esc(label)+'</span><span class="sg-in"><input name="'+name+'" type="'+type+'" autocomplete="'+auto+'" spellcheck="false" autocapitalize="off" autocorrect="off"'
   +(ph?' placeholder="'+esc(ph)+'"':'')+(pw?'':' maxlength="'+(extra||MAXN)+'"')+'>'+(pw?'<button type="button" class="sg-eye" data-sg="eye" aria-pressed="false" aria-label="Show it as it is typed" title="Show it as it is typed">'+svg(KI.eye)+'</button>':'')+'</span></label>';}
+function tall(label,name){return '<label class="sg-f"><span>'+esc(label)+'</span><span class="sg-in sg-tall"><textarea name="'+name+'" rows="4" autocomplete="off" spellcheck="false" autocapitalize="characters" autocorrect="off" placeholder="Four rows, as they stand on the sheet"></textarea></span></label>';}
+/* four rows of a sheet as the card shows them, and the date and the mark that tell one sheet from another */
+function code(rows){return '<ol class="sg-code">'+rows.map(function(r){return '<li>'+(r.match(/.{4}/g)||[]).map(function(g){return '<span>'+esc(g)+'</span>';}).join(" ")+'</li>';}).join("")+'</ol>';}
+function dayOf(t){try{return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}catch(e){return new Date(t).toDateString();}}
+/* the sheet printed: by the Mac's and Windows' own print panel; a phone or a tablet has the rows written by hand */
+function canPrint(){var u=navigator.userAgent||"";return typeof W.print==="function"&&!/iPad|iPhone|iPod|Android|Silk/i.test(u)&&!(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);}
+function paperOff(){H.classList.remove("sg-print");var e=$("sgPaper");if(e)e.remove();}
+function paperOn(p,sh){paperOff();var e=D.createElement("div");e.id="sgPaper";e.innerHTML='<h1>Lares</h1><p class="pt">Recovery sheet, marked <b>'+esc(sh.mark)+'</b></p><p>For '+esc(p.name)+'. Made on '+esc(dayOf(sh.made))+'.</p>'
+  +'<h2>The key</h2><p>For the day your passkey is forgotten. On the door: your star, Forgot your passkey, then your ten words and these four rows.</p>'+code(sh.rows)
+  +'<h2>The open code</h2><p>For another device of yours: your name, My recovery sheet, I have one already. It opens nothing.</p>'+code(sh.open)
+  +'<h2>Keep it well</h2><ul><li>The key opens your space only together with your ten words. Keep the two papers in two places, neither beside your device.</li><li>Never photograph this sheet, and never save it as a file.</li><li>If it is lost, or someone has seen it, go in with your passkey and make a new one: this one then opens nothing on that device.</li><li>Lares kept no copy. No one can make this sheet again.</li></ul>';
+  D.body.appendChild(e);H.classList.add("sg-print");}
 function keys(main,back,more){return '<div class="sg-keys"><button type="submit" class="key primary nd-big">'+esc(main)+'</button>'+(back?'<button type="button" class="key" data-sg="'+(back[1]||"back")+'">'+esc(back[0])+'</button>':'')+(more||'')+'</div>';}
 var MSG='<p class="sg-msg" role="status" aria-live="polite"></p>';
 function lvSeg(cur,dis){return '<div class="seg" role="group" aria-label="Their level">'+["little","some","all"].map(function(k){return '<button type="button" data-sg="lvl" data-v="'+k+'" aria-pressed="'+(cur===k)+'">'+LVN[k]+'</button>';}).join("")+'</div>';}
@@ -4829,13 +4942,29 @@ var VIEW={
   /* the first time (from 0.12): five words the owner gives, so that no one else at the door can go in as them */
   invite:function(p,x){return head(p,"First-time words")+'<p class="sg-lede">'+(x.raw?"Your passkey opened your space. Lares now keeps a key for each level, and the owner gives you yours with five first-time words.":"The owner has five first-time words for you.")
     +' Type them here, this once'+(x.raw?".":": then you choose a passkey of your own.")+'</p>'+fld("Your five words","fw","text","off","With a space between each",120)+MSG+keys("Go on",["Back"]);},
-  words:function(p,x){return '<h3>Your passphrase</h3><p class="sg-lede">Ten '+(x.redo?"new ":"")+'words, shown this once. Write them on paper and keep them at home, apart from this device. If '+(x.who==="first"?"you forget your passkey":"your passkey is ever forgotten")+', they open your space.'+(x.redo?" Your old ten no longer do.":"")+'</p>'
+  words:function(p,x){return '<h3>Your passphrase</h3><p class="sg-lede">Ten '+(x.redo?"new ":"")+'words, shown this once. Write them on paper and keep them at home, apart from this device. If '+(x.who==="first"?"you forget your passkey":"your passkey is ever forgotten")+', they open your space'+(x.who!=="first"&&sheetOf(x.who)?", together with your recovery sheet":"")+'.'+(x.redo?" Your old ten no longer do.":"")+'</p>'
     +chips(x.words)+keys("I have written them down",["Back","wback"]);},
   check:function(p,x){return '<h3>Two of your words</h3><p class="sg-lede">To be sure they are on paper: your word '+x.a+' and your word '+x.b+'.</p><div class="sg-two">'+fld("Word "+x.a,"w1","text","off","",20)+fld("Word "+x.b,"w2","text","off","",20)+'</div>'+MSG
     +keys("Seal and go in",["See the words again","words"]);},
   pass:function(p,x){return head(p)+fld("Passkey","p","password","current-password","")+MSG+keys("Enter",["Back"],'<button type="button" class="sg-u" data-sg="forgot">Forgot your passkey?</button>');},
-  recover:function(p,x){var mine=p.id==="owner";return head(p)+'<p class="sg-lede">Your passphrase: the ten words you wrote down when you chose your passkey.</p>'+fld("Your ten words","ph","text","off","With a space between each",200)+MSG+keys("Open with my words",["Back","pass"])
-    +'<p class="sg-note">'+(mine?"Lost the words as well? Nothing can open your space without one of them: that is what keeps it yours.":"Lost the words as well? The owner can start your space again, empty, under People.")+'</p>';},
+  recover:function(p,x){var mine=p.id==="owner",sh=sheetOf(p.id);return head(p)+'<p class="sg-lede">'+(sh?"Both of your papers: the ten words, and the key on your recovery sheet.":"Your passphrase: the ten words you wrote down when you chose your passkey.")+'</p>'+fld("Your ten words","ph","text","off","With a space between each",200)
+    +(sh?tall("The key on the sheet marked "+sh.m,"sk"):"")+MSG+keys(sh?"Open with both":"Open with my words",["Back","pass"])
+    +'<p class="sg-note">'+(mine?(sh?"Lost one of them as well? Nothing can open your space without both: that is what keeps it yours.":"Lost the words as well? Nothing can open your space without one of them: that is what keeps it yours.")
+      :(sh?"Lost one of them as well?":"Lost the words as well?")+" The owner can start your space again, empty, under People.")+'</p>';},
+  /* the recovery sheet (from 0.13): what it is and where it stands, and a new one made, tried, or carried from another device */
+  sheet:function(p,x){var sh=sheetOf(p.id);return head(p,"Recovery sheet, marked "+sh.m)+'<p class="sg-lede">Your ten words open your space only together with this sheet. Keep the two papers in two places.</p>'+MSG
+    +keys("Try my two papers",["Back"],'<button type="button" class="sg-u" data-sg="sheetcode">Its open code</button>')+'<p class="sg-note">Lost, or seen by someone? <button type="button" class="sg-u" data-sg="sheetagain">Make a new sheet</button>, and the old one opens nothing here.</p>';},
+  sheetmake:function(p,x){var sh=sheetOf(p.id);return head(p,"Your recovery sheet")+'<p class="sg-lede">'+(sh?"A new sheet takes the place of the one marked "+sh.m+". Your passkey and your ten words stay as they are."
+      :"Today your ten words open your space alone. With a recovery sheet, they open it only together with a key on a second paper.")+'</p>'
+    +fld("Your passkey","p","password","current-password","")+MSG+keys("Make my sheet",["Back",sh?"sheet":"back"],'<button type="button" class="sg-u" data-sg="sheethave">I have one already</button>');},
+  sheetshow:function(p,x){var pr=canPrint();return '<h3>Your recovery sheet</h3><p class="sg-lede">'+(pr?"Print it, or write these four rows on paper.":"Write these four rows on paper.")+' They are shown this once, and Lares keeps no copy.</p>'
+    +'<div class="sg-paper"><div class="sg-ph"><b>Lares</b><span>Marked '+esc(x.sh.mark)+'</span></div>'+code(x.sh.rows)+'</div>'
+    +keys("I have it on paper",["Back","sheetmake"],pr?'<button type="button" class="sg-u" data-sg="print">Print it</button>':"")
+    +'<p class="sg-note">Keep it apart from your ten words and from this device. Never photograph it or save it as a file.'+(pr?"":" You may also make it on a computer, print it there, and give this device its open code.")+'</p>';},
+  sheetcheck:function(p,x){return '<h3>One row of your sheet</h3><p class="sg-lede">To be sure it is on paper: row '+x.n+', as it stands there.</p>'+fld("Row "+x.n,"rw","text","off","Sixteen letters and numbers",40)+MSG+keys("Seal with this sheet",["See it again","sheetshow"]);},
+  sheethave:function(p,x){return head(p,"A sheet you have")+'<p class="sg-lede">Type the open code of the sheet you made on another device: the second block on the paper. It opens nothing.</p>'+tall("Its open code","oc")+fld("Your passkey","p","password","current-password","")+MSG+keys("Use this sheet",["Back","sheetmake"]);},
+  sheetcode:function(p,x){return '<h3>Its open code</h3><p class="sg-lede">For another device of yours: there, press your name, My recovery sheet, then I have one already. It opens nothing.</p><div class="sg-paper open"><div class="sg-ph"><b>Lares</b><span>Marked '+esc(x.m)+'</span></div>'+code(x.rows)+'</div>'+keys("Back");},
+  sheettry:function(p,x){return head(p,"A trial: nothing is changed")+'<p class="sg-lede">Type your ten words, and the key on the sheet marked '+esc(sheetOf(p.id).m)+'.</p>'+fld("Your ten words","ph","text","off","With a space between each",200)+tall("The key on your sheet","sk")+MSG+keys("Try them",["Back","sheet"]);},
   newpass:function(p,x){return head(p,"Opened with the ten words")+'<p class="sg-lede">Your words opened your space, and are spent. Choose a new passkey, and Lares gives you ten new words.</p>'+two2("A new passkey","The passkey again")+keys("Next",["Back"]);},
   /* a passkey an earlier Lares took, and this one finds too easily guessed: a new one, before going in */
   renew:function(p,x){return head(p,"A stronger passkey")+'<p class="sg-lede">Your passkey opened your space. '+esc(x.why)+' Choose a stronger one to go in; your ten words stay as they are.</p>'+two2("A new passkey","The passkey again")+keys("Seal and go in",["Back"]);},
@@ -4870,19 +4999,23 @@ var GO={
     if(x.who==="first"){makeOwner(x.name,x.pass,x.words.join(" ")).then(function(S){IN=S;H.classList.add("sg-signed");st.doorSkip=false;doorPeople();redrawPeople();
         return sealDesk();}).then(function(){x.pass="";goInto("owner",true);},failed);return;}
     /* a first passkey keeps the space of one who opened straight away; a new one keeps all their record holds */
-    var r0=readRec(x.who),pre=x.redo?Promise.resolve(x.raw):r0&&r0.dev?openDevice(x.who,r0).then(function(o){return o.raw;}):Promise.resolve(null);
-    pre.then(function(raw){return sealRec(x.redo?r0:null,x.who,x.pass,x.words.join(" "),raw);}).then(function(m){return (x.eks?box(m.key,ad("open",x.who),x.eks):Promise.resolve(null)).then(function(b){if(b)m.rec.eks=b;
-      if(!writeRec(x.who,m.rec))throw new Error("store");if(b)lsDel(firstKey(x.who));x.pass="";doorPeople();redrawPeople();return enter(p,{id:x.who,raw:m.raw,key:m.key},!x.redo,!!x.redo);});}).then(null,failed);},
+    var r0=readRec(x.who),pre=x.redo?Promise.resolve({id:x.who,raw:x.raw,key:x.key}):r0&&r0.dev?openDevice(x.who,r0):Promise.resolve(null);
+    pre.then(function(S){return (S?remake(x.who,r0,S,x.pass,x.words.join(" ")):sealRec(null,x.who,x.pass,x.words.join(" "),null)).then(function(m){return (x.eks?box(m.key,ad("open",x.who),x.eks):Promise.resolve(null)).then(function(b){if(b)m.rec.eks=b;
+      return keepNew(x.who,S||{id:x.who,raw:m.raw,key:m.key},m);}).then(function(S1){if(x.eks)lsDel(firstKey(x.who));x.pass="";doorPeople();redrawPeople();return enter(p,{id:x.who,raw:S1.raw,key:S1.key},!x.redo,!!x.redo);});});}).then(null,failed);},
   pass:function(p,x){var f=triesOf(p.id);if(Date.now()<f.until){card("wait",p);return;}var pw=val("p");if(!pw){msg("Your passkey, please.",true);return;}
     var r=readRec(p.id);if(!r){msg("No passkey is kept here for "+p.name+".",true);return;}busy("Opening "+p.name+"'s space.");
     openWith(p.id,r,pw,"dek").then(function(o){lsDel(triesKey(p.id));return renewRec(p.id,r,pw,o).catch(function(){}).then(function(){var w=passWeak(pw,[p.name]);
         if(w){card("renew",p,{raw:o.raw,key:o.key,why:w});return;}return enter(p,o);});},
       function(){if(wrong(p,f))return;card("pass",p);msg("That passkey does not open "+p.name+"'s space.",true);}).then(null,failed);},
-  recover:function(p,x){var typed=val("ph"),cw=checkWords(typed),n=cw.words.length,ph=cw.words.join(" ");
-    if(n!==N_WORDS){msg(countSay(n)+(cw.bad.length?" "+badSay(cw.bad):""),true);return;}var r=readRec(p.id);busy("Opening with your ten words.");
-    /* refused, the card is drawn again with the words as they were typed, so that one word can be put right */
-    openWith(p.id,r,ph,"rec").then(function(o){card("newpass",p,{raw:o.raw,key:o.key});},function(){card("recover",p);var i=CARD&&CARD.querySelector('[name="ph"]');if(i)i.value=typed;
-      msg(cw.bad.length?badSay(cw.bad)+" Nothing was changed.":"Those words do not open "+p.name+"'s space.",true);});},
+  recover:function(p,x){var r=readRec(p.id);papers(p,r,"recover","Opening with your ten words"+(sheetOf(p.id)?" and your sheet.":"."),function(o){card("newpass",p,{raw:o.raw,key:o.key});});},
+  sheet:function(p,x){card("sheettry",p,{});},
+  sheettry:function(p,x){var mine=IN&&IN.id===p.id?b64e(IN.raw):"";papers(p,readRec(p.id),"sheettry","Trying your two papers.",function(o){card("sheet",p,{});if(b64e(o.raw)===mine)msg("Both papers are right: together they open your space. Nothing was changed.");else msg("Something went wrong, and nothing was changed.",true);});},
+  sheetmake:function(p,x){askPass(p,"sheetmake",function(o,pw){return newSheet().then(function(sh){card("sheetshow",p,{sh:sh,pass:pw,raw:o.raw,key:o.key});});});},
+  sheetshow:function(p,x){x.n=x.n||1+rnd(1)[0]%4;card("sheetcheck",p,x);},
+  sheetcheck:function(p,x){var t=cleanRow(val("rw"));if(t.length!==16){msg("Row "+x.n+" has sixteen letters and numbers: that is "+t.length+".",true);return;}if(t!==x.sh.rows[x.n-1]){msg("That is not row "+x.n+" as it was shown.",true);return;}
+    busy("Sealing with your sheet: a few seconds.");useSheet(p,x,{x:b64e(x.sh.x),made:x.sh.made}).then(null,failed);},
+  sheethave:function(p,x){var typed=val("oc");function back(t){if(CARD.__mode!=="sheethave"||CARD.__busy)card("sheethave",p,{});var i=CARD.querySelector("textarea");if(i)i.value=typed;msg(t,true);}
+    readRows("open",typed).then(function(o){if(o.why){msg(o.why,true);return;}return sheetPub(o.u).then(function(){return askPass(p,"sheethave",function(S,pw){busy("Sealing with your sheet: a few seconds.");return useSheet(p,{raw:S.raw,key:S.key,pass:pw},{x:b64e(o.u),made:Date.now()});},back);},function(){msg("That is not the open code of a sheet.",true);});}).then(null,failed);},
   newpass:function(p,x){var pw=passOk([p.name]);if(!pw)return;card("words",p,{who:p.id,pass:pw,words:makePhrase(),raw:x.raw,key:x.key,redo:"newpass"});},
   renew:function(p,x){var pw=passOk([p.name]);if(!pw)return;busy("Sealing with your new passkey.");sealRec(readRec(p.id),p.id,pw,null,x.raw).then(function(m){if(!writeRec(p.id,m.rec))throw new Error("store");
     return enter(p,{id:p.id,raw:m.raw,key:m.key});}).then(null,failed);},
@@ -4898,43 +5031,60 @@ var GO={
     (q.pw==="none"?newPair().then(function(e){q.ek=e.pk;return makeOpenRecord(id,e.sk);}).then(function(m){if(!writeRec(id,m.rec))throw new Error("store");}):giveWords(id).then(function(w){q.ek=w.ek;words=w.words;}))
       .then(function(){return signWith(S,changed(function(o){o.list.push(q);}));}).then(function(){if(!IN)OWNTMP=null;doorPeople();redrawPeople();var i=indexOf(id);if(i>=0)ndSetFront(i);card("added",q,{words:words});},
         function(e){lsDel(recKey(id));lsDel(firstKey(id));failed(e);});},
-  added:function(){closeCard();if(IN)doorClose();},full:function(){closeCard();},notOwner:function(){closeCard();},
+  added:function(){closeCard();if(IN)doorClose();},full:function(){closeCard();},notOwner:function(){closeCard();},sheetcode:function(p){card("sheet",p,{});},
   switch:function(p){leave("switch",p.id);},
-  wait:function(p){var f=triesOf(p.id);if(Date.now()<f.until){msg("Not yet: "+Math.ceil((f.until-Date.now())/1000)+" seconds more.",true);return;}card(IN&&IN.id===p.id?"change":!chosen(p)?"invite":p.id==="owner"&&OWNASK?"ownerAsk":"pass",p,{});}};
+  wait:function(p){var f=triesOf(p.id);if(Date.now()<f.until){msg("Not yet: "+Math.ceil((f.until-Date.now())/1000)+" seconds more.",true);return;}card(x.from?x.from:IN&&IN.id===p.id?"change":!chosen(p)?"invite":p.id==="owner"&&OWNASK?"ownerAsk":"pass",p,{});}};
+/* the ten words, and the sheet's key where there is a sheet: each checked before anything is tried, then both used together. Refused, the card
+   is drawn again with what was typed, so that one word or one row can be put right */
+function papers(p,r,mode,wait,then){var typed=val("ph"),rows=val("sk"),sh=!!(r&&r.rec&&r.rec.sh),cw=checkWords(typed),n=cw.words.length,ph=cw.words.join(" ");
+  if(n!==N_WORDS){msg(countSay(n)+(cw.bad.length?" "+badSay(cw.bad):""),true);return;}
+  (sh?readRows("key",rows):Promise.resolve({u:null})).then(function(o){if(o.why){msg(o.why,true);return;}busy(wait);
+    return openWith(p.id,r,ph,"rec",o.u).then(function(k){if(o.u)o.u.fill(0);then(k);},function(){card(mode,p);var i=CARD&&CARD.querySelector('[name="ph"]'),j=CARD&&CARD.querySelector('[name="sk"]');if(i)i.value=typed;if(j)j.value=rows;
+      msg(cw.bad.length?badSay(cw.bad)+" Nothing was changed.":sh?"Those words and that sheet do not open "+p.name+"'s space together. The sheet asked for is marked "+r.rec.sh.m+".":"Those words do not open "+p.name+"'s space.",true);});}).then(null,failed);}
+/* the passkey asked for before a sheet is made or taken: right, it goes on; wrong, it counts as at the door */
+function askPass(p,mode,then,back){var f=triesOf(p.id),pw=val("p");if(Date.now()<f.until){card("wait",p,{from:mode});return;}if(!pw){msg("Your passkey, please.",true);return;}busy("Checking your passkey.");
+  return openWith(p.id,readRec(p.id),pw,"dek").then(function(o){lsDel(triesKey(p.id));return then(o,pw);},function(){if(wrong(p,f,mode))return;var t="That passkey does not open "+p.name+"'s space.";if(back){back(t);return;}card(mode,p,{});msg(t,true);}).then(null,failed);}
+/* the sheet taken into use: the whole record made anew, so that no older copy of it opens what is kept from now on */
+function useSheet(p,x,sh){var S={id:p.id,raw:x.raw,key:x.key};return remake(p.id,readRec(p.id),S,x.pass,null,sh).then(function(m){return keepNew(p.id,S,m);}).then(function(){x.pass="";if(x.sh){x.sh.d.fill(0);x.sh.rows=[];}paperOff();return enter(p,{id:p.id,raw:S.raw,key:S.key},false,"sheet");});}
 /* a wrong passkey or wrong words: counted, and after five in a row the wait */
 var OWNASK=false;
-function wrong(p,f){OWNASK=!!CARD&&CARD.__mode==="ownerAsk";f.n++;if(f.n>=5){f.n=0;f.until=Date.now()+30000;triesSet(p.id,f);card("wait",p);return true;}triesSet(p.id,f);return false;}
+function wrong(p,f,from){OWNASK=!!CARD&&CARD.__mode==="ownerAsk";f.n++;if(f.n>=5){f.n=0;f.until=Date.now()+30000;triesSet(p.id,f);card("wait",p,{from:from});return true;}triesSet(p.id,f);return false;}
 /* a person let in, or told why not */
 function enter(p,S,fresh,anew){return admit(S).then(function(){IN=S;goInto(p.id,fresh,anew);},function(e){var m=(e&&e.message)||"",o=owner(),who=o?o.name:"The owner";ND.busy=0;
   if(m==="words"){if(invited(p.id)){card("invite",p,{raw:S.raw,key:S.key});return;}closeCard();say("Lares keeps a key for each level now: "+who+" gives "+p.name+" first-time words, under People.");return;}
   if(m==="owner"){closeCard();say(who+" goes in first, once: Lares guards the household in a new way.");return;}
   if(m.indexOf("bad:")===0){BAD=m.slice(4);closeCard();doorPeople();redrawPeople();say(BADT[BAD]+" Only the owner can go in, to put it right.");return;}
   if(CARD&&CARD.__on)failed(e);else say("Something went wrong: "+p.name+" is not in.");});}
-var ACT={back:function(){closeCard();},
+var ACT={back:function(){var h=CARD&&CARD.__home;closeCard();if(h&&IN)doorClose();},
   /* before there is a household, Lares can still be looked round as it opened before, with no one in and nothing sealed */
   later:function(){closeCard();goIn0(ND.front);},eye:function(t){var i=t.parentNode.querySelector("input"),on=i.type==="password";i.type=on?"text":"password";t.setAttribute("aria-pressed",String(on));t.innerHTML=svg(on?KI.shut:KI.eye);t.setAttribute("aria-label",on?"Hide it":"Show it as it is typed");},
   forgot:function(){card("recover",CARD.__p);},pass:function(){card("pass",CARD.__p);},words:function(){card("words",CARD.__p,CARD.__x);},wback:function(){var x=CARD.__x;card(x.who==="first"?"first":x.redo||"own",CARD.__p,{raw:x.raw,key:x.key,eks:x.eks});},
+  sheet:function(){card("sheet",CARD.__p,{});},sheetagain:function(){card("sheetmake",CARD.__p,{});},sheetmake:function(){paperOff();card("sheetmake",CARD.__p,{});},sheethave:function(){card("sheethave",CARD.__p,{});},sheetshow:function(){card("sheetshow",CARD.__p,CARD.__x);},
+  sheetcode:function(){var p=CARD.__p,r=readRec(p.id);if(!IN||IN.id!==p.id||!r.sheet)return;unbox(IN.key,ad("sheet",p.id),r.sheet).then(function(b){var x=b64d(JSON.parse(TD.decode(b)).x);return Promise.all([rowsOf("open",x),sheetMark(x)]);}).then(function(a){card("sheetcode",p,{rows:a[0],m:a[1]});}).then(null,failed);},
+  print:function(){paperOn(CARD.__p,CARD.__x.sh);setTimeout(function(){try{W.print();}catch(e){msg("This device could not print: write the rows by hand.",true);}},60);},
   suggest:function(){var i=CARD.querySelector('[name="p1"]'),t=i&&i.parentNode.querySelector(".sg-eye"),p=CARD.__p;if(!i)return;i.value=suggest([p?p.name:val("name")]);if(i.type==="password"&&t)ACT.eye(t);
     msg(" ");CARD.querySelector(".sg-msg").innerHTML='Write it down, then type it again, or have <button type="button" class="sg-u" data-sg="suggest">another five</button>.';var j=CARD.querySelector('[name="p2"]');if(j){j.value="";try{j.focus({preventScroll:true});}catch(e){}}},
   lvl:function(t){var x=CARD.__x;x.name=val("name");x.lvl=t.getAttribute("data-v");rekeep(x);},pw:function(t){if(t.disabled)return;var x=CARD.__x;x.name=val("name");x.pw=t.getAttribute("data-v");rekeep(x);}};
 /* the add card drawn again for a new choice, keeping what was typed */
 function rekeep(x){var o=OWNTMP;card("add",null,x);OWNTMP=o;var i=CARD.querySelector('[name="name"]');if(i){i.value=x.name||"";}}
 function failed(e){if(!CARD)return;var t=e&&e.message==="store"?"This browser's store refused the change: nothing was changed.":"Something went wrong, and nothing was changed.";
-  CARD.__busy=false;card(CARD.__mode==="check"?"check":CARD.__mode,CARD.__p,CARD.__x);msg(t,true);}
+  if(e&&e.message==="nophrase")t="Your ten words are not kept with your record: change your passkey first, and Lares gives you ten new ones.";
+  CARD.__busy=false;card(CARD.__mode,CARD.__p,CARD.__x);msg(t,true);}
 function roomName(r){var n=r;ROOMS.forEach(function(g){g.items.forEach(function(it){if(it[0]===r)n=it[1];});});return n;}
 /* ---------- going in, and coming out ---------- */
 function goInto(id,fresh,anew){var i=indexOf(id),p=person(id);closeCard();H.classList.add("sg-who-in");
   openDesk().then(function(ch){if(ch&&ch.choices)wear(ch.choices);else if(fresh||!jget(deskKey(id)))sealDesk().catch(function(){});afterIn();
     var need=id==="owner"?L.list.filter(function(q){return waits(q)==="none";}).map(function(q){return q.name;}):[];
-    say(BAD?BADT[BAD]+" See People.":anew?"Your new passkey and your new ten words are in place.":need.length?need.join(", ")+(need.length===1?" needs":" need")+" first-time words from you, once: see People."
-      :fresh?"Welcome, "+p.name+". Lares is yours, at "+LVN[p.lvl]+".":p.name+" is in, at "+LVN[p.lvl]+".");if(i>=0)goIn0(i);});}
+    say(BAD?BADT[BAD]+" See People.":anew==="sheet"?"Your recovery sheet is in place: your ten words now open your space only together with it.":anew?"Your new passkey and your new ten words are in place.":need.length?need.join(", ")+(need.length===1?" needs":" need")+" first-time words from you, once: see People."
+      :(fresh?"Welcome, "+p.name+". Lares is yours, at "+LVN[p.lvl]+".":p.name+" is in, at "+LVN[p.lvl]+".")+(p.lvl==="all"&&p.pw!=="none"&&!sheetOf(id)?" Your ten words still open your space alone: press your name, then My recovery sheet.":""));if(i>=0)goIn0(i);});}
 function wear(ch){MINE.forEach(function(k){if(k in ch)st[k]=ch[k];});if(!st.fold||typeof st.fold!=="object"||Array.isArray(st.fold))st.fold={};try{applyCollapse();}catch(e){}apply();nav();}
 /* a person's own space: their look, sealed with their own data key */
-function sealDesk(){if(!IN)return Promise.resolve();var o={v:1,choices:{}},id=IN.id,iv=rnd(12);MINE.forEach(function(k){o.choices[k]=st[k];});
-  return enc(IN.key,iv,"nexus-desk @"+id,TE.encode(JSON.stringify(o))).then(function(ct){lsSet(deskKey(id),JSON.stringify({v:1,iv:b64e(iv),ct:b64e(ct)}));});}
+function sealDesk(){if(!IN)return Promise.resolve();var o={v:1,choices:{}},id=IN.id,iv=rnd(12);MINE.forEach(function(k){o.choices[k]=st[k];});var key=IN.key;
+  return enc(key,iv,"nexus-desk @"+id,TE.encode(JSON.stringify(o))).then(function(ct){if(IN&&IN.id===id&&IN.key!==key)return sealDesk();lsSet(deskKey(id),JSON.stringify({v:1,iv:b64e(iv),ct:b64e(ct)}));});}
 var deskT=0;function sealSoon(){clearTimeout(deskT);deskT=setTimeout(function(){sealDesk().catch(function(){});},300);}
 function openDesk(){if(!IN)return Promise.resolve(null);var d=jget(deskKey(IN.id));if(!d||!d.iv)return Promise.resolve(null);
-  return dec(IN.key,b64d(d.iv),"nexus-desk @"+IN.id,b64d(d.ct)).then(function(b){return JSON.parse(TD.decode(b));}).catch(function(){return null;});}
+  var id=IN.id,key=IN.key,r=readRec(id);return unbox(key,"nexus-desk @"+id,d).then(function(u){if(r&&r.old){var q=readRec(id);delete q.old;writeRec(id,q);}return u;},function(e){if(!r||!r.old)throw e;return unbox(key,ad("old",id),r.old).then(importDek).then(function(k){return unbox(k,"nexus-desk @"+id,d).then(function(u){return deskTurn(id,k,key).then(function(){return u;});});});})
+    .then(function(b){return JSON.parse(TD.decode(b));}).catch(function(){return null;});}
 /* the app's own keep(): while someone is in, their look is sealed in their space; the device keeps in the clear only the owner's look, which the
    door wears (it is drawn before anyone is in, as Ingenium's door reads its look from the desk's clear head) */
 var keep0=keep;keep=function(){if(!IN){keep0();return;}if(isOwner())keep0();sealSoon();};
@@ -4990,7 +5140,7 @@ function row(a,ic,t,s){return '<button type="button" class="sg-row" data-sgm="'+
 function drawMenu(){var p=me();if(!p)return;var r=readRec(p.id),idle=(r&&r.idle)||15;
   MENU.innerHTML='<div class="eyebrow ink">Who is in</div><div class="title">'+esc(p.name)+'</div><p class="mhint">'+esc(LVN[p.lvl])+' · '+esc(opens(p))+(p.id==="owner"?" · the owner":"")+'</p>'
     +(p.pw==="none"?'':'<h5>Lock after time away</h5><div class="seg" role="group" aria-label="Lock after time away">'+[5,15,30].map(function(m){return '<button type="button" data-sgm="idle" data-v="'+m+'" aria-pressed="'+(idle===m)+'">'+m+' minutes</button>';}).join("")+'</div>')
-    +'<div class="sg-rows">'+(p.pw==="none"?'':row("lock",KI.lock,"Lock now","back to the door")+row("pass",KI.key,"Change my passkey","and my ten words"))+row("out",KI.out,"Sign out","no one in")+row("other",KI.swap,"Someone else","to the door")
+    +'<div class="sg-rows">'+(p.pw==="none"?'':row("lock",KI.lock,"Lock now","back to the door")+row("pass",KI.key,"Change my passkey","and my ten words")+row("sheet",KI.sheet,"My recovery sheet",sheetOf(p.id)?"marked "+sheetOf(p.id).m:"not made yet"))+row("out",KI.out,"Sign out","no one in")+row("other",KI.swap,"Someone else","to the door")
     +(p.id==="owner"?row("people",KI.people,"Manage people","the household"):"")+'</div>'
     +'<p class="mhint">Your look and your choices are kept sealed in your own space.</p>';}
 KEY.onclick=function(e){e.stopPropagation();var r=KEY.getBoundingClientRect();MENU.style.top=Math.round(r.bottom+10)+"px";MENU.style.right=Math.max(12,Math.round(innerWidth-r.right))+"px";drawMenu();
@@ -4998,7 +5148,11 @@ KEY.onclick=function(e){e.stopPropagation();var r=KEY.getBoundingClientRect();ME
 MENU.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-sgm]"):null;if(!t)return;var a=t.getAttribute("data-sgm");
   if(a==="idle"){var r=readRec(IN.id);if(r){r.idle=+t.getAttribute("data-v");r.changed=Date.now();if(!writeRec(IN.id,r)){say("This browser's store refused the change.");return;}}drawMenu();say("Lares locks after "+t.getAttribute("data-v")+" minutes away.");return;}
   MENU.classList.remove("on");
-  if(a==="lock")leave("lock",IN.id);else if(a==="out")leave("out");else if(a==="other")leave("other");else if(a==="people")room("people");else if(a==="pass"){var q=me();doorOpen(true);var i=indexOf(q.id);if(i>=0)ndSetFront(i);card("change",q,{});}});
+  if(a==="lock")leave("lock",IN.id);else if(a==="out")leave("out");else if(a==="other")leave("other");else if(a==="people")room("people");else if(a==="pass")atDoor("change");else if(a==="sheet")mySheet();});
+function atDoor(mode){var q=me();doorOpen(true);var i=indexOf(q.id);if(i>=0)ndSetFront(i);card(mode,q,{});CARD.__home=true;}
+function sheetSay(id){return sheetOf(id)?"Your ten words open your space only together with your recovery sheet.":"Your ten words open your space alone. With a recovery sheet they need a key on a second paper as well.";}
+function mySheet(){var p=me();if(p&&p.pw!=="none")atDoor(sheetOf(p.id)?"sheet":"sheetmake");}
+RA.sgSheet=mySheet;
 D.addEventListener("click",function(e){if(!MENU.classList.contains("on"))return;if(e.target.closest&&(e.target.closest("#sgMenu")||e.target.closest("#sgKey")))return;MENU.classList.remove("on");});
 D.addEventListener("keydown",function(e){if(e.key==="Escape"&&MENU.classList.contains("on")){MENU.classList.remove("on");try{KEY.focus({preventScroll:true});}catch(x){}}});
 $("dispKey").addEventListener("click",function(){MENU.classList.remove("on");});
@@ -5024,7 +5178,8 @@ RV.people=function(){if(!L||!IN)return rvPeople();var own=isOwner(),list=L.list;
     +rvNote(RS.lvl==="all"?"Every room of the side bar.":"Rooms in the side bar: "+AT[RS.lvl].map(roomName).join(", ")+".");
   var d=jget(deskKey(IN.id)),r=readRec(IN.id),bytes=d&&d.ct?b64d(d.ct).length:0;
   var mine=rvWord(rvSay("Your space is sealed with your own key: AES-GCM-256 under your own data key."),"Sealed for you","Your look and your choices, "+bytes+" bytes on this device, sealed with AES-GCM-256 under your own key"+(r&&r.kdf?", which your passkey opens ("+kdfSay(r.kdf)+").":", which this device's own key opens."))
-    +'<div class="row"><button type="button" class="key small" data-a="sgRaw">See it as the device keeps it</button></div>'+(RS.sgRaw&&d?'<div class="sg-seal">'+esc(d.ct.slice(0,120))+'…</div>':'');
+    +(r&&r.rec?rvLine(sheetOf(IN.id)?"lapis":"amber","Your recovery sheet",sheetOf(IN.id)?"marked "+sheetOf(IN.id).m:"not made yet",rvSay(sheetSay(IN.id))):"")
+    +'<div class="row">'+(r&&r.rec?'<button type="button" class="key small" data-a="sgSheet">'+(sheetOf(IN.id)?"My recovery sheet":"Make my recovery sheet")+'</button>':'')+'<button type="button" class="key small" data-a="sgRaw">See it as the device keeps it</button></div>'+(RS.sgRaw&&d?'<div class="sg-seal">'+esc(d.ct.slice(0,120))+'…</div>':'');
   var door=rvWord('data-a="door"',"Each person on the door","Lares opens on its door, with a star for each person and how they open. The household's list is signed with the owner's key, so only the owner adds someone or changes a level, and each level has a key of its own.")
     +'<div class="row"><button type="button" class="key small" data-a="door">Open the door</button></div>';
   return rvHead("people",{real:1,now:1,lede:"The household: each person with a space of their own, sealed with their own key, at the level you give them.",stage:"The sign-in, the people and their levels are real. What the other rooms show is still the example home.",
@@ -5065,7 +5220,8 @@ var forget0=RA.forget;RA.forget=function(t){if(IN&&!isOwner())return;if(IN&&RS.f
 /* Security: its sign-in panel says what is so */
 var rvSec0=RV.security;RV.security=function(){var h=rvSec0();if(!IN)return h;var p=me(),r=readRec(IN.id),n=L.list.length,t=D.createElement("template");t.innerHTML=h;var s=t.content.querySelector("#rv-sign");
   if(s){qa(".svc",s).forEach(function(e){e.remove();});s.insertAdjacentHTML("beforeend",(p.pw==="none"?rvLine("pearl","No passkey",p.name+" opens straight away",rvSay("Anyone at this device can go in as "+p.name+". What "+p.name+" keeps is sealed with this device's key.")):
-      rvLine("lapis","Your passkey","opens your space on this device",rvSay("Your passkey opens your space. It is never kept: only what it seals is."))+rvLine("lapis","Your passphrase","ten words, kept on paper",rvSay("Your ten words open your space if your passkey is forgotten, once: Lares then gives you ten new ones. Keep them on paper, at home.")))
+      rvLine("lapis","Your passkey","opens your space on this device",rvSay("Your passkey opens your space. It is never kept: only what it seals is."))+rvLine("lapis","Your passphrase","ten words, kept on paper",rvSay("Your ten words open your space if your passkey is forgotten, once: Lares then gives you ten new ones. Keep them on paper, at home."))
+      +rvLine(sheetOf(IN.id)?"lapis":"amber","Your recovery sheet",sheetOf(IN.id)?"marked "+sheetOf(IN.id).m+", asked for with the words":"not made yet",rvSay(sheetSay(IN.id))))
     +rvLine("lapis","Each person's own",n+(n===1?" person, with their own key":" people, each with their own key"),rvSay("Each person's space is sealed with their own data key."))
     +rvLine("lapis","Each level's own","three levels, each with a key",rvSay("A room opens only to one who holds the key of its level. When someone is removed or brought down a level, the keys change."))
     +rvLine(BAD?"amber":"lapis","The household's list",BAD?"not as you signed it":L.v===2?"signed, number "+L.n:"signed",rvSay(BAD?BADT[BAD]+" See People.":"The list is signed with the owner's key, and its number only grows, so an older list put back is found."))
@@ -5147,8 +5303,8 @@ var GD=[
   ["example",6,"What is an example","And what is real.",["This build shows an example home: its devices, sizes and times are invented. Lares' services (the copies, the files, the tunnel, the models) are being built, stage by stage. Nothing pressed in a room reaches your devices; the mark Example home says so in each room.",
     "What is real: the look, the door, the sign-in with its people and their levels, the Guide and the tour, the sounds, and every choice under Display and Settings."],""],
   ["data",6,"Your data","What Lares keeps, and where.",["Lares runs on this device alone. It keeps your choices here (the look, the door, the sound) and sends nothing anywhere. Settings, This device, forgets them.",
-    "A passkey has twelve characters or more, and Lares refuses one that is easily guessed; it can suggest five words instead. Your ten words open your space once, if the passkey is forgotten: Lares then gives you ten new ones. Lose both, and nothing can open your space.",
-    "Once Lares is made yours, each person's own look and choices are sealed in a space of their own, with a key of their own that only their passkey (or their ten words) opens. The household's list, signed with the owner's key, stays on this device until the owner removes each person. Each person's place in the tour is kept with their look."],""]];
+    "A passkey has twelve characters or more, and Lares refuses one that is easily guessed; it can suggest five words instead. Your ten words open your space once, if the passkey is forgotten: Lares then gives you ten new ones. With a recovery sheet, they open it only together with a key on a second paper. Lose your passkey and either paper, and nothing can open your space.",
+    "Once Lares is made yours, each person's own look and choices are sealed in a space of their own, with a key of their own that only their passkey (or their ten words, with their recovery sheet once they have made one) opens. The household's list, signed with the owner's key, stays on this device until the owner removes each person. Each person's place in the tour is kept with their look."],""]];
 /* the tour's stop for each part, where it has one */
 var GDS={door:"top.knot",top:"top.bar",side:"side.bar",home:"home.words",sphere:"home.sphere",backups:"keep.backups",files:"keep.files",storage:"keep.storage",photos:"keep.photos",
   devices:"join.devices",people:"join.people",away:"join.away",services:"join.services",models:"join.models",alerts:"watch.alerts",record:"watch.record",security:"watch.security",
@@ -5244,7 +5400,7 @@ var GTS=[
     b:function(){var p=me();return "Your name, "+p.name+", in the top bar. Press it to lock Lares, sign out, or let someone else in"+(p.pw!=="none"?", and to choose how soon Lares locks itself after time away":"")+".";},
     demo:function(){if(!MENU.classList.contains("on"))KEY.click();},after:function(){MENU.classList.remove("on");}},
   {k:"you.first",c:"you",room:null,when:function(){return !IN&&!L;},sel:"#brand",t:"Make Lares yours",
-    b:"Press the knot, then You on the door: choose your name and a passkey of twelve characters or more, and keep the ten words you are given, for the day a passkey is forgotten. Lares is then yours: you are its owner, and you add each person of the household."},
+    b:"Press the knot, then You on the door: choose your name and a passkey of twelve characters or more, and keep the ten words you are given, for the day a passkey is forgotten. Lares is then yours: you are its owner, and you add each person of the household. Then press your name, and make your recovery sheet: a second paper, without which the ten words open nothing."},
   {k:"yours.display",c:"yours",room:null,sel:function(){var m=$("menu");return m.classList.contains("on")?m:$("dispKey");},t:"Display",before:gtUnfoldTop,
     b:function(){return "How Lares looks: the palette, the light, "+(L&&!isOwner()?"":"the door, ")+"the logo, the stone, the gold, the motion and the sound."+(L?" Each person's look is their own, kept in their own space.":" Every choice is kept on this device.");},
     demo:function(){if(innerWidth>600&&!$("menu").classList.contains("on"))rvDisplay();},after:function(){$("menu").classList.remove("on");}},
@@ -5444,7 +5600,8 @@ function gdOpenKey(g){var k=g[5];if(!k)return "";
   if(!gtReach(k))return "";return '<button type="button" class="key small" data-go="'+k+'">'+ico(rPath(k))+'Open '+esc(roomName(k))+'</button>';}
 /* a room this person's level does not reach */
 function gdFar(g){var k=g[5],p=IN&&me();return !!(p&&k&&k!=="door"&&k!=="display"&&!gtReach(k));}
-var GDN=[["0.12","The sign-in made stronger","23 December 2026: each level of access has a key of its own, and a room opens only to one who holds it; someone new goes in the first time with five words from the owner; the household's list is numbered, so an older one put back is found, and the owner can put the right one back; a passkey has twelve characters or more, and one easily guessed is refused; the ten words are spent once used; each guess at a passkey is made far slower (Argon2id); and the page may run only its own scripts and connect to nothing."],
+var GDN=[["0.13","The recovery sheet","23 December 2026: a second paper with a key of its own, made on your device, shown once and kept nowhere. Once you make it (press your name, then My recovery sheet), your ten words open your space only together with it, so one lost paper opens nothing. One sheet serves all your devices, by its open code. And whenever a passkey, the ten words or the sheet changes, Lares seals your space with a new key, so an older copy of its files opens nothing kept since."],
+  ["0.12","The sign-in made stronger","23 December 2026: each level of access has a key of its own, and a room opens only to one who holds it; someone new goes in the first time with five words from the owner; the household's list is numbered, so an older one put back is found, and the owner can put the right one back; a passkey has twelve characters or more, and one easily guessed is refused; the ten words are spent once used; each guess at a passkey is made far slower (Argon2id); and the page may run only its own scripts and connect to nothing."],
   ["0.11","Nexus is now Lares","14 December 2026: the app is called Lares, the household's own, everywhere: in its window, on its door, in this Guide, in its installers and on its pages on GitHub. The name is no longer a choice in Display or Settings, and Devices gives its Latin name, Lares, to the app. The people, the passkeys and the choices kept on each device stay as they were."],
   ["0.10","The ten words checked one by one, and Caps Lock","14 December 2026: when the ten words open nothing, each is checked, and a word that is not one of Lares' words is named by its number, with the nearest word; a phrase of more or fewer than ten words is told by its count; and a note says when Caps Lock is on."],
   ["0.9","The Guide as a page of its own, and the tour","6 December 2026: the Guide as a page of its own, the tour's chapters in an open golden book and a part for every room under divider tabs; and the guided tour, which walks through Lares itself."],
