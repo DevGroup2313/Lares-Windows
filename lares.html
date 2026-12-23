@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cwJdJDWqOff62u2tZASEhoHPOgsTyJ6UNQp+8ITsGK0=' 'sha256-oJrolxRpfrlh6ntqIwRty8Ytyd1cmTmyHcX1voGI+oQ=' 'sha256-dMv4OxjcPEdOGsliI3G5y+DK1o2xXshpYA4ih1ryka8=' 'sha256-YzUjOUw7Uo1r0MbhqN4/4noOtLxPySVDSRy86Xbgfcg=' 'sha256-uVri/xOudRwjq4GVURL1MUlkiYnMlfgkKAl+/A1dtdE='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lares</title><meta name="version" content="0.12"><meta name="lares-build" content="0.12"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
+<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cwJdJDWqOff62u2tZASEhoHPOgsTyJ6UNQp+8ITsGK0=' 'sha256-oJrolxRpfrlh6ntqIwRty8Ytyd1cmTmyHcX1voGI+oQ=' 'sha256-dMv4OxjcPEdOGsliI3G5y+DK1o2xXshpYA4ih1ryka8=' 'sha256-YzUjOUw7Uo1r0MbhqN4/4noOtLxPySVDSRy86Xbgfcg=' 'sha256-rcLHthe04oDOHZPh0SOVhiEu41aYOhDgZmxCZXzsZ+k='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lares</title><meta name="version" content="0.12"><meta name="lares-build" content="0.12"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
 Doc Garamond, in regular, semibold and italic, made from Cormorant, version 4.001; and Doc Capitals, made from Cinzel,
 version 2.000. In the styles below they are called "Nx Serif" and "Nx Caps". Both are under the SIL Open Font License,
 version 1.1, which follows in full for each, with each one's copyright notice, so that the letters never travel without
@@ -4803,7 +4803,9 @@ function busy(t){if(!CARD)return;CARD.__busy=true;var k=CARD.querySelector(".sg-
 function val(n){var i=CARD&&CARD.querySelector('[name="'+n+'"]');return i?i.value:"";}
 /* as a new passkey is typed, what Lares makes of it is said under the fields */
 function passWatch(c,p){var i=c.querySelector('[name="p1"]');if(!i)return;var m=c.querySelector(".sg-msg");function hint(){if(m)m.innerHTML=SUG;}hint();
-  i.addEventListener("input",function(){if(!i.value){msg("");hint();return;}msg(passWeak(i.value,[p?p.name:val("name")])||"A good passkey.");});}
+  i.addEventListener("input",function(){if(!i.value){msg("");hint();return;}var w=passWeak(i.value,[p?p.name:val("name")]);msg(w||"A good passkey.");if(w)offer();});}
+/* a passkey found weak: the words that say so end with the way out */
+function offer(){var m=CARD&&CARD.querySelector(".sg-msg");if(m)m.insertAdjacentHTML("beforeend",' <button type="button" class="sg-u" data-sg="suggest">Suggest five words</button>');}
 var PWPH="12+ characters",SUG='Or have Lares <button type="button" class="sg-u" data-sg="suggest">suggest five words</button>.';
 function two2(a,b){return '<div class="sg-two">'+fld(a,"p1","password","new-password",PWPH)+fld(b,"p2","password","new-password","")+'</div>'+MSG;}
 function chips(w){return '<ol class="sg-words">'+w.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>';}
@@ -4849,7 +4851,7 @@ var VIEW={
   notOwner:function(p,x){var o=owner();return '<h3>Someone new</h3><p class="sg-lede">Only the owner adds someone to the household. Ask '+esc(o?o.name:"the owner")+'.</p>'+keys("Back");},
   switch:function(p,x){var m=me();return head(p)+'<p class="sg-lede">'+esc(m.name)+' is in now. To go in as '+esc(p.name)+', '+esc(m.name)+' signs out first.</p>'+keys("Sign out and go on",["Back"]);},
   wait:function(p,x){return head(p)+'<p class="sg-lede">Five wrong passkeys in a row. Wait half a minute, then try again.</p>'+MSG+keys("Try again",["Back"]);}};
-function passOk(names){var a=val("p1"),b=val("p2"),w=passWeak(a,names);if(w){msg(w,true);return null;}if(a!==b){msg("The two passkeys are not the same.",true);return null;}return a;}
+function passOk(names){var a=val("p1"),b=val("p2"),w=passWeak(a,names);if(w){msg(w,true);offer();return null;}if(a!==b){msg("The two passkeys are not the same.",true);return null;}return a;}
 function nameOk(n,self){n=String(n||"").replace(/\s+/g," ").trim();if(!n){msg("A name, please.",true);return null;}if(n.length>MAXN){msg("A name of 24 characters at most.",true);return null;}
   if(L&&L.list.some(function(q){return q.id!==self&&q.name.toLowerCase()===n.toLowerCase();})||/^someone else$/i.test(n)){msg("That name is on the door already.",true);return null;}return n;}
 function two(){var a=1+Math.floor(Math.random()*N_WORDS),b;do{b=1+Math.floor(Math.random()*N_WORDS);}while(b===a);return a<b?[a,b]:[b,a];}
