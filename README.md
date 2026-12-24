@@ -162,7 +162,7 @@ How it keeps what it keeps: each person has a random data key of 32 bytes, wrapp
 | Mac | The security chip, through CryptoKit. A Mac without one keeps the key as before | It does not ask |
 | Windows | Windows' own data protection, tied to the Windows account | It does not ask |
 
-What this does not do: on Windows, a program running in the same account can ask Windows for the same opening. On any device, a program that has taken over the system, or a person who holds it while Lares is open, sees what its user sees. And what an older copy of Lares' files held on its own day still opens with what opened it on that day.
+What this does not do: on a Mac or a Windows computer, another program running in the same account, and able to read Lares' files, can ask the computer for the same opening (on a Mac this was tried: `tests/enclave_next.py` in Lares-Mac). It is also what lets the next version of Lares open what this one sealed. On a phone or a tablet the system keeps each app's files from the others. On any device, a program that has taken over the system, or a person who holds it while Lares is open, sees what its user sees. And what an older copy of Lares' files held on its own day still opens with what opened it on that day.
 
 How it was tried: `tests/check_store.js` stands a device made of software round the page and attacks the files as one who copies or writes them would, and stops Lares after every single writing. The real stores are tried in GitHub's cloud: Windows' own on Windows, Android's on an emulator, and Apple's on a Mac and in the iPhone simulator, as far as those machines have one. Nothing here has yet been tried on a real telephone or tablet.
 
