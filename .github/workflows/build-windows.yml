@@ -17,6 +17,7 @@ on:
       - 'lares.html'
       - 'lares_app.py'
       - 'lares_keys.py'
+      - 'lares_vault.py'
       - 'lares_win.spec'
       - 'lares.ico'
       - 'app.json'

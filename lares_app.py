@@ -30,11 +30,12 @@ import traceback
 import urllib.request
 
 import lares_keys
+import lares_vault
 
 APP_NAME = "Lares"
 PAGE = "lares.html"
 PORT0 = 17986          # Lares' own port (Phaistos uses 17973), and the nine after it if it is taken
-VERSION = "0.14"
+VERSION = "0.15"
 # 0.11: the folder of the settings keeps the name the app had until 0.10, so that what Nexus kept there is what Lares finds
 DATA_NAME = "Nexus"
 PAPER = "#EEF2FB"      # the window's colour while the page opens: the page's own day paper
@@ -166,7 +167,8 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
 
 
 class Bridge:
-    """The narrow way between the page and this program (0.14), for a hardware key and nothing else.
+    """The narrow way between the page and this program: for a hardware key (0.14), for the computer's own protected store
+    (0.15: what is asked of it begins with "vault."), and for nothing else.
 
     pywebview lets a page call what it is given by name, and reach through it by its names' names. So it is given one
     function, _key, and an object through which nothing else can be reached. That function's name begins with a line, so
@@ -184,6 +186,7 @@ class Bridge:
     def __init__(self, url):
         self.url, self.win, self.anew = url, None, 0
         self.keys = lares_keys.Keys(lambda what: self.say("keyTell", what))
+        self.vault = lares_vault.Vault()
         ask = self.ask
 
         class Only:
@@ -255,7 +258,10 @@ class Bridge:
 
     def ask(self, op=None, arg=None, n=None, *more):
         if type(n) is int and not more and self.ours():
-            self.say("keyBack", n, self.keys.ask(op, arg))
+            if isinstance(op, str) and op.startswith("vault."):
+                self.say("keyBack", n, self.vault.ask(op[6:], arg))
+            else:
+                self.say("keyBack", n, self.keys.ask(op, arg))
 
 
 def serve():
@@ -311,6 +317,9 @@ def selftest(out):
         # 0.14: a hardware key, for whoever chooses one: the page's part, this program's part, and the computer's own service
         res["keycard_ok"] = "function hwOpen(" in text and "nexus-key @" in text and "SG.keyBack=" in text and dir(Bridge("").api) == []
         res["keycard"] = lares_keys.selftest()
+        # 0.15: the computer's own protected store, for those who open straight away
+        res["store_ok"] = "function storeRaw(" in text and "function moveIn(" in text and "function hereOpen(" in text
+        res["store"] = lares_vault.selftest()
         res["foreign_host_refused"] = fetch(base + "/" + PAGE, host="example.org")[0] == 421
         res["other_files_refused"] = fetch(base + "/lares_app.py")[0] == 404
         try:
@@ -324,7 +333,7 @@ def selftest(out):
                 res["window_kind"] = "winforms (WebView2)"
         except Exception as e:
             res["webview_error"] = "%s: %s" % (type(e).__name__, e)
-        res["ok"] = (code == 200 and res["title_ok"] and res["sound_ok"] and res["drawing_ok"] and res["signin_ok"] and res["guide_ok"] and res["words_ok"] and res["one_name"] and res["rules_ok"] and res["keys_ok"] and res["sheet_ok"] and res["keycard_ok"]
+        res["ok"] = (code == 200 and res["title_ok"] and res["sound_ok"] and res["drawing_ok"] and res["signin_ok"] and res["guide_ok"] and res["words_ok"] and res["one_name"] and res["rules_ok"] and res["keys_ok"] and res["sheet_ok"] and res["keycard_ok"] and res["store_ok"] and res["store"]["ok"]
                      and res["foreign_host_refused"] and res["other_files_refused"] and "webview_error" not in res)
         httpd.shutdown()
     except Exception as e:
