@@ -29,10 +29,12 @@ import time
 import traceback
 import urllib.request
 
+import lares_keys
+
 APP_NAME = "Lares"
 PAGE = "lares.html"
 PORT0 = 17986          # Lares' own port (Phaistos uses 17973), and the nine after it if it is taken
-VERSION = "0.13"
+VERSION = "0.14"
 # 0.11: the folder of the settings keeps the name the app had until 0.10, so that what Nexus kept there is what Lares finds
 DATA_NAME = "Nexus"
 PAPER = "#EEF2FB"      # the window's colour while the page opens: the page's own day paper
@@ -163,6 +165,78 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
     allow_reuse_address = os.name != "nt"
 
 
+class Bridge:
+    """The narrow way between the page and this program (0.14), for a hardware key and nothing else.
+
+    pywebview lets a page call what it is given by name, and reach through it by its names' names. So it is given one
+    function, _key, and an object through which nothing else can be reached. That function's name begins with a line, so
+    pywebview makes no copy of it in the page (it would need a way of running text that the page's own rules forbid): the
+    page asks by pywebview's own call, and the answer goes back to SG.keyBack. pywebview's way of answering, which needs
+    the same forbidden thing, is put out of use for this window: Lares has never used it.
+    """
+
+    def __init__(self, url):
+        self.url, self.win = url, None
+        self.keys = lares_keys.Keys(lambda what: self.say("keyTell", what))
+        ask = self.ask
+
+        class Only:
+            __slots__ = ()
+
+            def __getattribute__(self, name):
+                raise AttributeError(name)
+
+            def __call__(self, *a):
+                return ask(*a)
+        only = Only()
+
+        class Api:
+            __slots__ = ()
+
+            def __dir__(self):
+                return []
+
+            def __getattribute__(self, name):
+                if name == "_key":
+                    return only
+                raise AttributeError(name)
+        self.api = Api()
+
+    def join(self, win):
+        self.win = win
+        win.evaluate_js = lambda *a, **k: None
+        win.events.loaded += self.hello
+
+    def ours(self):
+        """Whether the window shows Lares' own page, and not something else that has come into it."""
+        try:
+            at = self.win.get_current_url() or ""
+        except Exception:
+            return False
+        return at.split("#", 1)[0].split("?", 1)[0] == self.url
+
+    def hello(self, *a):
+        # each time the page starts (it does so when it locks): what the page before it watched is left, and this one is told
+        self.keys.rest()
+        self.say("keyReader", {"on": True})
+
+    def say(self, name, *args):
+        """Something said to the page, never waited for."""
+        js = "window.__sg&&window.__sg.%s&&window.__sg.%s(%s)" % (name, name, ",".join(json.dumps(a) for a in args))
+
+        def go():
+            try:
+                if self.ours():
+                    self.win.run_js(js)
+            except Exception as e:
+                log("the page could not be told %s (%s)" % (name, type(e).__name__))
+        threading.Thread(target=go, daemon=True).start()
+
+    def ask(self, op=None, arg=None, n=None, *more):
+        if type(n) is int and not more and self.ours():
+            self.say("keyBack", n, self.keys.ask(op, arg))
+
+
 def serve():
     """Starts the page's server on loopback. Returns (server, port)."""
     handler = functools.partial(Handler, directory=here())
@@ -213,6 +287,9 @@ def selftest(out):
         res["keys_ok"] = "function LaresArgon2()" in text and "nexus-level " in text and "PBKDF2" in text
         # 0.13: the recovery sheet, and the seal that needs it as well as the ten words
         res["sheet_ok"] = "function newSheet(" in text and "nexus-two @" in text and "function remake(" in text
+        # 0.14: a hardware key, for whoever chooses one: the page's part, this program's part, and the computer's own service
+        res["keycard_ok"] = "function hwOpen(" in text and "nexus-key @" in text and "SG.keyBack=" in text and dir(Bridge("").api) == []
+        res["keycard"] = lares_keys.selftest()
         res["foreign_host_refused"] = fetch(base + "/" + PAGE, host="example.org")[0] == 421
         res["other_files_refused"] = fetch(base + "/lares_app.py")[0] == 404
         try:
@@ -226,7 +303,7 @@ def selftest(out):
                 res["window_kind"] = "winforms (WebView2)"
         except Exception as e:
             res["webview_error"] = "%s: %s" % (type(e).__name__, e)
-        res["ok"] = (code == 200 and res["title_ok"] and res["sound_ok"] and res["drawing_ok"] and res["signin_ok"] and res["guide_ok"] and res["words_ok"] and res["one_name"] and res["rules_ok"] and res["keys_ok"] and res["sheet_ok"]
+        res["ok"] = (code == 200 and res["title_ok"] and res["sound_ok"] and res["drawing_ok"] and res["signin_ok"] and res["guide_ok"] and res["words_ok"] and res["one_name"] and res["rules_ok"] and res["keys_ok"] and res["sheet_ok"] and res["keycard_ok"]
                      and res["foreign_host_refused"] and res["other_files_refused"] and "webview_error" not in res)
         httpd.shutdown()
     except Exception as e:
@@ -235,6 +312,15 @@ def selftest(out):
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(res, fh, indent=2)
     return 0 if res["ok"] else 1
+
+
+def window(url):
+    """Lares' window, with the one narrow way from its page to this program."""
+    import webview
+    bridge = Bridge(url)
+    bridge.join(webview.create_window(APP_NAME, url, width=1280, height=860, min_size=(900, 620),
+                                      background_color=PAPER, text_select=True, js_api=bridge.api))
+    return bridge.win
 
 
 def main():
@@ -251,8 +337,7 @@ def main():
         log("the page's server could not start", traceback.format_exc())
         raise
     url = "http://127.0.0.1:%d/%s" % (port, PAGE)
-    webview.create_window(APP_NAME, url, width=1280, height=860, min_size=(900, 620),
-                          background_color=PAPER, text_select=True)
+    window(url)
     # 0.12: the web view's own inspection tools stay shut, and it saves no file (pywebview's defaults, said here so that they stay)
     webview.settings["ALLOW_DOWNLOADS"] = False
     webview.settings["OPEN_DEVTOOLS_IN_DEBUG"] = False

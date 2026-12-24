@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cwJdJDWqOff62u2tZASEhoHPOgsTyJ6UNQp+8ITsGK0=' 'sha256-oJrolxRpfrlh6ntqIwRty8Ytyd1cmTmyHcX1voGI+oQ=' 'sha256-dMv4OxjcPEdOGsliI3G5y+DK1o2xXshpYA4ih1ryka8=' 'sha256-YzUjOUw7Uo1r0MbhqN4/4noOtLxPySVDSRy86Xbgfcg=' 'sha256-ekQotgaDXqkS1R/ku6PLCUDT1uZXbbtcu56gjaaabpU='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lares</title><meta name="version" content="0.13"><meta name="lares-build" content="0.12"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
+<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cwJdJDWqOff62u2tZASEhoHPOgsTyJ6UNQp+8ITsGK0=' 'sha256-oJrolxRpfrlh6ntqIwRty8Ytyd1cmTmyHcX1voGI+oQ=' 'sha256-dMv4OxjcPEdOGsliI3G5y+DK1o2xXshpYA4ih1ryka8=' 'sha256-YzUjOUw7Uo1r0MbhqN4/4noOtLxPySVDSRy86Xbgfcg=' 'sha256-gIal9vKk9nHBKgIwBP9Hsm7gw9jFh0qtxrA9McVokLs='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lares</title><meta name="version" content="0.14"><meta name="lares-build" content="0.12"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
 Doc Garamond, in regular, semibold and italic, made from Cormorant, version 4.001; and Doc Capitals, made from Cinzel,
 version 2.000. In the styles below they are called "Nx Serif" and "Nx Caps". Both are under the SIL Open Font License,
 version 1.1, which follows in full for each, with each one's copyright notice, so that the letters never travel without
@@ -964,6 +964,16 @@ html[data-mode="night"] .sg-ph{border-bottom-color:rgba(214,176,98,.42)}
 .sg-code li::before{counter-increment:c;content:counter(c);font:600 11px/1 var(--sans);letter-spacing:0;color:#8a6414}
 html[data-mode="night"] .sg-code li::before{color:#d9b46a}
 .sg-paper:not(.open) .sg-code{-webkit-user-select:none;user-select:none}
+.sg-hk{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.sg-hk li{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:14px;color:#1c2a55;background:linear-gradient(#ffffff,#eef2fb);box-shadow:inset 0 0 0 1px rgba(168,128,44,.36),0 1px 0 rgba(255,255,255,.8) inset,0 4px 10px rgba(38,52,92,.1)}
+.sg-hk svg{width:21px;height:21px;flex:0 0 auto;stroke:#8a6414;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sg-hk div{flex:1 1 auto;min-width:0}.sg-hk b{display:block;font:600 15px/1.25 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg-hk small{font:500 12px/1.35 var(--sans);color:#4a5578}
+.sg-hk .sg-u{flex:0 0 auto;font:600 12.5px/1 var(--sans)}
+html[data-mode="night"] .sg-hk li{color:#f3e3bd;background:linear-gradient(#1b2547,#101831);box-shadow:inset 0 0 0 1px rgba(214,176,98,.34),inset 0 1px 0 rgba(255,226,170,.12),0 6px 14px rgba(0,0,0,.36)}
+html[data-mode="night"] .sg-hk svg{stroke:#d9b46a}html[data-mode="night"] .sg-hk small{color:#b9c2de}
+.sg-steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px;font:500 13px/1.45 var(--sans);color:var(--ink1)}
+.sg-steps li{position:relative;padding:0 0 0 24px}.sg-steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;font:600 17px/1.1 var(--serif);color:#8a6414}
+html[data-mode="night"] .sg-steps li::before{color:#d9b46a}
 .sg-in.sg-tall{height:auto;padding:9px 12px}
 .sg-tall textarea{flex:1 1 auto;min-width:0;height:84px;border:0;outline:0;resize:none;padding:0;background:transparent;color:var(--ink1);font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.04em;text-transform:uppercase;scrollbar-width:none}
 .sg-tall textarea::-webkit-scrollbar{display:none}
@@ -1349,7 +1359,7 @@ html[data-motion="minimal"] .gx-tab{transition:none}
       </div>
     </div>
     <div id="room" hidden></div>
-    <footer class="foot" id="foot"><span class="fw"><span id="footName">LARES</span> · <span id="footVer">0.13</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
+    <footer class="foot" id="foot"><span class="fw"><span id="footName">LARES</span> · <span id="footVer">0.14</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
   </main>
 </div>
 <div class="slab menu" id="menu" role="dialog" aria-label="Display">
@@ -1438,7 +1448,7 @@ html[data-motion="minimal"] .gx-tab{transition:none}
       <p class="nd-tour">New here? <button type="button" class="key small" data-nd-tour>Take the tour</button><button type="button" class="key small" data-nd-guide>Read the Guide</button></p>
       <label class="nd-straight"><span class="eswitch"><input type="checkbox" data-nd-straight><span class="etrack"></span></span><span>Open straight to the app from now on</span></label>
     </div>
-    <footer class="foot nd-foot" id="ndFoot"><span class="fw"><span id="ndWord">LARES</span> · <span id="ndVer">0.13</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
+    <footer class="foot nd-foot" id="ndFoot"><span class="fw"><span id="ndWord">LARES</span> · <span id="ndVer">0.14</span></span><i>Designed and built by Yannie D. Forest</i><small>© 2026 Yannie D. Forest. All rights reserved.</small></footer>
   </section>
 </div>
 <script>/* before the page is first drawn: the door stays shut for anyone who chose to open straight to the app, and shows the door chosen */
@@ -4061,6 +4071,7 @@ var GUIDE=[["home","Home","The whole house at a glance.",["Home shows the sphere
   ["keys","Keys on the keyboard","For those who use the keyboard.",["F1 opens this Guide. Escape closes About and Display. Tab moves from key to key, and Enter or Space presses the key in hand. On the sphere, the left and right arrows turn it."]],
   ["example","What is an example","And what is real.",["This build shows an example home: its devices, sizes and times are invented. Lares' services (the copies, the files, the tunnel, the models) are being built, stage by stage. Nothing pressed in a room reaches your devices; the mark Example home says so in each room.","What is real: the look, the door, the sign-in with its people and their levels, the sounds, and every choice under Display and Settings."]],
   ["data","Your data","What Lares keeps, and where.",["Lares runs on this device alone. It keeps your choices here (the look, the door, the sound) and sends nothing anywhere. Settings, This device, forgets them.","A passkey has twelve characters or more, and Lares refuses one that is easily guessed; it can suggest five words instead. Your ten words open your space once, if the passkey is forgotten: Lares then gives you ten new ones. With a recovery sheet, they open it only together with a key on a second paper. Lose your passkey and either paper, and nothing can open your space.",
+    "On a Mac or a Windows computer you may also use a hardware key, a small device you carry; Lares never needs one. Once you add it (press your name, then My hardware keys), your passkey opens your space only with the key in the computer and its PIN, and taking the key out locks Lares. Add a second key, and keep it elsewhere. Should you lose them, your ten words and your recovery sheet open your space together.",
     "Once Lares is made yours, each person's own look and choices are sealed in a space of their own, with a key of their own that only their passkey (or their ten words, with their recovery sheet once they have made one) opens. The household's list, signed with the owner's key, stays on this device until the owner removes each person."]]];
 /* each part's sign: the room's own where there is one, else a plain drawing of the part */
 var GICO={home:rPath("home"),sphere:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3.2 3 3.2 15 0 18",door:RI.door,top:"M3 5h18v5H3zM6 7.5h.01M3 14h18M3 18h12",
@@ -4496,7 +4507,10 @@ window.__nx={st:st,sphere:function(){return sphere;},pick:pick,room:room,apply:a
    makes each guess slow for one who has copied the files. What this cannot do, said plainly: one who can write every file Lares keeps can
    still empty it, or put the whole of an earlier day back; they gain no key by it that they did not have that day.
    From 0.13 (her words, the same day: "Build with recovery"): a recovery sheet, a second
-   paper with a key of its own, without which the ten words open nothing; and a new data key whenever a way in changes. ---- */
+   paper with a key of its own, without which the ten words open nothing; and a new data key whenever a way in changes.
+   From 0.14 (her words, the same day: "without the requirement for hardware keys but offer the option for them to be implemented when the user is
+   prepared"): hardware keys, on a Mac or a Windows computer, for whoever chooses to use one; and the ways in, sealed with the record, so that one
+   who can write its files cannot take a way away unseen. ---- */
 (function(){
 var SG=W.__sg={},P="nexus-signin",LIST=P+"-people",TE=new TextEncoder(),TD=new TextDecoder();
 var WORDS="actor adobe agate agent alarm album alley anchor angle ankle anvil apple apron arbor arena argon armor arrow ash aspen atlas auburn autumn award axle badge bagel baker bamboo banjo barley barn basil basket baton beak bean beard beaver bell belt bench berry bishop bison blade blanket blaze bloom blossom boat bolt bonnet book booth border bottle bowl box brass bread breeze brick bridge bugle bulb bundle burrow cabin cable cactus cake candle canoe canvas canyon cape carbon card carpet carrot castle cedar cellar chalk chapel cherry chime cider cinder circle citrus clay cloak clock cloud clover coach coast cobalt coin collar comet compass copper coral cord cork cotton cradle crane crate crayon creek crest crown crumb crystal cup curtain cushion cymbal dancer dawn deer delta denim desert dial dinner dolphin dome donkey door dough dragon drawer drum duck dune dust eagle earth easel eclipse eel elbow elder elm ember emerald ermine essay evening ewe fable falcon farm fence fennel fern ferry fiddle field finch flag flame flask fleece flint flock flour flute fog forest fork fossil fox frame freckle fudge gable galaxy garden garlic gate gazelle gem giant ginger glacier glass globe glove goblet goose gourd grain granite grape grass grove guitar gull hammer harbor harp harvest hatch hazel heather hedge helmet heron hill hinge honey hook horizon horn horse hotel hour hummer ice igloo ink inlet iris iron ivory ivy jacket jade jar jasmine jelly jigsaw juniper kayak kernel kettle key kite kitten knot koala label lace ladder ladle lagoon lamp lantern lark latch laurel lava lawn ledger lemon lens lentil letter lever lilac linen lion lizard lobster locket lodge loft lotus lute lynx magnet mango mantle maple marble marsh mask meadow medal melon mesa meteor mint mirror mitten moat monkey moose morning moss moth motor mug mule mural music napkin nectar needle nest net newt nickel night north notch nutmeg oak oar oasis oat octave olive onion opal orange orbit organ oven owl oyster paddle page paint palace panda pansy paper parcel parrot patch pebble pedal pelican pencil penguin pepper petal pewter piano picnic pier pigeon pillow pilot pine pistol plaster plate plum pocket poem pond pony poppy porch potato pouch prairie prism pudding pumpkin puppet puzzle quail quartz quiver rabbit radio raft rain raisin raven reed ribbon rice ring river road robin rocket roof rope rowan ruby rudder rug saddle sage sail salt satin saucer scarf school scroll seal shadow shawl sheep shield ship shore shovel silk skate sketch skirt sled sleeve slipper snail soap sofa spade sparrow spice spider spindle spoon spring spruce stable stair stamp star steel stem stone stool stove straw string summer sun swan sweater sword syrup table tailor tassel teapot temple tent thimble thistle thread thunder ticket tiger timber tin toast tomato torch tower train tray tree tribe trout tulip tunnel turnip turtle twig uncle unicorn valley vase velvet vessel vine volcano voyage wafer wallet walnut walrus wand warren water wave weaver wedge whale wheat wheel whistle willow winter wire wolf wood wool wren yacht yarn yew yogurt zebra zenith zephyr zinc zipper".split(" "),MIN_PW=12,N_WORDS=10,N_FIRST=5,MARK=P+"-mark",CHECK="nexus-lock-check v1",MAXP=5,MAXN=24;
@@ -4511,7 +4525,8 @@ var KI={key:"M14.5 9.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM13.2 12.7L20 19.5M17
   shut:"M3 3l18 18M10.6 5.6c.5-.1.9-.1 1.4-.1 6.4 0 10 6.5 10 6.5a17 17 0 0 1-3.1 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
   lock:"M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z",out:"M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",swap:"M7 7h11l-3-3M17 17H6l3 3",
   people:"M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M16 11a2.5 2.5 0 1 0 0-5M18 14.5c2 .6 3.4 2.4 3.8 5.5",
-  open:"M5 12.5l4 4 10-10",plus:"M12 5v14M5 12h14",sheet:"M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14h7M9 17h4"};
+  open:"M5 12.5l4 4 10-10",plus:"M12 5v14M5 12h14",sheet:"M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14h7M9 17h4",
+  hard:"M9 8V3h6v5M11 5.5v.01M13 5.5v.01M7 8h10v9a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4zM12 16.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"};
 function svg(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';}
 function qa(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s));}
 /* ---------- the stores (each read and write checked: a refused write is said, and nothing is left half done) ---------- */
@@ -4624,27 +4639,46 @@ function wordsKdf(r){return r.rec?r.rec.kdf||{name:"PBKDF2",hash:"SHA-256",iter:
 /* a person's record: their data key wrapped by their passkey and by their ten words. Made afresh, or from the record they have (base), which
    keeps everything else it holds; a passkey or a phrase left out (null) stays as it was */
 function sealRec(base,id,pass,phrase,raw0){var raw=raw0||rnd(32),r=base?JSON.parse(JSON.stringify(base)):{id:id,made:Date.now(),idle:15},ph=phrase===null?null:normPhrase(phrase);r.v=2;r.changed=Date.now();
+  if(pass!==null&&base&&base.dek&&base.dek.hw)return no("keys");/* with hardware keys, only remake seals: it knows them */
   return Promise.all([calibrate(),importDek(raw)]).then(function(a){var key=a[1],kp=withSalt(a[0]),kw=withSalt(a[0]);
     return (pass===null?Promise.resolve():stretch(pass,kp).then(function(k){return box(k,ad("dek",id),raw);}).then(function(b){r.kdf=kp;r.dek=b;delete r.dev;}))
       .then(function(){return ph===null?null:Promise.all([wordsWrap(id,ph,kw,raw,null),box(key,ad("phrase",id),TE.encode(ph))]).then(function(b){r.rec=b[0];r.phr=b[1];});})
-      .then(function(){return r.check?null:box(key,ad("check",id),TE.encode(CHECK)).then(function(b){r.check=b;});}).then(function(){return {rec:r,raw:raw,key:key};});});}
+      .then(function(){return r.check?null:box(key,ad("check",id),checkText({s:null,k:[]})).then(function(b){r.check=b;});}).then(function(){return {rec:r,raw:raw,key:key};});});}
 /* the ten words' seal round the data key. With a recovery sheet (from 0.13) it needs both: what the words are stretched into, and what only the
    sheet's own key can agree on with the open half kept here (a fresh pair for each seal). Neither opens anything without the other */
 function wordsWrap(id,ph,kw,raw,x){if(!x)return stretch(ph,kw).then(function(k){return box(k,ad("recovery",id),raw);}).then(function(b){return {kdf:kw,iv:b.iv,ct:b.ct};});
   return Promise.all([stretchRaw(ph,kw),newPair(),sheetPub(x),sheetMark(x)]).then(function(a){return sub().deriveBits({name:"ECDH",public:a[2]},a[1].key,256)
     .then(function(z){return bind(a[0],new Uint8Array(z),twoInfo(id,a[1].pk,b64e(x)));}).then(function(k){return box(k,ad("recovery2",id),raw);})
     .then(function(b){return {kdf:kw,iv:b.iv,ct:b.ct,sh:{x:b64e(x),epk:a[1].pk,m:a[3]}};});});}
+/* the ways in, sealed (from 0.14). Until 0.13 a record said in the clear whether the ten words need a sheet: one who could write the app's own
+   store could take that away, and the next change of passkey then left the ten words opening the space alone, unseen. Now the check that every
+   opening must read also holds which sheet there is, and which hardware keys: s the sheet's open half, k the keys' ({p, name, serial, touch, added}).
+   What stands in the clear is held against it at each going in, and put right from it (renewRec) */
+function checkText(w){return TE.encode(CHECK+"\n"+JSON.stringify(w));}
+function checkOf(t){if(t===CHECK)return null;if(t.indexOf(CHECK+"\n")!==0)throw new Error("check");var w=JSON.parse(t.slice(CHECK.length+1));if(!w||!Array.isArray(w.k))throw new Error("check");return w;}
+function waysOf(id,rec,key){return unbox(key,ad("check",id),rec.check).then(function(c){return checkOf(TD.decode(c));});}
+function waysRight(r,w){if(!w)return false;var sh=r.rec&&r.rec.sh;function pts(l){return l.map(function(q){return q.p;}).sort().join();}
+  return (w.s?!!sh&&sh.x===w.s.x&&!!r.sheet:!sh)&&pts((r.dek&&r.dek.hw)||[])===pts(w.k);}
+/* the passkey's seal round the data key. With hardware keys (from 0.14) there is one for each key, and each needs both: what the passkey is
+   stretched into, and what only that hardware key can agree on with the fresh open half kept here */
+function keyInfo(id,epk,p){return "nexus-key @"+id+" "+epk+" "+p;}
+function passWrap(id,pass,kp,raw,ks){if(!ks||!ks.length)return stretch(pass,kp).then(function(k){return box(k,ad("dek",id),raw);});
+  return stretchRaw(pass,kp).then(function(s){return Promise.all(ks.map(function(q){return Promise.all([newPair(),sub().importKey("raw",b64d(q.p),EC,false,[])]).then(function(a){
+    return sub().deriveBits({name:"ECDH",public:a[1]},a[0].key,256).then(function(z){return bind(s,new Uint8Array(z),keyInfo(id,a[0].pk,q.p));}).then(function(k){return box(k,ad("dek2",id),raw);})
+      .then(function(b){return {p:q.p,epk:a[0].pk,iv:b.iv,ct:b.ct};});});}));}).then(function(l){return {hw:l};});}
 /* a person's record made anew (from 0.13): a new data key, and everything the record holds sealed again with it, whenever a way in changes. An
    older copy of the record, with the passkey or the words of that day, then opens nothing kept since. S is the person, opened; phrase null keeps
-   the ten words, sheet undefined keeps the recovery sheet (its open half is read from where it is sealed, not from the clear) */
+   the ten words, sheet undefined keeps the recovery sheet, and ks undefined the hardware keys (both read from where they are sealed, never from the clear) */
 var RESEAL=[["sk","sign"],["pk","pub"],["eks","open"],["pin","pin"],["last","last"]];
-function remake(id,base,S,pass,phrase,sheet){return (phrase!==null?Promise.resolve(normPhrase(phrase)):base.phr?unbox(S.key,ad("phrase",id),base.phr).then(function(b){return TD.decode(b);}):Promise.resolve(null)).then(function(ph){
-  if(ph===null){if(sheet)return no("nophrase");return sealRec(base,id,pass,null,S.raw);}
+function remake(id,base,S,pass,phrase,sheet,ks){return (phrase!==null?Promise.resolve(normPhrase(phrase)):base.phr?unbox(S.key,ad("phrase",id),base.phr).then(function(b){return TD.decode(b);}):Promise.resolve(null)).then(function(ph){
+  if(ph===null){if(sheet||ks&&ks.length)return no("nophrase");return sealRec(base,id,pass,null,S.raw);}
   var raw=rnd(32),r=JSON.parse(JSON.stringify(base));r.v=2;r.changed=Date.now();delete r.dev;delete r.nxt;
-  return Promise.all([importDek(raw),calibrate(),sheet!==undefined?sheet:base.sheet?unbox(S.key,ad("sheet",id),base.sheet).then(function(b){return JSON.parse(TD.decode(b));}):null]).then(function(a){var key=a[0],kp=withSalt(a[1]),kw=withSalt(a[1]),sh=a[2];
+  return Promise.all([importDek(raw),calibrate(),waysOf(id,base,S.key)]).then(function(a){var w0=a[2];if(ks===undefined)ks=w0?w0.k:[];
+    return Promise.all([a[0],a[1],sheet!==undefined?sheet:w0?w0.s:base.sheet?unbox(S.key,ad("sheet",id),base.sheet).then(function(b){return JSON.parse(TD.decode(b));}):null]);}).then(function(a){var key=a[0],kp=withSalt(a[1]),kw=withSalt(a[1]),sh=a[2];
+    if(ks.length&&!sh)return no("nosheet");
     return Promise.all(RESEAL.map(function(q){return !base[q[0]]?null:unbox(S.key,ad(q[1],id),base[q[0]]).then(function(u){return box(key,ad(q[1],id),u);}).then(function(b){r[q[0]]=b;},function(e){if(q[0]!=="pin"&&q[0]!=="last")throw e;delete r[q[0]];});}))
-      .then(function(){return stretch(pass,kp);}).then(function(k){return box(k,ad("dek",id),raw);}).then(function(b){r.kdf=kp;r.dek=b;return wordsWrap(id,ph,kw,raw,sh?b64d(sh.x):null);})
-      .then(function(w){r.rec=w;return Promise.all([box(key,ad("phrase",id),TE.encode(ph)),box(key,ad("check",id),TE.encode(CHECK)),box(key,ad("old",id),S.raw),sh?box(key,ad("sheet",id),TE.encode(JSON.stringify({x:sh.x,made:sh.made}))):null]);})
+      .then(function(){return passWrap(id,pass,kp,raw,ks);}).then(function(b){r.kdf=kp;r.dek=b;return wordsWrap(id,ph,kw,raw,sh?b64d(sh.x):null);})
+      .then(function(w){r.rec=w;return Promise.all([box(key,ad("phrase",id),TE.encode(ph)),box(key,ad("check",id),checkText({s:sh?{x:sh.x,made:sh.made}:null,k:ks})),box(key,ad("old",id),S.raw),sh?box(key,ad("sheet",id),TE.encode(JSON.stringify({x:sh.x,made:sh.made}))):null]);})
       .then(function(b){r.phr=b[0];r.check=b[1];r.old=b[2];if(b[3])r.sheet=b[3];else delete r.sheet;if(id==="owner")r.turn=1;return {rec:r,raw:raw,key:key};});});});}
 /* the new record kept: written whole in one step, and only then is the person's own space sealed again with the new key. Should Lares stop
    between the two, the old key, sealed in the record, still opens that space the next time (openDesk) */
@@ -4653,22 +4687,65 @@ function keepNew(id,S,m){if(!writeRec(id,m.rec))return no("store");var from=S.ke
 function deskTurn(id,from,to){var d=jget(deskKey(id));function done(){var r=readRec(id);if(r&&r.old){delete r.old;writeRec(id,r);}}if(!d||!d.iv||from===to){done();return Promise.resolve();}
   return unbox(from,"nexus-desk @"+id,d).then(function(u){return box(to,"nexus-desk @"+id,u);}).then(function(b){if(lsSet(deskKey(id),JSON.stringify({v:1,iv:b.iv,ct:b.ct})))done();});}
 /* a record an earlier Lares sealed with PBKDF2 is sealed again with Argon2id, the first time its passkey is given: the passkey and the ten
-   words stay as they are (the words are read from the person's own space, where they are kept sealed) */
-function renewRec(id,rec,pass,S){if(strong(rec.kdf)&&strong(wordsKdf(rec))&&rec.v===2)return Promise.resolve(S);
-  return calibrate().then(function(k){if(k.name!==ARGON)return S;return remake(id,rec,S,pass,null).then(function(m){return keepNew(id,S,m);});});}
+   words stay as they are (the words are read from the person's own space, where they are kept sealed). From 0.14 the same is done once for a
+   record that does not yet seal its ways in, and whenever what it says in the clear is not what it seals */
+function renewRec(id,rec,pass,S){var right=waysRight(rec,S.ways)||!rec.phr;if(right&&strong(rec.kdf)&&strong(wordsKdf(rec))&&rec.v===2)return Promise.resolve(S);
+  if(!right)S.odd=S.ways?"healed":rec.rec&&rec.rec.sh&&!rec.sheet?"lost":"";
+  return calibrate().then(function(k){if(right&&k.name!==ARGON)return S;return remake(id,rec,S,pass,null).then(function(m){return keepNew(id,S,m);});});}
 /* one who opens straight away: their data key wrapped by a key this device keeps (in the app's own store, beside the records) */
 function makeOpenRecord(id,eks){var raw=rnd(32);return Promise.all([devKey(true),importDek(raw)]).then(function(r){
   return Promise.all([box(r[0],ad("device",id),raw),box(r[1],ad("check",id),TE.encode(CHECK)),box(r[1],ad("open",id),eks)]).then(function(c){
     return {rec:{v:2,id:id,made:Date.now(),changed:Date.now(),idle:15,dev:c[0],check:c[1],eks:c[2]},raw:raw,key:r[1]};});});}
-function checked(id,rec){return function(raw){return importDek(raw).then(function(key){return unbox(key,ad("check",id),rec.check).then(function(c){
-  if(TD.decode(c)!==CHECK)throw new Error("check");return {id:id,raw:raw,key:key};});});};}
-/* the data key, from the passkey ("dek") or the ten words ("rec", with the sheet's own key d where there is a sheet); a wrong one is refused
-   before anything is read */
+function checked(id,rec){return function(raw){return importDek(raw).then(function(key){return waysOf(id,rec,key).then(function(w){
+  return {id:id,raw:raw,key:key,ways:w};});});};}
+/* the data key, from the passkey ("dek", with the hardware key's PIN d where there are hardware keys) or the ten words ("rec", with the sheet's
+   own key d where there is a sheet); a wrong one is refused before anything is read */
 function openWith(id,rec,secret,which,d){var words=which==="rec",w=words?rec.rec:rec.dek;if(!w)return no("none");
   if(words&&w.sh){if(!d)return no("sheet");var x=b64d(w.sh.x);return Promise.all([stretchRaw(normPhrase(secret),wordsKdf(rec)),sheetKey(d,x),sub().importKey("spki",b64d(w.sh.epk),EC,false,[])])
     .then(function(a){return sub().deriveBits({name:"ECDH",public:a[2]},a[1],256).then(function(z){return bind(a[0],new Uint8Array(z),twoInfo(id,w.sh.epk,w.sh.x));});})
     .then(function(k){return unbox(k,ad("recovery2",id),w);}).then(checked(id,rec));}
+  if(!words&&w.hw)return hwOpen(id,rec,secret,d);
   return stretch(words?normPhrase(secret):secret,words?wordsKdf(rec):rec.kdf).then(function(k){return unbox(k,ad(words?"recovery":"dek",id),w);}).then(checked(id,rec));}
+/* ---------- hardware keys (from 0.14): a choice, never a need ----------
+   A hardware key is a small device that holds one half of a pair of keys, made inside it, which it never gives out. Lares speaks with it only on a
+   Mac or a Windows computer, through the app's own program (lares_keys.py): the page asks with pywebview's bridge, and the program answers
+   SG.keyBack. The program says at each start that it is there (SG.keyReader). A phone or a tablet has no such program, and says nothing of keys.
+   Without a hardware key everything is as it was. With one or more, the passkey opens the space only together with one of them, its PIN given; and
+   while Lares is open, taking that key out locks it. The way back, should the keys be lost, is the ten words with the recovery sheet: so a sheet
+   comes first. Lares changes nothing on a hardware key, and makes none. */
+var HW={on:false,n:0,wait:{},last:null,gone:false},MAXK=4;
+function hwErr(why,o){var e=new Error("hw");e.why=why;e.left=o&&o.left;return e;}
+SG.keyReader=function(o){HW.on=!!(o&&o.on);};
+SG.keyBack=function(n,o){var f=HW.wait[n];if(!f)return;delete HW.wait[n];f(o||{why:"odd"});};
+SG.keyTell=function(what){if(what==="gone")keyGone();else if(what==="touch"&&CARD&&CARD.__busy){var t=CARD.querySelector(".sg-busy span");if(t)t.textContent="Touch your key now: it is blinking.";}};
+function hw(op,arg){return new Promise(function(yes,nay){if(!HW.on){nay(hwErr("off"));return;}var n=++HW.n,t=setTimeout(function(){delete HW.wait[n];nay(hwErr("slow"));},90000);
+  HW.wait[n]=function(o){clearTimeout(t);if(o.why)nay(hwErr(o.why,o));else yes(o);};
+  try{W.pywebview._jsApiCallback("_key",[op,arg||{},n],"k"+n);}catch(e){clearTimeout(t);delete HW.wait[n];nay(hwErr("off"));}});}
+function keysOn(id){var r=readRec(id);return ((r&&r.dek&&r.dek.hw)||[]).length;}
+/* the fresh open half as a hardware key takes it: the point alone, which ends what WebCrypto exports */
+function pointOf(pk){return b64e(b64d(pk).slice(-65));}
+function hwOpen(id,rec,pass,pin){var l=rec.dek.hw;if(!pin)return Promise.reject(hwErr("pinform"));
+  return Promise.all([hw("agree",{pin:pin,keys:l.map(function(q){return {p:q.p,e:pointOf(q.epk)};})}),stretchRaw(pass,rec.kdf)]).then(function(a){var q=l.filter(function(o){return o.p===a[0].p;})[0];if(!q)throw hwErr("other");HW.last=q.p;
+    return bind(a[1],b64d(a[0].z),keyInfo(id,q.epk,q.p)).then(function(k){return unbox(k,ad("dek2",id),q);});}).then(checked(id,rec));}
+/* a new hardware key looked at, and asked to prove itself once, before anything is sealed with it: one key, not yet used here, its pair made inside
+   it on P-256, its PIN its owner's own and always asked for; and what it works out must be what the page works out from the other side */
+function hwNew(pin,have){return hw("look").then(function(o){var l=o.keys.filter(function(k){return !k.p||!have.some(function(q){return q.p===k.p;});}),k=l[0];
+  if(!l.length)throw hwErr("have");if(l.length>1)throw hwErr("two");if(k.slot!=="right")throw hwErr(k.slot==="old"||k.slot==="empty"?k.slot:"kind");if(!k.inside)throw hwErr("outside");if(k.pinask===1)throw hwErr("nopin");
+  if(k.pindefault)throw hwErr("pindefault");if(k.left===0)throw hwErr("blocked");
+  return Promise.all([newPair(),sub().importKey("raw",b64d(k.p),EC,false,[])]).then(function(a){return Promise.all([hw("agree",{pin:pin,keys:[{p:k.p,e:pointOf(a[0].pk)}]}),sub().deriveBits({name:"ECDH",public:a[1]},a[0].key,256)]);})
+    .then(function(b){if(b[0].p!==k.p||b[0].z!==b64e(new Uint8Array(b[1])))throw hwErr("odd");return {p:k.p,serial:k.serial,touch:k.touch>1,added:Date.now()};});});}
+/* one who is in went in with a hardware key: from now on, taking it out locks Lares. While another key is being added the one may make way for the
+   other, and Lares looks again when that card is closed */
+function keyWatch(){if(IN&&keysOn(IN.id)&&HW.last)hw("watch",{p:HW.last}).then(null,function(e){if(e.why!=="off"&&e.why!=="slow")keyGone();});}
+function keyGone(){if(!IN||!keysOn(IN.id)||W.__sgLeaving)return;if(CARD&&CARD.__on&&CARD.__mode==="keyfind"){HW.gone=true;return;}leave("key",IN.id);}
+function hwSay(e){var n=e.left;return {off:"Lares cannot reach a hardware key here: use it on the Mac or the Windows computer where you added it.",service:"This computer's smart card service did not answer. Take the key out, put it in again, then try once more.",
+  none:"No hardware key is in this computer: put yours in, then try again.",nopiv:"That key has no smart card part, or it is turned off: Lares needs a key of the YubiKey 5 series.",other:"The key in this computer is not one of yours here.",
+  have:"That key is one of yours already: put the new one in.",two:"Two new keys are in: leave only one of them, then try again.",old:"That key is too old for Lares: it needs version 5.3 or later.",
+  empty:"That key holds no pair of keys for this yet: see How to prepare one.",kind:"That key's slot 9d holds another kind of key: Lares needs ECC P-256, made for it.",outside:"The pair on that key was brought in from outside, so a copy may exist. Make one inside the key.",
+  nopin:"That key would answer without its PIN: make its pair again, with the PIN asked for.",pindefault:"That key still has the PIN it was sold with: choose your own first, in Yubico Authenticator.",pinform:"A key's PIN has six to eight characters.",
+  pin:"That is not the key's PIN."+(n===1?" One try is left before it shuts itself.":n>1?" "+n+" tries are left before it shuts itself.":""),blocked:"The key has shut itself after too many wrong PINs: open it again with its PUK, in Yubico Authenticator.",
+  touch:"The key was not touched in time: try again, and touch it when it blinks.",busy:"Another app is using the key: close it (Yubico Authenticator, perhaps), then try again.",gone:"The key was taken out too soon: put it in, and try again.",
+  slow:"The key did not answer: take it out, put it in again, then try once more."}[e.why]||"The key gave an answer Lares did not expect, and nothing was changed.";}
 function openDevice(id,rec){return devKey(false).then(function(k){if(!k)throw new Error("nodevice");return unbox(k,ad("device",id),rec.dev);}).then(checked(id,rec));}
 /* the device's own key, for those who open straight away: 32 random bytes in the app's own store, imported for each use. (A key kept in the
    web view's own database can be lost, or call on the system's keychain, in Apple's web views, so it is kept as bytes.) A key there that
@@ -4850,9 +4927,9 @@ function chosen(p){var r=readRec(p.id);return !!(r&&r.dek);}
 /* one who has no keys yet: with first-time words waiting for them, or needing some from the owner */
 function invited(id){return !!jget(firstKey(id));}
 function waits(p){if(p.id==="owner"||p.pw==="none")return "";if(L&&L.v!==2)return "owner";return invited(p.id)?"first":!chosen(p)||!p.ek?"none":"";}
-function opens(p){var w=waits(p);return p.pw==="none"?"Opens straight away":w==="owner"?"Waits for the owner to go in once":w==="first"?"Goes in with first-time words":w==="none"?"Needs first-time words from the owner":"Asks for a passkey";}
-function doorSt(p){var w=waits(p);return p.pw==="none"?"Opens straight away":w==="owner"?"Waits for the owner":w==="first"?"First-time words":w==="none"?"Needs first-time words":"Asks for a passkey";}
-SG.state=function(){return {list:L,bad:BAD,in:IN?IN.id:null,kdf:KDF,sheet:!!(IN&&sheetOf(IN.id)),held:IN&&IN.held?LVS.filter(function(l){return !!IN.held[l];}):[]};};
+function opens(p){var w=waits(p);return p.pw==="none"?"Opens straight away":w==="owner"?"Waits for the owner to go in once":w==="first"?"Goes in with first-time words":w==="none"?"Needs first-time words from the owner":keysOn(p.id)?"Asks for a passkey and a hardware key":"Asks for a passkey";}
+function doorSt(p){var w=waits(p);return p.pw==="none"?"Opens straight away":w==="owner"?"Waits for the owner":w==="first"?"First-time words":w==="none"?"Needs first-time words":keysOn(p.id)?"Passkey and hardware key":"Asks for a passkey";}
+SG.state=function(){return {list:L,bad:BAD,in:IN?IN.id:null,kdf:KDF,sheet:!!(IN&&sheetOf(IN.id)),keys:IN?keysOn(IN.id):0,held:IN&&IN.held?LVS.filter(function(l){return !!IN.held[l];}):[]};};
 /* ---------- the door's people ---------- */
 NDICO.key=KI.key;
 function doorPeople(){NDWHO.length=0;
@@ -4897,10 +4974,11 @@ function card(mode,p,x){var c=cardEl();c.__on=true;c.__mode=mode;c.__p=p||null;c
   c.__go=GO[mode]?function(){GO[mode](p,c.__x);}:null;c.setAttribute("aria-label",(c.querySelector("h3,.sg-head b")||{}).textContent||"Sign-in");
   try{capsWatch(c);passWatch(c,p);}catch(e){}placeCard();ndFit();var f=c.querySelector("input,textarea");if(f)setTimeout(function(){if(c.contains(D.activeElement)||!c.contains(f))return;try{f.focus({preventScroll:true});}catch(e){}},80);
   try{c.scrollIntoView({block:"nearest"});}catch(e){}}
-function closeCard(){OWNTMP=null;paperOff();if(!CARD)return;CARD.__on=CARD.__home=false;if(CARD.parentNode)CARD.parentNode.removeChild(CARD);var d=$("introDoor");if(d)d.classList.remove("sg-on");if(ndShown())ndFit();}
+function closeCard(){OWNTMP=null;paperOff();if(HW.gone){HW.gone=false;setTimeout(keyWatch,0);}if(!CARD)return;CARD.__on=CARD.__home=false;if(CARD.parentNode)CARD.parentNode.removeChild(CARD);var d=$("introDoor");if(d)d.classList.remove("sg-on");if(ndShown())ndFit();}
 function msg(t,bad){if(!CARD)return;var m=CARD.querySelector(".sg-msg");if(m){m.textContent=t||"";m.classList.toggle("bad",!!bad);if(t)try{CARD.scrollIntoView({block:"nearest"});}catch(e){}}
   if(bad&&!ndStill()){CARD.classList.remove("sg-shake");void CARD.offsetWidth;CARD.classList.add("sg-shake");}}
-function busy(t){if(!CARD)return;CARD.__busy=true;var k=CARD.querySelector(".sg-keys");if(k)k.outerHTML='<div class="sg-busy" role="status"><i></i><span>'+esc(t)+'</span></div>';qa("input,textarea",CARD).forEach(function(i){i.disabled=true;});}
+function busy(t){if(!CARD)return;msg("");CARD.__busy=true;var k=CARD.querySelector(".sg-keys");if(k)k.outerHTML='<div class="sg-busy" role="status"><i></i><span>'+esc(t)+'</span></div>';qa("input,textarea",CARD).forEach(function(i){i.disabled=true;});}
+function busy2(t){var s=CARD&&CARD.querySelector(".sg-busy span");if(s)s.textContent=t;else busy(t);}
 function val(n){var i=CARD&&CARD.querySelector('[name="'+n+'"]');return i?i.value:"";}
 /* as a new passkey is typed, what Lares makes of it is said under the fields */
 function passWatch(c,p){var i=c.querySelector('[name="p1"]');if(!i)return;var m=c.querySelector(".sg-msg");function hint(){if(m)m.innerHTML=SUG;}hint();
@@ -4914,6 +4992,13 @@ function chips(w){return '<ol class="sg-words">'+w.map(function(x){return '<li>'
 function head(p,st2){return '<div class="sg-head"><span class="med">'+esc(initial(p.name))+'</span><div><b>'+esc(p.name)+'</b><small>'+svg(p.pw==="none"?KI.open:KI.lock).replace("<svg",'<svg fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"')+esc(st2||opens(p))+'</small></div></div>';}
 function fld(label,name,type,auto,ph,extra){var pw=type==="password";return '<label class="sg-f"><span>'+esc(label)+'</span><span class="sg-in"><input name="'+name+'" type="'+type+'" autocomplete="'+auto+'" spellcheck="false" autocapitalize="off" autocorrect="off"'
   +(ph?' placeholder="'+esc(ph)+'"':'')+(pw?'':' maxlength="'+(extra||MAXN)+'"')+'>'+(pw?'<button type="button" class="sg-eye" data-sg="eye" aria-pressed="false" aria-label="Show it as it is typed" title="Show it as it is typed">'+svg(KI.eye)+'</button>':'')+'</span></label>';}
+/* the hardware key's PIN, asked for beside the passkey where there is a hardware key */
+function pinFld(id){return keysOn(id)?fld("Your key's PIN","pin","password","off","Six to eight characters")+'<p class="sg-note">Put your key in first. If it blinks, touch it.</p>':"";}
+function pinMiss(id){if(!keysOn(id)||val("pin"))return false;msg("Your key's PIN, please.",true);return true;}
+/* the card drawn again as it stood, with what was typed */
+function redraw(skip){var v={};qa("input,textarea",CARD).forEach(function(i){if(i.name!==skip)v[i.name]=i.value;});card(CARD.__mode,CARD.__p,CARD.__x);qa("input,textarea",CARD).forEach(function(i){if(v[i.name])i.value=v[i.name];});}
+/* a hardware key that did not answer as hoped is not a wrong passkey: it is said in words, and counts for nothing here (the key counts its own PINs) */
+function keyNo(e){if(!e||e.message!=="hw"||!CARD)return false;var pin=/^(pin|pinform|blocked)$/.test(e.why);CARD.__busy=false;redraw(pin?"pin":"");msg(hwSay(e),true);var i=pin&&CARD.querySelector('[name="pin"]');if(i)try{i.focus({preventScroll:true});}catch(x){}return true;}
 function tall(label,name){return '<label class="sg-f"><span>'+esc(label)+'</span><span class="sg-in sg-tall"><textarea name="'+name+'" rows="4" autocomplete="off" spellcheck="false" autocapitalize="characters" autocorrect="off" placeholder="Four rows, as they stand on the sheet"></textarea></span></label>';}
 /* four rows of a sheet as the card shows them, and the date and the mark that tell one sheet from another */
 function code(rows){return '<ol class="sg-code">'+rows.map(function(r){return '<li>'+(r.match(/.{4}/g)||[]).map(function(g){return '<span>'+esc(g)+'</span>';}).join(" ")+'</li>';}).join("")+'</ol>';}
@@ -4946,7 +5031,7 @@ var VIEW={
     +chips(x.words)+keys("I have written them down",["Back","wback"]);},
   check:function(p,x){return '<h3>Two of your words</h3><p class="sg-lede">To be sure they are on paper: your word '+x.a+' and your word '+x.b+'.</p><div class="sg-two">'+fld("Word "+x.a,"w1","text","off","",20)+fld("Word "+x.b,"w2","text","off","",20)+'</div>'+MSG
     +keys("Seal and go in",["See the words again","words"]);},
-  pass:function(p,x){return head(p)+fld("Passkey","p","password","current-password","")+MSG+keys("Enter",["Back"],'<button type="button" class="sg-u" data-sg="forgot">Forgot your passkey?</button>');},
+  pass:function(p,x){return head(p)+fld("Passkey","p","password","current-password","")+pinFld(p.id)+MSG+keys("Enter",["Back"],'<button type="button" class="sg-u" data-sg="forgot">'+(keysOn(p.id)?"Forgot it, or lost your key?":"Forgot your passkey?")+'</button>');},
   recover:function(p,x){var mine=p.id==="owner",sh=sheetOf(p.id);return head(p)+'<p class="sg-lede">'+(sh?"Both of your papers: the ten words, and the key on your recovery sheet.":"Your passphrase: the ten words you wrote down when you chose your passkey.")+'</p>'+fld("Your ten words","ph","text","off","With a space between each",200)
     +(sh?tall("The key on the sheet marked "+sh.m,"sk"):"")+MSG+keys(sh?"Open with both":"Open with my words",["Back","pass"])
     +'<p class="sg-note">'+(mine?(sh?"Lost one of them as well? Nothing can open your space without both: that is what keeps it yours.":"Lost the words as well? Nothing can open your space without one of them: that is what keeps it yours.")
@@ -4956,20 +5041,35 @@ var VIEW={
     +keys("Try my two papers",["Back"],'<button type="button" class="sg-u" data-sg="sheetcode">Its open code</button>')+'<p class="sg-note">Lost, or seen by someone? <button type="button" class="sg-u" data-sg="sheetagain">Make a new sheet</button>, and the old one opens nothing here.</p>';},
   sheetmake:function(p,x){var sh=sheetOf(p.id);return head(p,"Your recovery sheet")+'<p class="sg-lede">'+(sh?"A new sheet takes the place of the one marked "+sh.m+". Your passkey and your ten words stay as they are."
       :"Today your ten words open your space alone. With a recovery sheet, they open it only together with a key on a second paper.")+'</p>'
-    +fld("Your passkey","p","password","current-password","")+MSG+keys("Make my sheet",["Back",sh?"sheet":"back"],'<button type="button" class="sg-u" data-sg="sheethave">I have one already</button>');},
+    +fld("Your passkey","p","password","current-password","")+pinFld(p.id)+MSG+keys("Make my sheet",["Back",sh?"sheet":"back"],'<button type="button" class="sg-u" data-sg="sheethave">I have one already</button>');},
   sheetshow:function(p,x){var pr=canPrint();return '<h3>Your recovery sheet</h3><p class="sg-lede">'+(pr?"Print it, or write these four rows on paper.":"Write these four rows on paper.")+' They are shown this once, and Lares keeps no copy.</p>'
     +'<div class="sg-paper"><div class="sg-ph"><b>Lares</b><span>Marked '+esc(x.sh.mark)+'</span></div>'+code(x.sh.rows)+'</div>'
     +keys("I have it on paper",["Back","sheetmake"],pr?'<button type="button" class="sg-u" data-sg="print">Print it</button>':"")
     +'<p class="sg-note">Keep it apart from your ten words and from this device. Never photograph it or save it as a file.'+(pr?"":" You may also make it on a computer, print it there, and give this device its open code.")+'</p>';},
   sheetcheck:function(p,x){return '<h3>One row of your sheet</h3><p class="sg-lede">To be sure it is on paper: row '+x.n+', as it stands there.</p>'+fld("Row "+x.n,"rw","text","off","Sixteen letters and numbers",40)+MSG+keys("Seal with this sheet",["See it again","sheetshow"]);},
-  sheethave:function(p,x){return head(p,"A sheet you have")+'<p class="sg-lede">Type the open code of the sheet you made on another device: the second block on the paper. It opens nothing.</p>'+tall("Its open code","oc")+fld("Your passkey","p","password","current-password","")+MSG+keys("Use this sheet",["Back","sheetmake"]);},
+  sheethave:function(p,x){return head(p,"A sheet you have")+'<p class="sg-lede">Type the open code of the sheet you made on another device: the second block on the paper. It opens nothing.</p>'+tall("Its open code","oc")+fld("Your passkey","p","password","current-password","")+pinFld(p.id)+MSG+keys("Use this sheet",["Back","sheetmake"]);},
   sheetcode:function(p,x){return '<h3>Its open code</h3><p class="sg-lede">For another device of yours: there, press your name, My recovery sheet, then I have one already. It opens nothing.</p><div class="sg-paper open"><div class="sg-ph"><b>Lares</b><span>Marked '+esc(x.m)+'</span></div>'+code(x.rows)+'</div>'+keys("Back");},
   sheettry:function(p,x){return head(p,"A trial: nothing is changed")+'<p class="sg-lede">Type your ten words, and the key on the sheet marked '+esc(sheetOf(p.id).m)+'.</p>'+fld("Your ten words","ph","text","off","With a space between each",200)+tall("The key on your sheet","sk")+MSG+keys("Try them",["Back","sheet"]);},
-  newpass:function(p,x){return head(p,"Opened with the ten words")+'<p class="sg-lede">Your words opened your space, and are spent. Choose a new passkey, and Lares gives you ten new words.</p>'+two2("A new passkey","The passkey again")+keys("Next",["Back"]);},
+  /* hardware keys (from 0.14): what they do, the ones there are, how one is made ready, one more, and one fewer */
+  keys:function(p,x){var l=x.k||[],n=l.length,sh=sheetOf(p.id),how='<button type="button" class="sg-u" data-sg="keyprep">How to prepare one</button>';
+    if(!n)return head(p,"Hardware keys: yours to choose")+'<p class="sg-lede">Lares needs none. If you add one, your passkey opens your space only with the key in this computer and its PIN: a stolen computer is then not enough.</p>'+MSG
+      +(sh?keys("Add a key",["Back"],how):keys("Make my recovery sheet",["Back"],how)+'<p class="sg-note">The sheet comes first: with your ten words, it is your way back in should your keys be lost.</p>');
+    return head(p,n===1?"One hardware key":n+" hardware keys")+'<ul class="sg-hk">'+l.map(function(q,i){return '<li>'+svg(KI.hard)+'<div><b>'+esc(q.name)+'</b><small>Added '+esc(dayOf(q.added))+(q.touch?" · asks for a touch":"")+'</small></div><button type="button" class="sg-u" data-sg="keydrop" data-v="'+i+'" aria-label="Remove '+esc(q.name)+'">Remove</button></li>';}).join("")+'</ul>'+MSG
+      +(n<MAXK?keys("Add another key",["Back"],how):keys("Back"))+'<p class="sg-note">'+(n===1?"Add a second key, and keep it away from home: either opens your space.":"Any of them opens your space. Keep one away from home.")+' Take the key out, and Lares locks.</p>';},
+  keyprep:function(p,x){return '<h3>Preparing a key</h3><ol class="sg-steps"><li>Two keys of the YubiKey 5 series, version 5.3 or later: one to carry, one to keep elsewhere. Yubico\'s cheaper Security Key series does not serve here.</li><li>From yubico.com, install Yubico Authenticator, put the key in, and open Certificates.</li>'
+    +'<li>There, change the PIN, the PUK and the management key from those it was sold with, and keep them on paper.</li><li>Choose the slot Key Management (9d), then Generate key: any subject will do (CN=Lares), and the algorithm is ECCP256. If that slot is in use already, stop: a new key would take the old one\'s place.</li><li>Come back here, and press Add a key.</li></ol>'
+    +'<p class="sg-note">The key makes its own secret, and never gives it out. Lares never makes, sees or keeps it.</p>'+keys("Back");},
+  keyadd:function(p,x){return head(p,"A new hardware key")+'<p class="sg-lede">'+(keysOn(p.id)?"First your passkey, and the PIN of a key you have already, in this computer.":"First your passkey.")+'</p>'+fld("Your passkey","p","password","current-password","")+pinFld(p.id)+MSG+keys("Go on",["Back","keys"]);},
+  keyfind:function(p,x){var n=keysOn(p.id);return '<h3>The new key</h3><p class="sg-lede">'+(n?"Take the other out if you need its place, and put the new one in: Lares stays open meanwhile.":"Put it in this computer.")+' Lares asks it to prove itself, and changes nothing on it.</p>'
+    +fld("A name for it","kn","text","off",n?"My spare key":"My key")+fld("Its PIN","pin","password","off","Six to eight characters")+MSG+keys("Seal with this key",["Back","keys"]);},
+  keydrop:function(p,x){return head(p,"One key fewer")+'<p class="sg-lede">'+esc(x.q.name)+' will open nothing here. '+(keysOn(p.id)===1?"It is your last: your passkey then opens your space alone, as it did before.":"Your other"+(keysOn(p.id)===2?" key goes":" keys go")+" on as before.")+'</p>'+fld("Your passkey","p","password","current-password","")+pinFld(p.id)+MSG+keys("Remove this key",["Back","keys"]);},
+  newpass:function(p,x){return head(p,"Opened with the ten words")+'<p class="sg-lede">Your words opened your space, and are spent. Choose a new passkey, and Lares gives you ten new words.</p>'
+    +(keysOn(p.id)?'<div class="sg-f"><span>Your hardware keys</span><div class="seg" role="group" aria-label="Your hardware keys"><button type="button" data-sg="hk" data-v="keep" aria-pressed="'+(x.hk==="keep")+'">I have them</button><button type="button" data-sg="hk" data-v="lost" aria-pressed="'+(x.hk==="lost")+'">They are lost</button></div></div>':'')
+    +two2("A new passkey","The passkey again")+keys("Next",["Back"]);},
   /* a passkey an earlier Lares took, and this one finds too easily guessed: a new one, before going in */
   renew:function(p,x){return head(p,"A stronger passkey")+'<p class="sg-lede">Your passkey opened your space. '+esc(x.why)+' Choose a stronger one to go in; your ten words stay as they are.</p>'+two2("A new passkey","The passkey again")+keys("Seal and go in",["Back"]);},
-  change:function(p,x){return head(p,"A new passkey")+fld("Your passkey now","p","password","current-password","")+two2("A new passkey","The passkey again")+keys("Next",["Back"]);},
-  ownerAsk:function(p,x){var o=owner();return head(o)+'<p class="sg-lede">Only the owner adds someone to the household. '+esc(o.name)+', your passkey first.</p>'+fld("Your passkey","p","password","current-password","")+MSG+keys("Go on",["Back"]);},
+  change:function(p,x){return head(p,"A new passkey")+fld("Your passkey now","p","password","current-password","")+pinFld(p.id)+two2("A new passkey","The passkey again")+keys("Next",["Back"]);},
+  ownerAsk:function(p,x){var o=owner();return head(o)+'<p class="sg-lede">Only the owner adds someone to the household. '+esc(o.name)+', your passkey first.</p>'+fld("Your passkey","p","password","current-password","")+pinFld("owner")+MSG+keys("Go on",["Back"]);},
   add:function(p,x){x.lvl=x.lvl||"little";x.pw=x.pw||"own";if(x.pw==="none"&&!(PV.any||x.lvl==="little"))x.pw="own";
     return '<h3>Someone new</h3><p class="sg-lede">They take the next place on the door, at the level you give them.</p>'+fld("Their name","name","text","off","As it should stand on their star")
       +'<div class="sg-f"><span>Their level</span>'+lvSeg(x.lvl)+reach(x.lvl)+'</div><div class="sg-f"><span>How they open</span>'+pwSeg(x.pw,x.lvl)+'</div>'
@@ -5000,13 +5100,13 @@ var GO={
         return sealDesk();}).then(function(){x.pass="";goInto("owner",true);},failed);return;}
     /* a first passkey keeps the space of one who opened straight away; a new one keeps all their record holds */
     var r0=readRec(x.who),pre=x.redo?Promise.resolve({id:x.who,raw:x.raw,key:x.key}):r0&&r0.dev?openDevice(x.who,r0):Promise.resolve(null);
-    pre.then(function(S){return (S?remake(x.who,r0,S,x.pass,x.words.join(" ")):sealRec(null,x.who,x.pass,x.words.join(" "),null)).then(function(m){return (x.eks?box(m.key,ad("open",x.who),x.eks):Promise.resolve(null)).then(function(b){if(b)m.rec.eks=b;
+    pre.then(function(S){return (S?remake(x.who,r0,S,x.pass,x.words.join(" "),undefined,x.hk==="lost"?[]:undefined):sealRec(null,x.who,x.pass,x.words.join(" "),null)).then(function(m){return (x.eks?box(m.key,ad("open",x.who),x.eks):Promise.resolve(null)).then(function(b){if(b)m.rec.eks=b;
       return keepNew(x.who,S||{id:x.who,raw:m.raw,key:m.key},m);}).then(function(S1){if(x.eks)lsDel(firstKey(x.who));x.pass="";doorPeople();redrawPeople();return enter(p,{id:x.who,raw:S1.raw,key:S1.key},!x.redo,!!x.redo);});});}).then(null,failed);},
   pass:function(p,x){var f=triesOf(p.id);if(Date.now()<f.until){card("wait",p);return;}var pw=val("p");if(!pw){msg("Your passkey, please.",true);return;}
-    var r=readRec(p.id);if(!r){msg("No passkey is kept here for "+p.name+".",true);return;}busy("Opening "+p.name+"'s space.");
-    openWith(p.id,r,pw,"dek").then(function(o){lsDel(triesKey(p.id));return renewRec(p.id,r,pw,o).catch(function(){}).then(function(){var w=passWeak(pw,[p.name]);
+    var r=readRec(p.id);if(!r){msg("No passkey is kept here for "+p.name+".",true);return;}if(pinMiss(p.id))return;busy("Opening "+p.name+"'s space.");
+    openWith(p.id,r,pw,"dek",val("pin")).then(function(o){lsDel(triesKey(p.id));return renewRec(p.id,r,pw,o).catch(function(){}).then(function(){var w=passWeak(pw,[p.name]);
         if(w){card("renew",p,{raw:o.raw,key:o.key,why:w});return;}return enter(p,o);});},
-      function(){if(wrong(p,f))return;card("pass",p);msg("That passkey does not open "+p.name+"'s space.",true);}).then(null,failed);},
+      function(e){if(keyNo(e)||wrong(p,f))return;card("pass",p);msg("That passkey does not open "+p.name+"'s space.",true);}).then(null,failed);},
   recover:function(p,x){var r=readRec(p.id);papers(p,r,"recover","Opening with your ten words"+(sheetOf(p.id)?" and your sheet.":"."),function(o){card("newpass",p,{raw:o.raw,key:o.key});});},
   sheet:function(p,x){card("sheettry",p,{});},
   sheettry:function(p,x){var mine=IN&&IN.id===p.id?b64e(IN.raw):"";papers(p,readRec(p.id),"sheettry","Trying your two papers.",function(o){card("sheet",p,{});if(b64e(o.raw)===mine)msg("Both papers are right: together they open your space. Nothing was changed.");else msg("Something went wrong, and nothing was changed.",true);});},
@@ -5016,16 +5116,24 @@ var GO={
     busy("Sealing with your sheet: a few seconds.");useSheet(p,x,{x:b64e(x.sh.x),made:x.sh.made}).then(null,failed);},
   sheethave:function(p,x){var typed=val("oc");function back(t){if(CARD.__mode!=="sheethave"||CARD.__busy)card("sheethave",p,{});var i=CARD.querySelector("textarea");if(i)i.value=typed;msg(t,true);}
     readRows("open",typed).then(function(o){if(o.why){msg(o.why,true);return;}return sheetPub(o.u).then(function(){return askPass(p,"sheethave",function(S,pw){busy("Sealing with your sheet: a few seconds.");return useSheet(p,{raw:S.raw,key:S.key,pass:pw},{x:b64e(o.u),made:Date.now()});},back);},function(){msg("That is not the open code of a sheet.",true);});}).then(null,failed);},
-  newpass:function(p,x){var pw=passOk([p.name]);if(!pw)return;card("words",p,{who:p.id,pass:pw,words:makePhrase(),raw:x.raw,key:x.key,redo:"newpass"});},
-  renew:function(p,x){var pw=passOk([p.name]);if(!pw)return;busy("Sealing with your new passkey.");sealRec(readRec(p.id),p.id,pw,null,x.raw).then(function(m){if(!writeRec(p.id,m.rec))throw new Error("store");
-    return enter(p,{id:p.id,raw:m.raw,key:m.key});}).then(null,failed);},
-  change:function(p,x){var f=triesOf(p.id),old=val("p");if(Date.now()<f.until){card("wait",p);return;}if(!old){msg("Your passkey now, please.",true);return;}var pw=passOk([p.name]);if(!pw)return;if(pw===old){msg("That is the passkey you have now.",true);return;}
-    busy("Checking your passkey.");openWith(p.id,readRec(p.id),old,"dek").then(function(o){lsDel(triesKey(p.id));card("words",p,{who:p.id,pass:pw,words:makePhrase(),raw:o.raw,key:o.key,redo:"change"});},
-      function(){if(wrong(p,f))return;card("change",p);msg("That is not your passkey now.",true);}).then(null,failed);},
-  ownerAsk:function(p,x){var o1=owner(),f=triesOf("owner");if(Date.now()<f.until){card("wait",o1);return;}var pw=val("p"),r=readRec("owner");if(!pw){msg("Your passkey, please.",true);return;}busy("Opening the household.");
-    openWith("owner",r,pw,"dek").then(function(o){lsDel(triesKey("owner"));if(L.v!==2){closeCard();say("Go in as "+o1.name+" first: Lares guards the household in a new way.");return;}
+  newpass:function(p,x){if(keysOn(p.id)&&!x.hk){msg("Say whether you still have your hardware keys.",true);return;}var pw=passOk([p.name]);if(!pw)return;card("words",p,{who:p.id,pass:pw,words:makePhrase(),raw:x.raw,key:x.key,redo:"newpass",hk:x.hk});},
+  keys:function(p,x){if(!(x.k||[]).length)card(sheetOf(p.id)?"keyadd":"sheetmake",p,{});else if(x.k.length<MAXK)card("keyadd",p,{});else ACT.back();},
+  keyprep:function(p){ACT.keys();},
+  keyadd:function(p,x){askPass(p,"keyadd",function(o,pw){card("keyfind",p,{raw:o.raw,key:o.key,pass:pw});});},
+  keyfind:function(p,x){var name=val("kn").replace(/\s+/g," ").trim()||(keysOn(p.id)?"My spare key":"My key"),pin=val("pin"),S={id:p.id,raw:x.raw,key:x.key},r=readRec(p.id);if(!pin){msg("The new key's PIN, please.",true);return;}busy("Reading the key.");
+    waysOf(p.id,r,S.key).then(function(w){var have=(w&&w.k)||[];return hwNew(pin,have).then(function(q){q.name=name;busy2("Sealing with your key: a few seconds.");
+      return remake(p.id,r,S,x.pass,null,undefined,have.concat([q])).then(function(m){return keepNew(p.id,S,m);}).then(function(){x.pass="";HW.last=q.p;HW.gone=false;return enter(p,{id:p.id,raw:S.raw,key:S.key},false,"key");});});}).then(null,failed);},
+  keydrop:function(p,x){askPass(p,"keydrop",function(o,pw){busy2("Sealing without it: a few seconds.");var S={id:p.id,raw:o.raw,key:o.key},r=readRec(p.id);return waysOf(p.id,r,S.key).then(function(w){var left=w.k.filter(function(q){return q.p!==x.q.p;});
+      return remake(p.id,r,S,pw,null,undefined,left).then(function(m){return keepNew(p.id,S,m);}).then(function(){if(!left.length||HW.last===x.q.p){HW.last=null;hw("rest").then(null,function(){});}return enter(p,{id:p.id,raw:S.raw,key:S.key},false,left.length?"keyoff":"keynone");});});});},
+  renew:function(p,x){var pw=passOk([p.name]),S={id:p.id,raw:x.raw,key:x.key};if(!pw)return;busy("Sealing with your new passkey.");remake(p.id,readRec(p.id),S,pw,null).then(function(m){return keepNew(p.id,S,m);}).then(function(){
+    return enter(p,{id:p.id,raw:S.raw,key:S.key});}).then(null,failed);},
+  change:function(p,x){var f=triesOf(p.id),old=val("p");if(Date.now()<f.until){card("wait",p);return;}if(!old){msg("Your passkey now, please.",true);return;}if(pinMiss(p.id))return;var pw=passOk([p.name]);if(!pw)return;if(pw===old){msg("That is the passkey you have now.",true);return;}
+    busy("Checking your passkey.");openWith(p.id,readRec(p.id),old,"dek",val("pin")).then(function(o){lsDel(triesKey(p.id));card("words",p,{who:p.id,pass:pw,words:makePhrase(),raw:o.raw,key:o.key,redo:"change"});},
+      function(e){if(keyNo(e)||wrong(p,f))return;card("change",p);msg("That is not your passkey now.",true);}).then(null,failed);},
+  ownerAsk:function(p,x){var o1=owner(),f=triesOf("owner");if(Date.now()<f.until){card("wait",o1);return;}var pw=val("p"),r=readRec("owner");if(!pw){msg("Your passkey, please.",true);return;}if(pinMiss("owner"))return;busy("Opening the household.");
+    openWith("owner",r,pw,"dek",val("pin")).then(function(o){lsDel(triesKey("owner"));if(L.v!==2){closeCard();say("Go in as "+o1.name+" first: Lares guards the household in a new way.");return;}
         return admit(o).then(function(){if(BAD){closeCard();doorPeople();redrawPeople();say(BADT[BAD]+" Go in as "+o1.name+", to put it right under People.");return;}OWNTMP=o;card("add",null,{});});},
-      function(){if(wrong(o1,f))return;card("ownerAsk",null);msg("That passkey does not open the owner's space.",true);}).then(null,failed);},
+      function(e){if(keyNo(e)||wrong(o1,f))return;card("ownerAsk",null);msg("That passkey does not open the owner's space.",true);}).then(null,failed);},
   add:function(p,x){var n=nameOk(val("name"));if(!n)return;var S=IN&&IN.id==="owner"?IN:OWNTMP;if(!S){card("ownerAsk",null);return;}
     if(L.list.length>=MAXP){card("full");return;}var id=newId(),q={id:id,name:n,lvl:x.lvl,pw:x.pw,added:today()},words=null;busy("Adding "+n+", signed with the owner's key.");
     (q.pw==="none"?newPair().then(function(e){q.ek=e.pk;return makeOpenRecord(id,e.sk);}).then(function(m){if(!writeRec(id,m.rec))throw new Error("store");}):giveWords(id).then(function(w){q.ek=w.ek;words=w.words;}))
@@ -5033,7 +5141,7 @@ var GO={
         function(e){lsDel(recKey(id));lsDel(firstKey(id));failed(e);});},
   added:function(){closeCard();if(IN)doorClose();},full:function(){closeCard();},notOwner:function(){closeCard();},sheetcode:function(p){card("sheet",p,{});},
   switch:function(p){leave("switch",p.id);},
-  wait:function(p){var f=triesOf(p.id);if(Date.now()<f.until){msg("Not yet: "+Math.ceil((f.until-Date.now())/1000)+" seconds more.",true);return;}card(x.from?x.from:IN&&IN.id===p.id?"change":!chosen(p)?"invite":p.id==="owner"&&OWNASK?"ownerAsk":"pass",p,{});}};
+  wait:function(p){var f=triesOf(p.id);if(Date.now()<f.until){msg("Not yet: "+Math.ceil((f.until-Date.now())/1000)+" seconds more.",true);return;}card(x.from?x.from:IN&&IN.id===p.id?"change":!chosen(p)?"invite":p.id==="owner"&&OWNASK?"ownerAsk":"pass",p,x.fx||{});}};
 /* the ten words, and the sheet's key where there is a sheet: each checked before anything is tried, then both used together. Refused, the card
    is drawn again with what was typed, so that one word or one row can be put right */
 function papers(p,r,mode,wait,then){var typed=val("ph"),rows=val("sk"),sh=!!(r&&r.rec&&r.rec.sh),cw=checkWords(typed),n=cw.words.length,ph=cw.words.join(" ");
@@ -5042,13 +5150,13 @@ function papers(p,r,mode,wait,then){var typed=val("ph"),rows=val("sk"),sh=!!(r&&
     return openWith(p.id,r,ph,"rec",o.u).then(function(k){if(o.u)o.u.fill(0);then(k);},function(){card(mode,p);var i=CARD&&CARD.querySelector('[name="ph"]'),j=CARD&&CARD.querySelector('[name="sk"]');if(i)i.value=typed;if(j)j.value=rows;
       msg(cw.bad.length?badSay(cw.bad)+" Nothing was changed.":sh?"Those words and that sheet do not open "+p.name+"'s space together. The sheet asked for is marked "+r.rec.sh.m+".":"Those words do not open "+p.name+"'s space.",true);});}).then(null,failed);}
 /* the passkey asked for before a sheet is made or taken: right, it goes on; wrong, it counts as at the door */
-function askPass(p,mode,then,back){var f=triesOf(p.id),pw=val("p");if(Date.now()<f.until){card("wait",p,{from:mode});return;}if(!pw){msg("Your passkey, please.",true);return;}busy("Checking your passkey.");
-  return openWith(p.id,readRec(p.id),pw,"dek").then(function(o){lsDel(triesKey(p.id));return then(o,pw);},function(){if(wrong(p,f,mode))return;var t="That passkey does not open "+p.name+"'s space.";if(back){back(t);return;}card(mode,p,{});msg(t,true);}).then(null,failed);}
+function askPass(p,mode,then,back){var f=triesOf(p.id),pw=val("p"),x=CARD.__x;if(Date.now()<f.until){card("wait",p,{from:mode,fx:x});return;}if(!pw){msg("Your passkey, please.",true);return;}if(pinMiss(p.id))return;busy("Checking your passkey.");
+  return openWith(p.id,readRec(p.id),pw,"dek",val("pin")).then(function(o){lsDel(triesKey(p.id));return then(o,pw);},function(e){if(keyNo(e)||wrong(p,f,mode,x))return;var t="That passkey does not open "+p.name+"'s space.";if(back){back(t);return;}card(mode,p,x);msg(t,true);}).then(null,failed);}
 /* the sheet taken into use: the whole record made anew, so that no older copy of it opens what is kept from now on */
 function useSheet(p,x,sh){var S={id:p.id,raw:x.raw,key:x.key};return remake(p.id,readRec(p.id),S,x.pass,null,sh).then(function(m){return keepNew(p.id,S,m);}).then(function(){x.pass="";if(x.sh){x.sh.d.fill(0);x.sh.rows=[];}paperOff();return enter(p,{id:p.id,raw:S.raw,key:S.key},false,"sheet");});}
 /* a wrong passkey or wrong words: counted, and after five in a row the wait */
 var OWNASK=false;
-function wrong(p,f,from){OWNASK=!!CARD&&CARD.__mode==="ownerAsk";f.n++;if(f.n>=5){f.n=0;f.until=Date.now()+30000;triesSet(p.id,f);card("wait",p,{from:from});return true;}triesSet(p.id,f);return false;}
+function wrong(p,f,from,fx){OWNASK=!!CARD&&CARD.__mode==="ownerAsk";f.n++;if(f.n>=5){f.n=0;f.until=Date.now()+30000;triesSet(p.id,f);card("wait",p,{from:from,fx:fx});return true;}triesSet(p.id,f);return false;}
 /* a person let in, or told why not */
 function enter(p,S,fresh,anew){return admit(S).then(function(){IN=S;goInto(p.id,fresh,anew);},function(e){var m=(e&&e.message)||"",o=owner(),who=o?o.name:"The owner";ND.busy=0;
   if(m==="words"){if(invited(p.id)){card("invite",p,{raw:S.raw,key:S.key});return;}closeCard();say("Lares keeps a key for each level now: "+who+" gives "+p.name+" first-time words, under People.");return;}
@@ -5058,7 +5166,10 @@ function enter(p,S,fresh,anew){return admit(S).then(function(){IN=S;goInto(p.id,
 var ACT={back:function(){var h=CARD&&CARD.__home;closeCard();if(h&&IN)doorClose();},
   /* before there is a household, Lares can still be looked round as it opened before, with no one in and nothing sealed */
   later:function(){closeCard();goIn0(ND.front);},eye:function(t){var i=t.parentNode.querySelector("input"),on=i.type==="password";i.type=on?"text":"password";t.setAttribute("aria-pressed",String(on));t.innerHTML=svg(on?KI.shut:KI.eye);t.setAttribute("aria-label",on?"Hide it":"Show it as it is typed");},
-  forgot:function(){card("recover",CARD.__p);},pass:function(){card("pass",CARD.__p);},words:function(){card("words",CARD.__p,CARD.__x);},wback:function(){var x=CARD.__x;card(x.who==="first"?"first":x.redo||"own",CARD.__p,{raw:x.raw,key:x.key,eks:x.eks});},
+  forgot:function(){card("recover",CARD.__p);},pass:function(){card("pass",CARD.__p);},words:function(){card("words",CARD.__p,CARD.__x);},wback:function(){var x=CARD.__x;card(x.who==="first"?"first":x.redo||"own",CARD.__p,{raw:x.raw,key:x.key,eks:x.eks,hk:x.hk});},
+  hk:function(t){CARD.__x.hk=t.getAttribute("data-v");qa('[data-sg="hk"]',CARD).forEach(function(b){b.setAttribute("aria-pressed",String(b===t));});},
+  keys:function(){var p=CARD.__p;if(!IN||!p||IN.id!==p.id)return;waysOf(p.id,readRec(p.id),IN.key).then(function(w){card("keys",p,{k:(w&&w.k)||[]});}).then(null,failed);},keyprep:function(){card("keyprep",CARD.__p,{});},
+  keydrop:function(t){card("keydrop",CARD.__p,{q:CARD.__x.k[+t.getAttribute("data-v")]});},
   sheet:function(){card("sheet",CARD.__p,{});},sheetagain:function(){card("sheetmake",CARD.__p,{});},sheetmake:function(){paperOff();card("sheetmake",CARD.__p,{});},sheethave:function(){card("sheethave",CARD.__p,{});},sheetshow:function(){card("sheetshow",CARD.__p,CARD.__x);},
   sheetcode:function(){var p=CARD.__p,r=readRec(p.id);if(!IN||IN.id!==p.id||!r.sheet)return;unbox(IN.key,ad("sheet",p.id),r.sheet).then(function(b){var x=b64d(JSON.parse(TD.decode(b)).x);return Promise.all([rowsOf("open",x),sheetMark(x)]);}).then(function(a){card("sheetcode",p,{rows:a[0],m:a[1]});}).then(null,failed);},
   print:function(){paperOn(CARD.__p,CARD.__x.sh);setTimeout(function(){try{W.print();}catch(e){msg("This device could not print: write the rows by hand.",true);}},60);},
@@ -5067,16 +5178,19 @@ var ACT={back:function(){var h=CARD&&CARD.__home;closeCard();if(h&&IN)doorClose(
   lvl:function(t){var x=CARD.__x;x.name=val("name");x.lvl=t.getAttribute("data-v");rekeep(x);},pw:function(t){if(t.disabled)return;var x=CARD.__x;x.name=val("name");x.pw=t.getAttribute("data-v");rekeep(x);}};
 /* the add card drawn again for a new choice, keeping what was typed */
 function rekeep(x){var o=OWNTMP;card("add",null,x);OWNTMP=o;var i=CARD.querySelector('[name="name"]');if(i){i.value=x.name||"";}}
-function failed(e){if(!CARD)return;var t=e&&e.message==="store"?"This browser's store refused the change: nothing was changed.":"Something went wrong, and nothing was changed.";
+function failed(e){if(!CARD||keyNo(e))return;var t=e&&e.message==="store"?"This browser's store refused the change: nothing was changed.":"Something went wrong, and nothing was changed.";
   if(e&&e.message==="nophrase")t="Your ten words are not kept with your record: change your passkey first, and Lares gives you ten new ones.";
+  if(e&&e.message==="nosheet")t="Make your recovery sheet first: it is your way back in should your keys be lost.";
   CARD.__busy=false;card(CARD.__mode,CARD.__p,CARD.__x);msg(t,true);}
 function roomName(r){var n=r;ROOMS.forEach(function(g){g.items.forEach(function(it){if(it[0]===r)n=it[1];});});return n;}
 /* ---------- going in, and coming out ---------- */
 function goInto(id,fresh,anew){var i=indexOf(id),p=person(id);closeCard();H.classList.add("sg-who-in");
   openDesk().then(function(ch){if(ch&&ch.choices)wear(ch.choices);else if(fresh||!jget(deskKey(id)))sealDesk().catch(function(){});afterIn();
     var need=id==="owner"?L.list.filter(function(q){return waits(q)==="none";}).map(function(q){return q.name;}):[];
-    say(BAD?BADT[BAD]+" See People.":anew==="sheet"?"Your recovery sheet is in place: your ten words now open your space only together with it.":anew?"Your new passkey and your new ten words are in place.":need.length?need.join(", ")+(need.length===1?" needs":" need")+" first-time words from you, once: see People."
-      :(fresh?"Welcome, "+p.name+". Lares is yours, at "+LVN[p.lvl]+".":p.name+" is in, at "+LVN[p.lvl]+".")+(p.lvl==="all"&&p.pw!=="none"&&!sheetOf(id)?" Your ten words still open your space alone: press your name, then My recovery sheet.":""));if(i>=0)goIn0(i);});}
+    say(BAD?BADT[BAD]+" See People.":anew==="sheet"?"Your recovery sheet is in place: your ten words now open your space only together with it.":anew==="key"?"Your key is in place: your passkey now opens your space only together with it. Take it out, and Lares locks."
+      :anew==="keyoff"?"That key opens nothing here from now on.":anew==="keynone"?"No hardware key is asked for now: your passkey opens your space alone.":IN.odd==="healed"?"Your record had been changed outside Lares: it is put right, and sealed with a new key."
+      :IN.odd==="lost"?"Your recovery sheet had been taken out of your record outside Lares: make a new one, under your name.":anew?"Your new passkey and your new ten words are in place.":need.length?need.join(", ")+(need.length===1?" needs":" need")+" first-time words from you, once: see People."
+      :(fresh?"Welcome, "+p.name+". Lares is yours, at "+LVN[p.lvl]+".":p.name+" is in, at "+LVN[p.lvl]+".")+(p.lvl==="all"&&p.pw!=="none"&&!sheetOf(id)?" Your ten words still open your space alone: press your name, then My recovery sheet.":""));IN.odd="";keyWatch();if(i>=0)goIn0(i);});}
 function wear(ch){MINE.forEach(function(k){if(k in ch)st[k]=ch[k];});if(!st.fold||typeof st.fold!=="object"||Array.isArray(st.fold))st.fold={};try{applyCollapse();}catch(e){}apply();nav();}
 /* a person's own space: their look, sealed with their own data key */
 function sealDesk(){if(!IN)return Promise.resolve();var o={v:1,choices:{}},id=IN.id,iv=rnd(12);MINE.forEach(function(k){o.choices[k]=st[k];});var key=IN.key;
@@ -5140,7 +5254,7 @@ function row(a,ic,t,s){return '<button type="button" class="sg-row" data-sgm="'+
 function drawMenu(){var p=me();if(!p)return;var r=readRec(p.id),idle=(r&&r.idle)||15;
   MENU.innerHTML='<div class="eyebrow ink">Who is in</div><div class="title">'+esc(p.name)+'</div><p class="mhint">'+esc(LVN[p.lvl])+' · '+esc(opens(p))+(p.id==="owner"?" · the owner":"")+'</p>'
     +(p.pw==="none"?'':'<h5>Lock after time away</h5><div class="seg" role="group" aria-label="Lock after time away">'+[5,15,30].map(function(m){return '<button type="button" data-sgm="idle" data-v="'+m+'" aria-pressed="'+(idle===m)+'">'+m+' minutes</button>';}).join("")+'</div>')
-    +'<div class="sg-rows">'+(p.pw==="none"?'':row("lock",KI.lock,"Lock now","back to the door")+row("pass",KI.key,"Change my passkey","and my ten words")+row("sheet",KI.sheet,"My recovery sheet",sheetOf(p.id)?"marked "+sheetOf(p.id).m:"not made yet"))+row("out",KI.out,"Sign out","no one in")+row("other",KI.swap,"Someone else","to the door")
+    +'<div class="sg-rows">'+(p.pw==="none"?'':row("lock",KI.lock,"Lock now","back to the door")+row("pass",KI.key,"Change my passkey","and my ten words")+row("sheet",KI.sheet,"My recovery sheet",sheetOf(p.id)?"marked "+sheetOf(p.id).m:"not made yet")+(HW.on||keysOn(p.id)?row("keys",KI.hard,"My hardware keys",keysOn(p.id)?keysOn(p.id)+" in use":"if you wish"):""))+row("out",KI.out,"Sign out","no one in")+row("other",KI.swap,"Someone else","to the door")
     +(p.id==="owner"?row("people",KI.people,"Manage people","the household"):"")+'</div>'
     +'<p class="mhint">Your look and your choices are kept sealed in your own space.</p>';}
 KEY.onclick=function(e){e.stopPropagation();var r=KEY.getBoundingClientRect();MENU.style.top=Math.round(r.bottom+10)+"px";MENU.style.right=Math.max(12,Math.round(innerWidth-r.right))+"px";drawMenu();
@@ -5148,11 +5262,14 @@ KEY.onclick=function(e){e.stopPropagation();var r=KEY.getBoundingClientRect();ME
 MENU.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-sgm]"):null;if(!t)return;var a=t.getAttribute("data-sgm");
   if(a==="idle"){var r=readRec(IN.id);if(r){r.idle=+t.getAttribute("data-v");r.changed=Date.now();if(!writeRec(IN.id,r)){say("This browser's store refused the change.");return;}}drawMenu();say("Lares locks after "+t.getAttribute("data-v")+" minutes away.");return;}
   MENU.classList.remove("on");
-  if(a==="lock")leave("lock",IN.id);else if(a==="out")leave("out");else if(a==="other")leave("other");else if(a==="people")room("people");else if(a==="pass")atDoor("change");else if(a==="sheet")mySheet();});
-function atDoor(mode){var q=me();doorOpen(true);var i=indexOf(q.id);if(i>=0)ndSetFront(i);card(mode,q,{});CARD.__home=true;}
+  if(a==="lock")leave("lock",IN.id);else if(a==="out")leave("out");else if(a==="other")leave("other");else if(a==="people")room("people");else if(a==="pass")atDoor("change");else if(a==="sheet")mySheet();else if(a==="keys")myKeys();});
+function atDoor(mode,x){var q=me();doorOpen(true);var i=indexOf(q.id);if(i>=0)ndSetFront(i);card(mode,q,x||{});CARD.__home=true;}
 function sheetSay(id){return sheetOf(id)?"Your ten words open your space only together with your recovery sheet.":"Your ten words open your space alone. With a recovery sheet they need a key on a second paper as well.";}
 function mySheet(){var p=me();if(p&&p.pw!=="none")atDoor(sheetOf(p.id)?"sheet":"sheetmake");}
 RA.sgSheet=mySheet;
+function keySay(id){var n=keysOn(id);return n?"Your passkey opens your space only with "+(n===1?"your hardware key":"one of your hardware keys")+" in this computer, and its PIN. Take the key out, and Lares locks.":"Lares needs no hardware key. If you add one, your passkey opens your space only together with it.";}
+function myKeys(){var p=me();if(!p||p.pw==="none")return;waysOf(p.id,readRec(p.id),IN.key).then(function(w){atDoor("keys",{k:(w&&w.k)||[]});},function(){say("Lares could not read which keys are yours.");});}
+RA.sgKeys=myKeys;
 D.addEventListener("click",function(e){if(!MENU.classList.contains("on"))return;if(e.target.closest&&(e.target.closest("#sgMenu")||e.target.closest("#sgKey")))return;MENU.classList.remove("on");});
 D.addEventListener("keydown",function(e){if(e.key==="Escape"&&MENU.classList.contains("on")){MENU.classList.remove("on");try{KEY.focus({preventScroll:true});}catch(x){}}});
 $("dispKey").addEventListener("click",function(){MENU.classList.remove("on");});
@@ -5179,7 +5296,8 @@ RV.people=function(){if(!L||!IN)return rvPeople();var own=isOwner(),list=L.list;
   var d=jget(deskKey(IN.id)),r=readRec(IN.id),bytes=d&&d.ct?b64d(d.ct).length:0;
   var mine=rvWord(rvSay("Your space is sealed with your own key: AES-GCM-256 under your own data key."),"Sealed for you","Your look and your choices, "+bytes+" bytes on this device, sealed with AES-GCM-256 under your own key"+(r&&r.kdf?", which your passkey opens ("+kdfSay(r.kdf)+").":", which this device's own key opens."))
     +(r&&r.rec?rvLine(sheetOf(IN.id)?"lapis":"amber","Your recovery sheet",sheetOf(IN.id)?"marked "+sheetOf(IN.id).m:"not made yet",rvSay(sheetSay(IN.id))):"")
-    +'<div class="row">'+(r&&r.rec?'<button type="button" class="key small" data-a="sgSheet">'+(sheetOf(IN.id)?"My recovery sheet":"Make my recovery sheet")+'</button>':'')+'<button type="button" class="key small" data-a="sgRaw">See it as the device keeps it</button></div>'+(RS.sgRaw&&d?'<div class="sg-seal">'+esc(d.ct.slice(0,120))+'…</div>':'');
+    +(r&&r.dek&&(HW.on||keysOn(IN.id))?rvLine(keysOn(IN.id)?"lapis":"pearl","Your hardware keys",keysOn(IN.id)?keysOn(IN.id)+" in use":"none: yours to add, if you wish",rvSay(keySay(IN.id))):"")
+    +'<div class="row">'+(r&&r.rec?'<button type="button" class="key small" data-a="sgSheet">'+(sheetOf(IN.id)?"My recovery sheet":"Make my recovery sheet")+'</button>':'')+(r&&r.dek&&(HW.on||keysOn(IN.id))?'<button type="button" class="key small" data-a="sgKeys">My hardware keys</button>':'')+'<button type="button" class="key small" data-a="sgRaw">See it as the device keeps it</button></div>'+(RS.sgRaw&&d?'<div class="sg-seal">'+esc(d.ct.slice(0,120))+'…</div>':'');
   var door=rvWord('data-a="door"',"Each person on the door","Lares opens on its door, with a star for each person and how they open. The household's list is signed with the owner's key, so only the owner adds someone or changes a level, and each level has a key of its own.")
     +'<div class="row"><button type="button" class="key small" data-a="door">Open the door</button></div>';
   return rvHead("people",{real:1,now:1,lede:"The household: each person with a space of their own, sealed with their own key, at the level you give them.",stage:"The sign-in, the people and their levels are real. What the other rooms show is still the example home.",
@@ -5220,8 +5338,9 @@ var forget0=RA.forget;RA.forget=function(t){if(IN&&!isOwner())return;if(IN&&RS.f
 /* Security: its sign-in panel says what is so */
 var rvSec0=RV.security;RV.security=function(){var h=rvSec0();if(!IN)return h;var p=me(),r=readRec(IN.id),n=L.list.length,t=D.createElement("template");t.innerHTML=h;var s=t.content.querySelector("#rv-sign");
   if(s){qa(".svc",s).forEach(function(e){e.remove();});s.insertAdjacentHTML("beforeend",(p.pw==="none"?rvLine("pearl","No passkey",p.name+" opens straight away",rvSay("Anyone at this device can go in as "+p.name+". What "+p.name+" keeps is sealed with this device's key.")):
-      rvLine("lapis","Your passkey","opens your space on this device",rvSay("Your passkey opens your space. It is never kept: only what it seals is."))+rvLine("lapis","Your passphrase","ten words, kept on paper",rvSay("Your ten words open your space if your passkey is forgotten, once: Lares then gives you ten new ones. Keep them on paper, at home."))
-      +rvLine(sheetOf(IN.id)?"lapis":"amber","Your recovery sheet",sheetOf(IN.id)?"marked "+sheetOf(IN.id).m+", asked for with the words":"not made yet",rvSay(sheetSay(IN.id))))
+      rvLine("lapis","Your passkey",keysOn(IN.id)?"opens your space, with a hardware key":"opens your space on this device",rvSay((keysOn(IN.id)?"Your passkey and a hardware key open your space together.":"Your passkey opens your space.")+" It is never kept: only what it seals is."))+rvLine("lapis","Your passphrase","ten words, kept on paper",rvSay("Your ten words open your space if your passkey is forgotten, once: Lares then gives you ten new ones. Keep them on paper, at home."))
+      +rvLine(sheetOf(IN.id)?"lapis":"amber","Your recovery sheet",sheetOf(IN.id)?"marked "+sheetOf(IN.id).m+", asked for with the words":"not made yet",rvSay(sheetSay(IN.id)))
+      +(HW.on||keysOn(IN.id)?rvLine(keysOn(IN.id)?"lapis":"pearl","Your hardware keys",keysOn(IN.id)?keysOn(IN.id)+" in use, asked for with the passkey":"none: yours to add, if you wish",rvSay(keySay(IN.id))):""))
     +rvLine("lapis","Each person's own",n+(n===1?" person, with their own key":" people, each with their own key"),rvSay("Each person's space is sealed with their own data key."))
     +rvLine("lapis","Each level's own","three levels, each with a key",rvSay("A room opens only to one who holds the key of its level. When someone is removed or brought down a level, the keys change."))
     +rvLine(BAD?"amber":"lapis","The household's list",BAD?"not as you signed it":L.v===2?"signed, number "+L.n:"signed",rvSay(BAD?BADT[BAD]+" See People.":"The list is signed with the owner's key, and its number only grows, so an older list put back is found."))
@@ -5304,6 +5423,7 @@ var GD=[
     "What is real: the look, the door, the sign-in with its people and their levels, the Guide and the tour, the sounds, and every choice under Display and Settings."],""],
   ["data",6,"Your data","What Lares keeps, and where.",["Lares runs on this device alone. It keeps your choices here (the look, the door, the sound) and sends nothing anywhere. Settings, This device, forgets them.",
     "A passkey has twelve characters or more, and Lares refuses one that is easily guessed; it can suggest five words instead. Your ten words open your space once, if the passkey is forgotten: Lares then gives you ten new ones. With a recovery sheet, they open it only together with a key on a second paper. Lose your passkey and either paper, and nothing can open your space.",
+    "On a Mac or a Windows computer you may also use a hardware key, a small device you carry; Lares never needs one. Once you add it (press your name, then My hardware keys), your passkey opens your space only with the key in the computer and its PIN, and taking the key out locks Lares. Add a second key, and keep it elsewhere. Should you lose them, your ten words and your recovery sheet open your space together.",
     "Once Lares is made yours, each person's own look and choices are sealed in a space of their own, with a key of their own that only their passkey (or their ten words, with their recovery sheet once they have made one) opens. The household's list, signed with the owner's key, stays on this device until the owner removes each person. Each person's place in the tour is kept with their look."],""]];
 /* the tour's stop for each part, where it has one */
 var GDS={door:"top.knot",top:"top.bar",side:"side.bar",home:"home.words",sphere:"home.sphere",backups:"keep.backups",files:"keep.files",storage:"keep.storage",photos:"keep.photos",
@@ -5600,7 +5720,8 @@ function gdOpenKey(g){var k=g[5];if(!k)return "";
   if(!gtReach(k))return "";return '<button type="button" class="key small" data-go="'+k+'">'+ico(rPath(k))+'Open '+esc(roomName(k))+'</button>';}
 /* a room this person's level does not reach */
 function gdFar(g){var k=g[5],p=IN&&me();return !!(p&&k&&k!=="door"&&k!=="display"&&!gtReach(k));}
-var GDN=[["0.13","The recovery sheet","23 December 2026: a second paper with a key of its own, made on your device, shown once and kept nowhere. Once you make it (press your name, then My recovery sheet), your ten words open your space only together with it, so one lost paper opens nothing. One sheet serves all your devices, by its open code. And whenever a passkey, the ten words or the sheet changes, Lares seals your space with a new key, so an older copy of its files opens nothing kept since."],
+var GDN=[["0.14","Hardware keys, for whoever wishes","24 December 2026: on a Mac or a Windows computer you may add a hardware key, a small device you carry (a YubiKey of the 5 series). Lares needs none, and goes on as before without one. If you add one (press your name, then My hardware keys, which also says how to prepare it), your passkey opens your space only with the key in the computer and its PIN, and taking it out locks Lares. And what opens your space is now sealed with your record, so no one who can change Lares' files can take your recovery sheet away unseen."],
+  ["0.13","The recovery sheet","23 December 2026: a second paper with a key of its own, made on your device, shown once and kept nowhere. Once you make it (press your name, then My recovery sheet), your ten words open your space only together with it, so one lost paper opens nothing. One sheet serves all your devices, by its open code. And whenever a passkey, the ten words or the sheet changes, Lares seals your space with a new key, so an older copy of its files opens nothing kept since."],
   ["0.12","The sign-in made stronger","23 December 2026: each level of access has a key of its own, and a room opens only to one who holds it; someone new goes in the first time with five words from the owner; the household's list is numbered, so an older one put back is found, and the owner can put the right one back; a passkey has twelve characters or more, and one easily guessed is refused; the ten words are spent once used; each guess at a passkey is made far slower (Argon2id); and the page may run only its own scripts and connect to nothing."],
   ["0.11","Nexus is now Lares","14 December 2026: the app is called Lares, the household's own, everywhere: in its window, on its door, in this Guide, in its installers and on its pages on GitHub. The name is no longer a choice in Display or Settings, and Devices gives its Latin name, Lares, to the app. The people, the passkeys and the choices kept on each device stay as they were."],
   ["0.10","The ten words checked one by one, and Caps Lock","14 December 2026: when the ten words open nothing, each is checked, and a word that is not one of Lares' words is named by its number, with the nearest word; a phrase of more or fewer than ten words is told by its count; and a note says when Caps Lock is on."],
@@ -5711,9 +5832,9 @@ if(L){H.classList.add("sg-signed");st.doorSkip=false;}
 doorPeople();redrawPeople();
 if(L&&$("introDoor").hidden)doorOpen(false);
 (function(){var f=ssGet(P+"-front"),why=ssGet(P+"-why"),goOnTo=-1;ssDel(P+"-why");ssDel(P+"-front");
-  if(f){var i=indexOf(f);if(i>=0){ND.real=i;ndSetFront(i);var q=person(f);if(q&&q.pw!=="none"&&(why==="lock"||why==="idle"||why==="switch")){if(chosen(q))card("pass",q);else if(why==="switch"&&invited(q.id))card("invite",q,{});}
+  if(f){var i=indexOf(f);if(i>=0){ND.real=i;ndSetFront(i);var q=person(f);if(q&&q.pw!=="none"&&(why==="lock"||why==="idle"||why==="key"||why==="switch")){if(chosen(q))card("pass",q);else if(why==="switch"&&invited(q.id))card("invite",q,{});}
     else if(q&&q.pw==="none"&&why==="switch")goOnTo=i;}}
-  var w={lock:"Lares is locked.",idle:"Lares locked itself after time away.",out:"Signed out: no one is in.",other:"Signed out: choose who goes in.",switch:"Signed out."}[why];
+  var w={lock:"Lares is locked.",idle:"Lares locked itself after time away.",key:"Your key was taken out: Lares is locked.",out:"Signed out: no one is in.",other:"Signed out: choose who goes in.",switch:"Signed out."}[why];
   if(w)setTimeout(function(){say(w);},400);if(goOnTo>=0)setTimeout(function(){ndGoIn(goOnTo);},450);})();
 if(L)verifyList(L).then(function(ok){if(ok&&!BAD||IN)return;BAD=BAD||"changed";doorPeople();redrawPeople();setTimeout(function(){if(!IN)say(BADT[BAD]+" Only the owner can go in, to put it right.");},450);});
 SG.ready=true;
