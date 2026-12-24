@@ -175,8 +175,14 @@ class Bridge:
     the same forbidden thing, is put out of use for this window: Lares has never used it.
     """
 
+    # Windows' web view, on the slow first start of a computer, was seen to show the page without the way out to this program
+    # (chrome.webview), and a new start of the page brought it. Nobody may have gone in or typed anything, or it waits.
+    AGAIN = ("(function(){var v=window.pywebview,g=window.__sg;if(!v||v.platform!=='edgechromium'||(window.chrome&&window.chrome.webview))return 'there';"
+             "if(!g||!g.ready||g.state()['in']||Array.prototype.some.call(document.querySelectorAll('#sgCard input,#sgCard textarea'),"
+             "function(i){return !!i.value;}))return 'later';location.reload();return 'again';})()")
+
     def __init__(self, url):
-        self.url, self.win = url, None
+        self.url, self.win, self.anew = url, None, 0
         self.keys = lares_keys.Keys(lambda what: self.say("keyTell", what))
         ask = self.ask
 
@@ -218,6 +224,21 @@ class Bridge:
     def hello(self, *a):
         # each time the page starts (it does so when it locks): what the page before it watched is left, and this one is told
         self.keys.rest()
+        threading.Thread(target=self.greet, daemon=True).start()
+
+    def greet(self):
+        try:
+            for _ in range(240):
+                got = str(self.win.run_js(self.AGAIN)) if self.anew < 3 and self.ours() else ""
+                if "again" in got:
+                    self.anew += 1
+                    log("the page had no way to this program, and was started again (%d)" % self.anew)
+                    return              # its new start comes back to hello
+                if "later" not in got:
+                    break
+                time.sleep(0.25)
+        except Exception as e:
+            log("the way to this program could not be looked at (%s)" % type(e).__name__)
         self.say("keyReader", {"on": True})
 
     def say(self, name, *args):
