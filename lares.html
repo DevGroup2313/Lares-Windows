@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cwJdJDWqOff62u2tZASEhoHPOgsTyJ6UNQp+8ITsGK0=' 'sha256-oJrolxRpfrlh6ntqIwRty8Ytyd1cmTmyHcX1voGI+oQ=' 'sha256-dMv4OxjcPEdOGsliI3G5y+DK1o2xXshpYA4ih1ryka8=' 'sha256-YzUjOUw7Uo1r0MbhqN4/4noOtLxPySVDSRy86Xbgfcg=' 'sha256-66nIvEYPZzq/bNJL6Z2xXjZBGvjSAgagLHlj7W9teEQ='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lares</title><meta name="version" content="0.15"><meta name="lares-build" content="0.12"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
+<!doctype html><html lang="en" data-pal="lapis" data-mode="day" data-app="1"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cwJdJDWqOff62u2tZASEhoHPOgsTyJ6UNQp+8ITsGK0=' 'sha256-oJrolxRpfrlh6ntqIwRty8Ytyd1cmTmyHcX1voGI+oQ=' 'sha256-dMv4OxjcPEdOGsliI3G5y+DK1o2xXshpYA4ih1ryka8=' 'sha256-YzUjOUw7Uo1r0MbhqN4/4noOtLxPySVDSRy86Xbgfcg=' 'sha256-rwppCs66PqgSYES6YU2K3xDa+zGo57G/oAIirPvSX3A='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lares</title><meta name="version" content="0.15"><meta name="lares-build" content="0.12"><style>/* THE LETTERS (from 0.7). The page carries, inside it, the letters its words are set in, the work of others under new names:
 Doc Garamond, in regular, semibold and italic, made from Cormorant, version 4.001; and Doc Capitals, made from Cinzel,
 version 2.000. In the styles below they are called "Nx Serif" and "Nx Caps". Both are under the SIL Open Font License,
 version 1.1, which follows in full for each, with each one's copyright notice, so that the letters never travel without
@@ -4642,9 +4642,17 @@ function firstKey(id){return P+"-first@"+id;}
 function readRec(id){var o=jget(recKey(id));return o&&(o.v===1||o.v===2)&&o.check&&(o.dek||o.dev)?o:null;}
 function writeRec(id,r){var was=blobsOf(readRec(id)),ok=lsSet(recKey(id),JSON.stringify(r));if(ok)letGo(was,blobsOf(r));return ok;}
 function dropRec(id){var was=blobsOf(readRec(id));lsDel(recKey(id));letGo(was,[]);}
-/* what a record holds that the device's own store sealed (from 0.15): once no record holds it any more, the store is told to forget it */
+/* what a record holds that the device's own store sealed (from 0.15). Once no record holds it any more, Android's Keystore is told to forget it,
+   but not at once: the web view writes Lares' files down some seconds after a change, and a tablet switched off in between would come back with
+   the older record and without what opens it. So it is noted first, and forgotten half a minute later, or at a later start. (Apple's chip and
+   Windows keep nothing of what they sealed, so there is nothing for them to forget.) */
 function blobsOf(r){return r?(r.dev&&r.dev.b?[r.dev.b]:[]).concat(((r.dek&&r.dek.hw)||[]).map(function(q){return q.b;}).filter(Boolean)):[];}
-function letGo(was,now){was.forEach(function(b){if(now.indexOf(b)<0)dv("forget",{b:b}).then(null,function(){});});}
+var GONE=P+"-forget",GT=0;
+function letGo(was,now){if(DV.kind&&DV.kind!=="keystore")return;var l=was.filter(function(b){return now.indexOf(b)<0;}).map(function(b){return {b:b,t:Date.now()};});
+  if(!l.length)return;var o=jget(GONE);lsSet(GONE,JSON.stringify((Array.isArray(o)?o:[]).concat(l)));forgetGone();}
+function forgetGone(){clearTimeout(GT);var l=jget(GONE);if(!Array.isArray(l))return;var t=Date.now(),held=keysOf("-lock@").reduce(function(a,id){return a.concat(blobsOf(readRec(id)));},[]);
+  l=l.filter(function(o){return o&&o.b&&held.indexOf(o.b)<0;}).filter(function(o){if(!(o.t<=t))o.t=t;if(t-o.t<30000)return true;dv("forget",{b:o.b}).then(null,function(){});return false;});
+  if(l.length){lsSet(GONE,JSON.stringify(l));GT=setTimeout(forgetGone,31000);}else lsDel(GONE);}
 function wordsKdf(r){return r.rec?r.rec.kdf||{name:"PBKDF2",hash:"SHA-256",iter:r.rec.iter,salt:r.rec.salt}:null;}
 /* a person's record: their data key wrapped by their passkey and by their ten words. Made afresh, or from the record they have (base), which
    keeps everything else it holds; a passkey or a phrase left out (null) stays as it was */
@@ -4719,7 +4727,7 @@ function remakeOpen(id,base,S){var raw=rnd(32),r=JSON.parse(JSON.stringify(base)
 var MOVE=Promise.resolve();
 function moveIn(){if(!DV.on)return MOVE;MOVE=MOVE.then(function(){return keysOf("-lock@").reduce(function(q,id){return q.then(function(){var r=readRec(id);if(!r||!r.dev||!r.dev.iv)return;
     return openBeside(id,r).then(function(S){return remakeOpen(id,r,S).then(function(m){return keepNew(id,S,m);});}).then(null,function(){});});},Promise.resolve());})
-  .then(function(){if(!keysOf("-lock@").some(function(id){var o=jget(recKey(id));return !o||o.dev&&o.dev.iv;}))lsDel(P+"-device");});return MOVE;}
+  .then(function(){if(!keysOf("-lock@").some(function(id){var o=jget(recKey(id));return !o||o.dev&&o.dev.iv;}))lsDel(P+"-device");forgetGone();});return MOVE;}
 function checked(id,rec){return function(raw){return importDek(raw).then(function(key){return waysOf(id,rec,key).then(function(w){
   return {id:id,raw:raw,key:key,ways:w};});});};}
 /* the data key, from the passkey ("dek", with the hardware key's PIN d where there are hardware keys) or the ten words ("rec", with the sheet's
