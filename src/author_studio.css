@@ -1,0 +1,123 @@
+/* LARES  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
+   Lares' own Author Studio (from 0.17; src/author_studio.css, written into lares.html by tools/author_studio.py): its panel, the lift,
+   the chosen ring, the bar and the look panel. Lares' own colours, as its
+   palette sets them on the page (--ink1, --ink2, --ink3, --gold, --acc, --hi ...), so the studio wears each palette by day and by night:
+   by day the lapis palette's white and pale blue, navy ink and gold; by night its deep navy, light ink, the night's gold and the pale
+   lapis. Its shadows and its seal have a look of their own by day and by night. Flat at rest, raised under the pointer, sunk when
+   pressed; no tint under the pointer; no flex gap (older browsers). */
+:root { --lrau-w: 320px; --lrau-ink: var(--ink1, #16213f); --lrau-ink2: var(--ink2, #3f4a6c); --lrau-ink3: var(--ink3, #5f6a8c); --lrau-line: rgba(var(--accR, 42,74,163), .16);
+  --lrau-card: var(--hi, #ffffff); --lrau-gold: var(--gold, #8a6320); --lrau-lapis: var(--acc, #2a4aa3); --lrau-soft: var(--ink3, #5f6a8c); --lrau-ring: var(--gold, #8a6320);
+  --lrau-lift: rgba(var(--accR, 42,74,163), .45); --lrau-blue: var(--acc, #2a4aa3); --lrau-hover: var(--keyA, #ffffff);
+  --lrau-pop: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 2px 0 rgba(20, 32, 80, .10), 0 6px 14px rgba(20, 32, 80, .14); --lrau-sink: inset 0 2px 5px rgba(20, 32, 80, .2);
+  --lrau-shade: 0 1px 0 rgba(20, 32, 80, .06), 0 12px 30px rgba(20, 32, 80, .14); --lrau-bad: #b23b2e; }
+html[data-mode="night"] { --lrau-line: rgba(var(--accR, 159,182,255), .2); --lrau-hover: var(--keyA, #1e2848);
+  --lrau-pop: 0 1px 0 rgba(255, 255, 255, .07) inset, 0 2px 0 rgba(0, 0, 0, .55), 0 8px 16px rgba(0, 0, 0, .45); --lrau-sink: inset 0 2px 6px rgba(0, 0, 0, .6);
+  --lrau-shade: 0 1px 0 rgba(0, 0, 0, .5), 0 14px 34px rgba(0, 0, 0, .55); --lrau-bad: #f0a59b; }
+
+/* the room makes way for the panel, which stands under Lares' top bar */
+html.lr-au-on #main { margin-right: calc(var(--lrau-w) + 24px); }
+
+/* a part under the pointer lifts; the part chosen wears the gold ring; a part deleted is gone */
+html.lr-au-on header.top .lr-au-up, html.lr-au-on #side .lr-au-up, html.lr-au-on #main .lr-au-up { outline: 2px solid var(--lrau-lift); outline-offset: 3px; border-radius: 8px; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(20, 32, 80, .16), 0 2px 6px rgba(20, 32, 80, .10); transform: translateY(-2px); transition: transform .12s ease, box-shadow .12s ease; }
+html.lr-au-on header.top .lr-au-up:active, html.lr-au-on #side .lr-au-up:active, html.lr-au-on #main .lr-au-up:active { transform: translateY(1px); box-shadow: inset 0 2px 6px rgba(20, 32, 80, .2); transition-duration: .05s; }
+html[data-mode="night"].lr-au-on header.top .lr-au-up, html[data-mode="night"].lr-au-on #side .lr-au-up, html[data-mode="night"].lr-au-on #main .lr-au-up { box-shadow: 0 12px 28px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .45); }
+html[data-mode="night"].lr-au-on header.top .lr-au-up:active, html[data-mode="night"].lr-au-on #side .lr-au-up:active, html[data-mode="night"].lr-au-on #main .lr-au-up:active { box-shadow: inset 0 2px 7px rgba(0, 0, 0, .65); }
+html.lr-au-on header.top .lr-au-ch, html.lr-au-on #side .lr-au-ch, html.lr-au-on #main .lr-au-ch { outline: 2px solid var(--lrau-ring); outline-offset: 3px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { html.lr-au-on header.top .lr-au-up, html.lr-au-on #side .lr-au-up, html.lr-au-on #main .lr-au-up, html.lr-au-on header.top .lr-au-up:active, html.lr-au-on #side .lr-au-up:active, html.lr-au-on #main .lr-au-up:active { transform: none; transition: none; } }
+[data-lr-hidden] { display: none !important; }
+.lr-au-was { display: none !important; }
+
+/* the owner's own words, a copy, and words being written */
+.lr-au-add { margin: .5em 0; color: var(--lrau-ink2); line-height: 1.55; white-space: pre-wrap; }
+.lr-au-inert { display: inline-block; pointer-events: none; }
+.lr-au-new { min-height: 1.6em; outline: 2px dashed var(--lrau-ring); outline-offset: 3px; border-radius: 6px; padding: 2px 4px; }
+.lr-au-new:empty::before { content: attr(data-ph); color: var(--lrau-ink3); }
+.lr-au-editing { outline: 2px dashed var(--lrau-ring); outline-offset: 2px; border-radius: 4px; white-space: pre-wrap; cursor: text; }
+
+/* the top bar's key: one of Lares' own keys, with the pen; it wears the gold ring while the studio is open */
+#lrAuKey svg { width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#lrAuKey[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--lrau-ring); }
+
+/* the keys of the panel, the bar and the look: flat at rest, raised under the pointer, sunk when pressed */
+.lr-au-k { display: inline-flex; align-items: center; justify-content: center; height: 30px; margin: 2px 1px; padding: 0 9px; border-radius: 9px; border: 1px solid transparent;
+  background: transparent; color: var(--lrau-ink2); font: 600 12.5px/1 inherit; font-family: inherit; white-space: nowrap; cursor: pointer; transition: transform .1s ease, box-shadow .1s ease; }
+.lr-au-k:hover { background: linear-gradient(var(--keyA, #fff), var(--keyB, #f1f4fc)); border-color: var(--lrau-line); color: var(--lrau-ink); box-shadow: var(--lrau-pop); transform: translateY(-1px); }
+.lr-au-k:active { box-shadow: var(--lrau-sink); transform: translateY(1px); transition-duration: .05s; }
+.lr-au-k[disabled] { opacity: .45; cursor: default; box-shadow: none; transform: none; background: transparent; border-color: transparent; }
+.lr-au-k.sm { height: 26px; padding: 0 7px; font-size: 11.5px; }
+.lr-au-k.primary { background: linear-gradient(var(--pa, #3557c0), var(--pb, #22409a)); border-color: var(--pedge, #142a6e); color: #fff; }
+.lr-au-k.primary:hover { color: #fff; }
+.lr-au-k.danger { color: var(--lrau-bad); }
+.lr-au-k.on { color: var(--lrau-ink); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--lrau-ring); }
+
+
+/* the bar beside the part chosen */
+.lr-au-bar { position: fixed; z-index: 2600; display: flex; flex-wrap: wrap; align-items: center; padding: 5px 6px; border-radius: 14px; background: var(--lrau-card);
+  border: 1px solid var(--lrau-line); box-shadow: var(--lrau-shade); }
+.lr-au-bar[hidden] { display: none; }
+.lr-au-what { max-width: 160px; margin: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--lrau-ink3); font-size: 12px; font-weight: 600; }
+
+/* the look panel */
+.lr-au-look { position: fixed; z-index: 2601; max-width: 580px; padding: 8px 10px; border-radius: 14px; background: var(--lrau-card); border: 1px solid var(--lrau-line); box-shadow: var(--lrau-shade); }
+.lr-au-row { display: flex; flex-wrap: wrap; align-items: center; padding: 3px 0; border-top: 1px solid var(--lrau-line); }
+.lr-au-row:first-child { border-top: 0; }
+.lr-au-lab { width: 92px; margin-right: 6px; color: var(--lrau-ink3); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.lr-au-sw { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; border: 1px solid var(--lrau-line); }
+.lr-au-sw-gold { background: var(--lrau-gold); } .lr-au-sw-lapis { background: var(--lrau-lapis); } .lr-au-sw-ink { background: var(--lrau-ink); } .lr-au-sw-soft { background: var(--lrau-soft); }
+
+/* the panel */
+.lr-au { position: fixed; z-index: 120; top: 58px; right: 12px; bottom: 16px; width: var(--lrau-w); overflow-y: auto; scrollbar-width: none;
+  padding: 14px 14px 18px; border-radius: 18px; background: var(--lrau-card); border: 1px solid var(--lrau-line); color: var(--lrau-ink); box-shadow: var(--lrau-shade); }
+.lr-au::-webkit-scrollbar { display: none; }
+.lr-au-dh { display: flex; align-items: center; }
+.lr-au-seal { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-right: 10px; flex: none; border-radius: 50%;
+  }
+/* the seal: gold by day, the night's gold on ink by night */
+aside.lr-au .lr-au-dh .lr-au-seal { background: radial-gradient(circle at 35% 30%, #f6e3a8, var(--gb1, #e2c27a) 50%, var(--gb2, #b9902f)) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 2px 6px rgba(20, 32, 80, .28); }
+html[data-mode="night"] aside.lr-au .lr-au-dh .lr-au-seal { background: radial-gradient(circle at 35% 30%, #fbefc8, var(--gold, #e0bd6c) 52%, var(--gb2, #b9902f)) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 3px 9px rgba(0, 0, 0, .6); }
+.lr-au-seal .lr-au-ico { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lr-au-dt { flex: 1 1 auto; min-width: 0; }
+.lr-au-dt h2 { margin: 0; font-family: var(--serif, "Cormorant Garamond", Georgia, serif); font-size: 20px; font-weight: 600; color: var(--lrau-ink); }
+.lr-au-pg { margin: 1px 0 0; color: var(--lrau-gold); font-size: 12.5px; font-weight: 600; }
+.lr-au-tabs { display: flex; margin: 10px 0 4px; border-bottom: 1px solid var(--lrau-line); }
+.lr-au-tab { margin-right: 14px; padding: 6px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--lrau-ink3); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.lr-au-tab:hover { color: var(--lrau-ink); }
+.lr-au-tab[aria-selected="true"] { color: var(--lrau-ink); border-bottom-color: var(--lrau-ring); }
+.lr-au-hint { margin: 10px 0 6px; color: var(--lrau-ink2); font-size: 12.5px; line-height: 1.45; }
+.lr-au-dk { display: flex; flex-wrap: wrap; margin: 0 -2px 6px; }
+.lr-au-blk { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--lrau-line); }
+.lr-au-blk h3 { margin: 0 0 6px; color: var(--lrau-ink3); font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.lr-au-parts, .lr-au-log { list-style: none; margin: 0; padding: 0; }
+.lr-au-parts li, .lr-au-log li { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; font-size: 12.5px; line-height: 1.35; }
+.lr-au-parts li + li, .lr-au-log li + li { border-top: 1px solid var(--lrau-line); }
+.lr-au-pk { display: inline-flex; flex: none; margin-left: 6px; }
+.lr-au-name { min-width: 0; padding: 2px 0; border: 0; background: none; color: var(--lrau-blue); font: inherit; font-size: 12.5px; font-weight: 600; text-align: left; text-decoration: underline;
+  text-underline-offset: 2px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lr-au-name:hover { color: var(--lrau-ink); }
+.lr-au-parts li.off .lr-au-name { color: var(--lrau-ink3); text-decoration: line-through; cursor: default; }
+.lr-au-lw { flex: 1 1 auto; min-width: 0; margin-right: 6px; color: var(--lrau-ink2); }
+.lr-au-lt { flex: none; margin-right: 6px; color: var(--lrau-ink3); font-size: 11px; }
+.lr-au-none { color: var(--lrau-ink3); font-size: 12.5px; }
+
+/* one message at a time, beside the panel */
+.lr-au-toast { position: fixed; z-index: 2700; bottom: 22px; right: calc(var(--lrau-w) + 36px); max-width: 380px; padding: 10px 14px; border-radius: 12px; background: var(--lrau-card);
+  color: var(--lrau-ink); border: 1px solid var(--lrau-line); border-left: 3px solid var(--lrau-ring); box-shadow: var(--lrau-shade); font-size: 13px; }
+.lr-au-toast.bad { border-left-color: var(--lrau-bad); }
+
+/* a phone: the panel becomes a sheet at the foot of the window */
+@media (max-width: 900px) {
+  .lr-au { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 42vh; }
+  html.lr-au-on #main { margin-right: 0; padding-bottom: 44vh; }
+  .lr-au-toast { right: 16px; bottom: calc(42vh + 16px); }
+}
+
+/* flat at rest, firmly: Lares' own keys are raised, and its rules would otherwise raise the studio's keys at rest */
+aside.lr-au button.lr-au-k, #lrAuBar button.lr-au-k, #lrAuLook button.lr-au-k { background: transparent !important; box-shadow: none !important; border: 1px solid transparent !important; transform: none; }
+aside.lr-au button.lr-au-k:hover, #lrAuBar button.lr-au-k:hover, #lrAuLook button.lr-au-k:hover { background: linear-gradient(var(--keyA, #fff), var(--keyB, #f1f4fc)) !important; border-color: var(--lrau-line) !important; box-shadow: var(--lrau-pop) !important; transform: translateY(-1px); }
+aside.lr-au button.lr-au-k:active, #lrAuBar button.lr-au-k:active, #lrAuLook button.lr-au-k:active { box-shadow: var(--lrau-sink) !important; transform: translateY(1px); }
+aside.lr-au button.lr-au-k.primary, aside.lr-au button.lr-au-k.primary:hover { background: linear-gradient(var(--pa, #3557c0), var(--pb, #22409a)) !important; border-color: var(--pedge, #142a6e) !important; color: #fff; }
+#lrAuLook button.lr-au-k.on, aside.lr-au button.lr-au-k.on { box-shadow: inset 0 0 0 1.5px var(--lrau-ring) !important; }
+aside.lr-au button.lr-au-tab { background: none; box-shadow: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 0; transform: none; }
+aside.lr-au button.lr-au-tab[aria-selected="true"] { border-bottom-color: var(--lrau-ring); }
+aside.lr-au button.lr-au-name { background: none; box-shadow: none; border: 0; border-radius: 0; padding: 2px 0; transform: none; }

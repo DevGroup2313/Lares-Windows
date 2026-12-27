@@ -35,7 +35,7 @@ import lares_vault
 APP_NAME = "Lares"
 PAGE = "lares.html"
 PORT0 = 17986          # Lares' own port (Phaistos uses 17973), and the nine after it if it is taken
-VERSION = "0.16"
+VERSION = "0.17"
 # 0.11: the folder of the settings keeps the name the app had until 0.10, so that what Nexus kept there is what Lares finds
 DATA_NAME = "Nexus"
 PAPER = "#EEF2FB"      # the window's colour while the page opens: the page's own day paper

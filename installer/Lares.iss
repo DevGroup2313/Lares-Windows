@@ -22,10 +22,10 @@
   #define AppIdent "com.yannieforest.nexus"
 #endif
 #ifndef AppVersion
-  #define AppVersion "0.15"
+  #define AppVersion "0.17"
 #endif
 #ifndef VerNum
-  #define VerNum "0.15.0.0"
+  #define VerNum "0.17.0.0"
 #endif
 #ifndef RepoDir
   #define RepoDir ".."
