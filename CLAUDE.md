@@ -19,3 +19,26 @@ documents, ribbons and toolbars. One look must never serve for both, unless the 
 The owner's words: "Any new addition such as pages, sections, feature and especially anything visual and to do with graphics to my
 apps must have both a Day and Night mode look and not only be set in one look for both unless specified by me. Please always ask me
 first if unsure. Please make this a default rule for every single one of my apps and any future ones that I will create."
+
+## Each app stands on its own (a standing rule, 27 December 2026)
+
+Every app must work fully on its own. It never needs another app to open, to run, to be built or to be updated, not even one
+of the owner's own apps. Anything that joins one app to another must be optional, and the app must work in full when the
+other app is absent.
+
+- Each app has its own code, its own data and its own settings. It never needs another app's data to work. Sharing with
+  another app (a file, a link, or a cloud such as Lares) is a choice the person makes. Nothing breaks when it is refused
+  or the other app is missing.
+- Each app has its own Author Studio, written into its own code, with its own saved changes, its own change log and its own
+  look by Day and by Night. The studios may work and behave alike, but no studio is shared between apps, and no app loads or
+  calls another app's studio.
+- A piece that began in another app (a panel, a module, a style, a scene) is kept as this app's own copy inside its own
+  repository. Changing it in one app never changes another.
+- An app is built only from files kept in its own repository. A build never fetches, clones or reads another app's
+  repository. Bringing in a newer copy of a piece from another app is a separate step that is never required.
+- An app that carries other apps inside it (Ingenium's app library, The Forge's apps) still opens and works in full when
+  they are left out. A check or test of one app lives in that app's own repository.
+
+The owner's words: "I want my apps to not have any dependencies on any other apps, not even the ones that I make. Everything
+should always be optional and the apps be self sustained." And: "I don't want a shared Author Studio. I want each app to have
+their own independant Author Studio that just works and behaves in the same manner as the one from the Author Studio."
