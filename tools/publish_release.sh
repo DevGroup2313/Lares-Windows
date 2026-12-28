@@ -17,7 +17,12 @@ fi
 PLATFORM="$1"; shift
 TAG="latest"
 APP="${APP_NAME:-Lares}"
-TITLE="$APP for $PLATFORM (latest build)"
+# 28 December 2026: its name carries the version and the day of this build, so the newest build is seen as the newest at once (the owner,
+# of Ingenium's release, whose name had no version and whose date was its first: "the Ingenium new builds are still not on GitHub").
+_VF="${INGENIUM_VERSION:-${INGENIUM_BUILD:-${LARES_BUILD:-}}}"
+_V=""; [ -z "$_VF" ] || _V=" $(printf '%s' "$_VF" | cut -d. -f1-2)"
+_DAY="$(( 10#$(date -u +%d) )) $(LC_ALL=C date -u +%B) $(date -u +%Y)"
+TITLE="$APP$_V for $PLATFORM (latest build, $_DAY)"
 NOTES_FILE="${RUNNER_TEMP:-/tmp}/notes.md"
 # Android installs an update over an app only when both are signed with the same key, the owner's own (SIGNING.md)
 if [ "${LARES_OWN_KEY:-}" = yes ]; then
@@ -96,3 +101,23 @@ ALL="$( (gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null 
   echo "The app runs on the device alone. It keeps its settings on the device, and sends nothing anywhere."
 } > "$NOTES_FILE"
 gh release edit "$TAG" --title "$TITLE" --notes-file "$NOTES_FILE" --latest
+
+# 28 December 2026: GitHub shows a release under the day it was first published, though its files are replaced at every build, so the
+# Releases page and the repository's front page showed a day weeks old. The first build of each day publishes it again (a draft for a
+# moment, then published and marked the latest, as before), so the day shown is the newest build's. The links to its files stay the same.
+RID="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id 2>/dev/null || true)"
+PUB="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .published_at 2>/dev/null || true)"
+if [ -n "$RID" ] && [ "${PUB:0:10}" != "$(date -u +%Y-%m-%d)" ]; then
+  if gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$RID" -F draft=true > /dev/null 2>&1; then
+    back=0
+    for i in 1 2 3 4 5 6; do
+      if gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$RID" -F draft=false -f make_latest=true > /dev/null 2>&1; then back=1; break; fi
+      echo "the release could not be published again (attempt $i); trying again"; sleep $((i * 5))
+    done
+    if [ "$back" = 1 ]; then
+      echo "* The release \"$TITLE\" is shown under today's date" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+    else
+      echo "::error::The release '$TAG' was left as a draft: on the Releases page, open it and press Publish release"; exit 1
+    fi
+  fi
+fi
